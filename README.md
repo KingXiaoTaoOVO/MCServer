@@ -16,7 +16,9 @@
 
 - 启动约 2.5 秒后自动检查更新（每小时限频一次），设置 → 关于 → 检查更新可手动触发
 - 清单地址：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json`
+- 国内加速清单：`https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@main/latest-android.json`、`https://gh-proxy.com/https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json`
 - 回退源：`https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=30`
+- 从 `2.9.3-mcserver.5` 起支持 `chunkBaseUrl` / `chunkSize` / `chunkCount` 分片更新：APK 按 15MB 切分提交到 `apk-chunks/<版本>/`，由 `apk-<版本>` 标签提供 jsDelivr CDN 6 并发下载并校验 SHA-256；旧版客户端会忽略这些字段继续走 `downloadUrl`
 - 点击「立即更新」后应用内下载 APK，并自动拉起系统安装器
 
 ### iOS（PocketJLauncher 内核 · MCServer 定制）
