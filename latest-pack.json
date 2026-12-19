@@ -6,9 +6,9 @@
   "notes": "Minecraft 26.3 · Fabric 0.20.1 · 移除 Falling Leaves 修复跨服切换崩溃，修正 TACZ 占用聊天键 T 的冲突，并保留 SimpleBackpacks / VillagerNews 注册表同步修复。",
   "fileName": "MCServer-Fabric-26.3-Mobile-1.10.7-mobile.1.mrpack",
   "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.7-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.7-mobile.1.mrpack",
-  "size": 106178387,
-  "sha256": "b97589d365a6bb8c2b69d277097fb7c9a428c7bfaead3250d1fadb18f864d4a2",
-  "sha1": "efc999e6edd5c24552c16e74969990d0a2b72c2c",
+  "size": 64319698,
+  "sha256": "ef92f2f3e9f80c905b79e596aa15e2ac7d8a149607f856773918986a4c9c2d91",
+  "sha1": "74ca496535d2b698c011a40511684751d5b3e678",
   "mirrorUrls": [
     "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.7-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.7-mobile.1.mrpack"
   ],
