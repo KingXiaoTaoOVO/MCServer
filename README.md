@@ -37,3 +37,12 @@
 
 - Android：在源码仓库推送 `v*-mcserver.*` 标签或运行 `MCServer Glass Android Release` 工作流，配置 `MCSERVER_RELEASE_TOKEN` secret 后自动创建 Release 并更新 `latest-android.json`
 - iOS：在 Mac 构建 IPA 后运行 `MCServer Glass iOS Publish IPA` 工作流，自动创建 `v<version>` Release 并更新 `latest-ios.json`
+
+## 品牌资源（MCServer 自有）
+
+`assets/brand/` 提供统一的极简透明底菱形播放标志：
+
+- `ic_mcserver.ico`：Windows 启动器 / exe 图标（16–256 多尺寸，透明底）
+- `ic_mcserver_logo.png`：1024 透明底主标志（Android 启动页 / 关于页 / 文档）
+- `ic_mcserver_monochrome.png`：单色主题图标源
+- `ios_appicon_light.png` / `ios_appicon_dark.png`：iOS 1024 浅色 / 深色图标

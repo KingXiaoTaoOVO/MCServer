@@ -1,15 +1,15 @@
 {
-  "version": "2.9.3-mcserver.5",
-  "versionCode": 20005305,
-  "tag": "v2.9.3-mcserver.5",
-  "publishedAt": "2026-12-19T13:38:32Z",
-  "notes": "## MCServer 琉璃启动器 2.9.3-mcserver.5\n\n### 全新极简黑白扁平 UI（参考 Modrinth App）\n- 默认主题改为 **极简黑白（Mono）**：浅色为白卡片 + 黑色主按钮，深色为深灰卡片 + 白色主按钮，高对比、零彩色干扰\n- 重做全局字体层级与圆角体系（卡片 18dp / 按钮 12dp / 弹窗 24dp）\n- 主界面顶栏加高到 52dp、标题加粗并加入细分隔线；主页整合包卡片改为紧凑高对比样式\n- 移除默认注入的液态玻璃壁纸，升级时自动清理旧版默认壁纸，老用户无需清除数据即可看到新界面\n- 设置 → 外观 → 颜色主题中可切换「极简黑白」或其它主题\n\n### 移除作者赞助\n- 删除「墨北Mov / 赞助支持」卡片与关于页全部赞助支持按钮\n- 删除游戏结束后的赞助提示弹窗及当月赞助者弹窗\n\n### 极速更新通道（解决国内下载慢与卡死）\n- 更新清单多源自动回退：gh-proxy → jsDelivr → GitHub Raw → GitHub Releases API\n- 更新 APK 以 15MB 分片存放并经 jsDelivr 6 并发下载、合并后校验大小与 SHA-256；失败自动回退 gh-proxy / GitHub 直链\n- 修复更新下载进度只显示首段增量、长期卡在 0% 的问题，字节进度现按累计值实时刷新\n- 修复应用标题乱码、国内镜像版本清单截断导致的整合包导入失败，以及内置整合包 lithostitched 地址 404\n\n### 安装提示\n- 覆盖安装即可保留已导入的整合包与账户数据\n- 如系统提示「未知来源应用」，请允许安装后返回启动器继续",
-  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.5.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.3-mcserver.5/MCServer-Glass-Android-v2.9.3-mcserver.5.apk",
-  "size": 432067784,
-  "sha256": "86b33f04ff0c09ab3b015e31bbf5647f518c904721cddb9ca2c6febd53b433f3",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.3-mcserver.5",
-  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.5/apk-chunks/2.9.3-mcserver.5",
+  "version": "2.9.3-mcserver.6",
+  "versionCode": 20005306,
+  "tag": "v2.9.3-mcserver.6",
+  "publishedAt": "2026-12-19T14:56:52Z",
+  "notes": "## MCServer 琉璃启动器 2.9.3-mcserver.6\n\n### 修复启动卡在 Vulkan 检测弹窗（自动适配）\n- 默认图形 API 为 OpenGL（内置 MobileGlues），启动 26.3 整合包不再弹出「Vulkan 检测」拦截框，也不会因设备缺少 VK_KHR_dynamic_rendering 等扩展而提示「不支持运行」\n- 首次启动（含从旧版升级）自动完成一次兼容适配：渲染器固定内置 MobileGlues、图形 API 设为默认 OpenGL、Java 25 运行时与内存按设备自动匹配\n- 仅当用户主动选择 Vulkan 图形 API 时才校验设备 Vulkan 能力\n\n### 修复「重新安装整合包」失败\n- 每次安装/重装都从 APK 内置资源重新释放最新 mrpack，不再读取旧缓存中已失效的下载地址\n- 同名整合包已存在时只移除旧版本 JSON 并保留 `saves` 存档与资源，重新导入不丢存档\n\n### 默认极简黑白 UI 修复\n- 首次启动 mcserver.6 时一次性把旧版保存的彩色主题迁移为「极简黑白」，老用户升级后直接看到纯黑白扁平界面（之后仍可在设置自由切换主题）\n- 修复顶栏图标色调不统一与主页副标题换行\n\n### 全新极简透明底品牌图标\n- APK 图标（自适应 / 单色 / 旧版 mipmap）、启动页、关于页、首页标记全部替换为无背景菱形播放符号\n- 同步提供 Windows `.ico` 与 iOS 浅色 / 深色 1024 图标（仓库 `assets/brand/`）\n\n### 彻底移除作者赞助与第三方接口\n- 删除 Zalith-Info 月度赞助数据拉取、赞助者弹窗、赞助特效、赞助设置项以及关于页上游社区/翻译推广入口，仅保留开源项目致谢\n- 仅使用 MCServer 自有 GitHub Releases 更新通道与品牌内容",
+  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.6.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.3-mcserver.6/MCServer-Glass-Android-v2.9.3-mcserver.6.apk",
+  "size": 451305887,
+  "sha256": "e05ffe493944b418ddd42419c48defbc88f126d445568d118738a82d3de461fe",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.3-mcserver.6",
+  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.6/apk-chunks/2.9.3-mcserver.6",
   "chunkSize": 15728640,
-  "chunkCount": 28
+  "chunkCount": 29
 }
