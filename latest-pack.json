@@ -1,16 +1,16 @@
 {
-  "version": "1.10.6-mobile.1",
+  "version": "1.10.7-mobile.1",
   "name": "MCServer Fabric 26.3 移动端整合包",
-  "tag": "pack-v1.10.6-mobile.1",
-  "publishedAt": "2026-12-20T14:05:00+08:00",
-  "notes": "Minecraft 26.3 · Fabric 0.20.1 · 51 项模组与资源配置；补齐 simplebackpacks 与 VillagerNews 客户端模组，修复加入 Fabric 服务器时注册表不同步导致被踢出的问题。",
-  "fileName": "MCServer-Fabric-26.3-Mobile-1.10.6-mobile.1.mrpack",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.6-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.6-mobile.1.mrpack",
-  "size": 106178615,
-  "sha256": "3cb10fc266caf72103f02d54d117ed55ea365c62df55eca3a82a42496f0f9bef",
-  "sha1": "e6d09a1b1615c0076160b2f556a1231abbba2677",
+  "tag": "pack-v1.10.7-mobile.1",
+  "publishedAt": "2026-12-20T14:38:00+08:00",
+  "notes": "Minecraft 26.3 · Fabric 0.20.1 · 移除 Falling Leaves 修复跨服切换崩溃，修正 TACZ 占用聊天键 T 的冲突，并保留 SimpleBackpacks / VillagerNews 注册表同步修复。",
+  "fileName": "MCServer-Fabric-26.3-Mobile-1.10.7-mobile.1.mrpack",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.7-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.7-mobile.1.mrpack",
+  "size": 106178387,
+  "sha256": "b97589d365a6bb8c2b69d277097fb7c9a428c7bfaead3250d1fadb18f864d4a2",
+  "sha1": "efc999e6edd5c24552c16e74969990d0a2b72c2c",
   "mirrorUrls": [
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.6-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.6-mobile.1.mrpack"
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.7-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.7-mobile.1.mrpack"
   ],
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/pack-v1.10.6-mobile.1"
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/pack-v1.10.7-mobile.1"
 }
