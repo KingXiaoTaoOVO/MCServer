@@ -1,0 +1,12 @@
+{
+  "version": "2.9.3-mcserver.2",
+  "versionCode": 20005302,
+  "tag": "v2.9.3-mcserver.2",
+  "publishedAt": "2026-12-19T12:11:54Z",
+  "notes": "MCServer 琉璃启动器 Android 2.9.3-mcserver.2 已发布。\n\n- 接入 GitHub Releases 自动更新：启动自动检查 + 设置内手动检查\n- 更新弹窗支持应用内下载 APK 并自动拉起系统安装器\n- 未授权「安装未知应用」时自动跳转授权页，返回后继续安装\n- 保留液态玻璃 UI、整合包自动导入、渲染器与正版/离线登录能力",
+  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.2.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.3-mcserver.2/MCServer-Glass-Android-v2.9.3-mcserver.2.apk",
+  "size": 432192696,
+  "sha256": "098056916e951c0256bb55238993e5ec4e19f224a26bb94339afb2c0c9396c52",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.3-mcserver.2"
+}

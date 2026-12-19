@@ -1,0 +1,12 @@
+{
+  "version": "1.7",
+  "tag": "v1.7",
+  "publishedAt": "2026-12-19T12:11:54Z",
+  "notes": "MCServer 琉璃启动器 iOS v1.7（PocketJLauncher 内核定制版）\n\n- 液态玻璃启动器界面与 MCServer 品牌定制\n- 内置 MCServer-Fabric-26.3 移动端整合包与渲染器配套\n- 更新检查已切换到 KingXiaoTaoOVO/MCServer 发布仓库\n- 修复更新跳转链接，移除第三方下载源",
+  "fileName": "MCServer-Glass-iOS-v1.7.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v1.7/MCServer-Glass-iOS-v1.7.ipa",
+  "size": 303370950,
+  "sha256": "2a7fb5f63a29e539c7596eb484840cd66aea021f0190ec250c2f7a2c660cf5db",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v1.7",
+  "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1"
+}
