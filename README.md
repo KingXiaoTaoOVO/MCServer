@@ -20,7 +20,7 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| Android | 2.9.3-mcserver.11 | `MCServer-Glass-Android-v2.9.3-mcserver.11.apk` | `latest-android.json` |
+| Android | 2.9.3-mcserver.12 | `MCServer-Glass-Android-v2.9.3-mcserver.12.apk` | `latest-android.json` |
 | iOS / iPadOS | 2.9.4 | `MCServer-Glass-iOS-v2.9.4.ipa` | `latest-ios.json` |
 | Windows x64 | 2.9.4 | `MCServer-Glass-Desktop-v2.9.4-win-x64.exe` | `latest-desktop.json` |
 
@@ -103,12 +103,12 @@
 
 ```json
 {
-  "version": "2.9.3-mcserver.11",
-  "versionCode": 20005311,
+  "version": "2.9.3-mcserver.12",
+  "versionCode": 20005312,
   "tag": "v2.9.4",
-  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.11.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.3-mcserver.11/MCServer-Glass-Android-v2.9.3-mcserver.11.apk",
-  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.11/apk-chunks/2.9.3-mcserver.11",
+  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.12.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Android-v2.9.3-mcserver.12.apk",
+  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.12/apk-chunks/2.9.3-mcserver.12",
   "chunkSize": 15728640,
   "chunkCount": 29
 }
