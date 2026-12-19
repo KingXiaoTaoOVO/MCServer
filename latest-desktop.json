@@ -1,0 +1,15 @@
+{
+  "version": "2.9.4",
+  "tag": "v2.9.4",
+  "publishedAt": "2026-12-20T04:25:00Z",
+  "notes": "MCServer 琉璃启动器 Windows 桌面端 2.9.4\n\n- 深色炭蓝毛玻璃界面，冰蓝细线边框与 MCServer 菱形播放标识\n- 离线账号、版本管理与继承版本解析（Fabric / Quilt / Forge）\n- 自动补齐客户端 JAR、libraries、natives 与资源索引，支持 SHA-1 校验\n- 内存、分辨率、全屏、JVM 参数与服务器地址配置\n- 基于 latest-desktop.json 的自动更新，支持 SHA-256 校验、自动替换并重启\n- 自包含单文件 exe，无需安装 .NET 运行时",
+  "fileName": "MCServer-Glass-Desktop-v2.9.4-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Desktop-v2.9.4-win-x64.exe",
+  "size": 61790723,
+  "sha256": "c5f948b9c7315d9f6ca092d8f12a44d823175f8df8869253409d0e663f003d92",
+  "platform": "windows-x64",
+  "minOS": "Windows 10 1809",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.4",
+  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Desktop-v2.9.4-win-x64.exe"
+}

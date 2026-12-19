@@ -1,48 +1,161 @@
+<p align="center">
+  <img src="assets/brand/launcher_banner.png" width="820" alt="MCServer 琉璃启动器">
+</p>
+
+<p align="center">
+  <a href="../../releases"><img src="https://img.shields.io/badge/Release-v2.9.4-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Release"></a>
+  <img src="https://img.shields.io/badge/Android-8.0%2B-0F172A?style=for-the-badge&logo=android&logoColor=white" alt="Android">
+  <img src="https://img.shields.io/badge/iOS%20%7C%20iPadOS-14.0%2B-0F172A?style=for-the-badge&logo=apple&logoColor=white" alt="iOS">
+  <img src="https://img.shields.io/badge/Windows-x64-0F172A?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-334155?style=for-the-badge" alt="License"></a>
+</p>
+
 # MCServer 琉璃启动器 · 发布与自动更新中心
 
-本仓库是 MCServer 琉璃启动器的公共发布通道和自动更新数据源，供 Android 与 iOS 客户端读取。
+本仓库是 **MCServer 琉璃启动器** 的公共发布通道与自动更新数据源，统一托管 Android、iOS / iPadOS 与 Windows 桌面端的版本清单、发布说明和品牌资源。
 
-## 仓库结构
+## 下载
 
-| 文件 | 用途 |
-| --- | --- |
-| `latest-android.json` | Android 更新清单（客户端优先读取，GitHub Raw + CDN 加速） |
-| `latest-ios.json` | iOS 发布记录（供网页/脚本查看） |
-| GitHub Releases | Android APK / iOS IPA 安装包及版本说明 |
+所有安装包统一发布于 [Releases](../../releases)：
+
+| 平台 | 版本 | 安装包 | 自动更新清单 |
+| --- | --- | --- | --- |
+| Android | 2.9.3-mcserver.10 | `MCServer-Glass-Android-v2.9.3-mcserver.10.apk` | `latest-android.json` |
+| iOS / iPadOS | 2.9.4 | `MCServer-Glass-iOS-v2.9.4.ipa` | `latest-ios.json` |
+| Windows x64 | 2.9.4 | `MCServer-Glass-Desktop-v2.9.4-win-x64.exe` | `latest-desktop.json` |
+
+## 三端统一特性
+
+- **MCServer 品牌体系**：深炭蓝毛玻璃、冰蓝细线、极简菱形播放标识，启动器、官网清单与游戏内 MCSGlass 界面保持同一视觉语言。
+- **官方整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐。
+- **移动端双触控布局**：方向键与虚拟摇杆两套官方预设，按操作分区排布，互不重叠，可在启动器控制布局设置中切换。
+- **三端自动更新**：Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`。
+- **统一发布流水线**：每次发布同步更新三端安装包、SHA-256 校验文件与更新清单。
+
+## 界面预览
+
+<p align="center">
+  <img src="assets/brand/desktop_preview.png" width="720" alt="Windows 桌面端界面预览">
+</p>
 
 ## 客户端自动更新
 
 ### Android（`cn.mcserver.glasslauncher`）
 
-- 启动约 2.5 秒后自动检查更新（每小时限频一次），设置 → 关于 → 检查更新可手动触发
-- 清单地址：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json`
-- 国内加速清单：`https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@main/latest-android.json`、`https://gh-proxy.com/https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json`
+- 启动后自动检查更新（每小时限频一次），可在「设置 → 关于 → 检查更新」手动触发。
+- 主清单：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json`
+- 加速清单：`https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@main/latest-android.json`
 - 回退源：`https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=30`
-- 从 `2.9.3-mcserver.5` 起支持 `chunkBaseUrl` / `chunkSize` / `chunkCount` 分片更新：APK 按 15MB 切分提交到 `apk-chunks/<版本>/`，由 `apk-<版本>` 标签提供 jsDelivr CDN 6 并发下载并校验 SHA-256；旧版客户端会忽略这些字段继续走 `downloadUrl`
-- 点击「立即更新」后应用内下载 APK，并自动拉起系统安装器
+- 支持 `chunkBaseUrl` / `chunkSize` / `chunkCount` 分片更新：APK 以 15 MB 分片提交至 `apk-chunks/<版本>/`，由 jsDelivr CDN 并发下载并校验 SHA-256。
+- 应用内下载完成后自动拉起系统安装器。
 
-### iOS（PocketJLauncher 内核 · MCServer 定制）
+### iOS / iPadOS（`cn.mcserver.glasslauncher`）
 
-- `PocketJUpdateChecker` 直接读取本仓库 Releases API：
-  `https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1`
-- 自动检查 + 设置内手动检查，按纯数字版本 tag（如 `v1.8.0`）比较版本
-- 「立即更新」跳转本仓库 Releases 页面；iOS 需通过 AltStore / SideStore / TrollStore / 自签工具安装更新
+- 应用内更新检查读取本仓库 Releases API：`https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1`
+- 按纯数字版本标签（如 `v2.9.4`）比较版本；「立即更新」跳转本仓库 Releases 页面。
+- 安装与更新方式：AltStore / SideStore / TrollStore / 自签工具。
+
+### Windows 桌面端
+
+- 启动时读取 `https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json`，失败时回退至 Releases API。
+- 应用内下载更新包并校验 SHA-256，自动替换当前 exe 并重启。
+- 支持静默检查，也可在主页或标题栏点击「检查更新」手动触发。
+
+## 更新清单格式
+
+<details>
+<summary>latest-desktop.json</summary>
+
+```json
+{
+  "version": "2.9.4",
+  "tag": "v2.9.4",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Desktop-v2.9.4-win-x64.exe",
+  "sha256": "c5f948b9c7315d9f6ca092d8f12a44d823175f8df8869253409d0e663f003d92",
+  "size": 61790723,
+  "notes": "MCServer 琉璃启动器 Windows 桌面端 2.9.4",
+  "publishedAt": "2026-12-20T04:25:00Z"
+}
+```
+
+</details>
+
+<details>
+<summary>latest-ios.json</summary>
+
+```json
+{
+  "version": "2.9.4",
+  "tag": "v2.9.4",
+  "fileName": "MCServer-Glass-iOS-v2.9.4.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-iOS-v2.9.4.ipa",
+  "size": 303793834,
+  "sha256": "3ddb97012d2346f9b5c5a24fa114486de0265fff3f4d55e42c58b7b4dae35a82",
+  "bundleId": "cn.mcserver.glasslauncher",
+  "minOS": "14.0"
+}
+```
+
+</details>
+
+<details>
+<summary>latest-android.json</summary>
+
+```json
+{
+  "version": "2.9.3-mcserver.10",
+  "versionCode": 20005310,
+  "tag": "v2.9.3-mcserver.10",
+  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.10.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.3-mcserver.10/MCServer-Glass-Android-v2.9.3-mcserver.10.apk",
+  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.10/apk-chunks/2.9.3-mcserver.10",
+  "chunkSize": 15728640,
+  "chunkCount": 29
+}
+```
+
+</details>
 
 ## 源码仓库
 
-- Android 源码（私有）：`KingXiaoTaoOVO/MCServer-Glass-Android`
-- iOS 源码（私有）：`KingXiaoTaoOVO/MCServer-Glass-iOS`
+本仓库仅包含发布清单与品牌资源；完整可构建源码分别维护在以下仓库：
 
-## 发布方式
+| 平台 | 源码仓库 | 技术栈 |
+| --- | --- | --- |
+| Android | [MCServer-Glass-Android](https://github.com/KingXiaoTaoOVO/MCServer-Glass-Android) | Kotlin / Jetpack Compose / Gradle |
+| iOS / iPadOS | [MCServer-Glass-iOS](https://github.com/KingXiaoTaoOVO/MCServer-Glass-iOS) | Objective-C / Swift / Xcode |
+| Windows | [MCServer-Glass-Desktop](https://github.com/KingXiaoTaoOVO/MCServer-Glass-Desktop) | C# / .NET 10 WPF |
 
-- Android：在源码仓库推送 `v*-mcserver.*` 标签或运行 `MCServer Glass Android Release` 工作流，配置 `MCSERVER_RELEASE_TOKEN` secret 后自动创建 Release 并更新 `latest-android.json`
-- iOS：在 Mac 构建 IPA 后运行 `MCServer Glass iOS Publish IPA` 工作流，自动创建 `v<version>` Release 并更新 `latest-ios.json`
+## 仓库结构
 
-## 品牌资源（MCServer 自有）
+| 路径 | 说明 |
+| --- | --- |
+| `latest-android.json` | Android 更新清单 |
+| `latest-ios.json` | iOS / iPadOS 发布记录 |
+| `latest-desktop.json` | Windows 桌面端更新清单 |
+| `assets/brand/` | MCServer 统一品牌标志、启动横幅与界面预览 |
+| `apk-chunks/` | APK 分片，供 jsDelivr CDN 加速下载（标签分支） |
 
-`assets/brand/` 提供统一的极简透明底菱形播放标志：
+## 品牌资源
 
-- `ic_mcserver.ico`：Windows 启动器 / exe 图标（16–256 多尺寸，透明底）
-- `ic_mcserver_logo.png`：1024 透明底主标志（Android 启动页 / 关于页 / 文档）
-- `ic_mcserver_monochrome.png`：单色主题图标源
-- `ios_appicon_light.png` / `ios_appicon_dark.png`：iOS 1024 浅色 / 深色图标
+`assets/brand/` 提供统一的极简透明底菱形播放标识及配套视觉：
+
+| 文件 | 用途 |
+| --- | --- |
+| `ic_mcserver_logo.png` | 1024 透明底主标志 |
+| `ic_mcserver.ico` | Windows 16–256 多尺寸应用图标 |
+| `ic_mcserver_monochrome.png` | 单色主题图标源 |
+| `ios_appicon_light.png` / `ios_appicon_dark.png` | iOS 1024 浅色 / 深色图标 |
+| `launcher_banner.png` | 启动器主横幅 |
+| `desktop_preview.png` | Windows 桌面端界面预览 |
+
+## 发布流程
+
+1. 各平台源码仓库完成构建并生成带版本号的安装包。
+2. 计算安装包 SHA-256 并创建统一版本标签（如 `v2.9.4`）的 GitHub Release。
+3. 上传三端安装包、`.sha256` 校验文件与三端 `latest-*.json` 更新清单。
+4. 提交更新后的清单与本仓库主分支，客户端即可在下次检查时获取新版本。
+
+## 开源许可
+
+本项目基于 GPL-3.0 许可发布。Minecraft 为 Microsoft Corporation 的商标，本项目与 Mojang Studios、Microsoft 无关联。
