@@ -1,0 +1,16 @@
+{
+  "version": "1.10.5-mobile.1",
+  "name": "MCServer Fabric 26.3 移动端整合包",
+  "tag": "pack-v1.10.5-mobile.1",
+  "publishedAt": "2026-12-19T23:55:00+08:00",
+  "notes": "Minecraft 26.3 · Fabric 0.20.1 · 51 项模组与资源文件；修复移动端渲染兼容，启动器自动注入 OIT 着色器修复。",
+  "fileName": "MCServer-Fabric-26.3-Mobile-1.10.5-mobile.1.mrpack",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.5-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.5-mobile.1.mrpack",
+  "size": 64245423,
+  "sha256": "fddfb1ea86b2bd344a9fc6557a5cc4ea581bfff641d8756514d9de93fd72fea6",
+  "sha1": "1d032d66bd9e87380cb24a94c6d1f00cd7f5c3ea",
+  "mirrorUrls": [
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.5-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.5-mobile.1.mrpack"
+  ],
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/pack-v1.10.5-mobile.1"
+}
