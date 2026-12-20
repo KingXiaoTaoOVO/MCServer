@@ -21,9 +21,9 @@
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
 | 官方整合包 | 1.14.0 | `MCServer-Fabric-26.3-Client-1.14.0.mrpack` | `latest-pack.json` |
-| Android | 3.0.0 | `MCServer-Glass-Android-v3.0.0.apk` | `latest-android.json` |
-| iOS / iPadOS | 3.0.0 | `MCServer-Glass-iOS-v3.0.0.ipa` | `latest-ios.json` |
-| Windows x64 | 3.0.0 | `MCServer-Glass-Desktop-v3.0.0-win-x64.exe` | `latest-desktop.json` |
+| Android | 3.1.0 | `MCServer-Glass-Android-v3.1.0.apk` | `latest-android.json` |
+| iOS / iPadOS | 3.1.0 | `MCServer-Glass-iOS-v3.1.0.ipa` | `latest-ios.json` |
+| Windows x64 | 3.1.0 | `MCServer-Glass-Desktop-v3.1.0-win-x64.exe` | `latest-desktop.json` |
 
 私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
 
@@ -35,9 +35,12 @@
 - **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.14.0.mrpack`。
 - **1.14.0 整合包内容**：客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），移除含后门的旧版 VillagerNews 与旧移动端整合包；移除 512x 材质，换装小困 256x v2.8 四件套材质包与 iterationT 3.2.0 光影，并内置 Iris 1.12.3。1.14.0 起所有外部资源直接内嵌在 mrpack 的 overrides 中，不再外链单独下载，修复手机导入整合包时文件下载失败；发布页不再单独上传 mod、材质包或光影。
 - **移动端双触控布局**：方向键与虚拟摇杆两套官方预设，按操作分区排布，互不重叠，可在启动器控制布局设置中切换。
-- **多端自动更新**：Android、Windows 桌面端与 iOS 统一为 3.0.0；Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
+- **多端自动更新**：Android、Windows 桌面端与 iOS 统一为 3.1.0；Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
 - **远程整合包安装**：启动器安装包不内置 1.1GB 整合包，首次安装与后续「同步更新」都由启动器从 GitHub 下载最新 `.mrpack`，安装包更轻量，模组、材质包与光影随整合包持续同步更新。
 - **整合包安装崩溃修复**：解压/复制改为 `.part` 临时文件原子落盘，失败不再静默跳过；逐文件校验 JAR 完整性，磁盘空间不足直接提示；更新前清理旧 mods / resourcepacks / shaderpacks 残留，避免损坏模组导致 Fabric 启动崩溃。
+- **三端统一 3.1.0 新图标与界面音效**：Android / iOS / Windows 使用同一套无背景透明高级感菱形播放标识；三端点击按钮与切换页面均带玻璃质感音效，并可在设置页关闭。
+- **桌面端高端 UI 与 3D 皮肤**：Windows 首页可鼠标拖动旋转、滚轮缩放史蒂夫 3D 皮肤，启动带透明渐入动画；补齐整合包、模组与光影、版本管理、账号、设置页面，整合包弹窗可关闭并后台静默下载。
+- **Android 整合包下载修复**：下载进度改为累计 Fetcher 字节增量，解决长期 0% / 卡在「正在下载」的问题；点击下载立即弹出进度窗，可关闭后后台静默下载，再次点击恢复查看；界面不再显示 GitHub 下载字样，解压 overrides 同步模组、材质包与光影。
 - **统一发布流水线**：每次发布同步更新三端安装包、SHA-256 校验文件与更新清单。
 
 ## 界面预览
@@ -68,7 +71,7 @@
 ### iOS / iPadOS（`cn.mcserver.glasslauncher`）
 
 - 应用内更新检查读取本仓库 Releases API：`https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1`
-- 当前发布版本为 3.0.0（`MCServer-Glass-iOS-v3.0.0.ipa`），「立即更新」跳转本仓库 Releases 页面。
+- 当前发布版本为 3.1.0（`MCServer-Glass-iOS-v3.1.0.ipa`），「立即更新」跳转本仓库 Releases 页面。
 - 安装与更新方式：AltStore / SideStore / TrollStore / 自签工具。
 
 ### Windows 桌面端
@@ -81,9 +84,9 @@
 
 | 平台 | 产物 | 架构 / 位数 | 说明 |
 | --- | --- | --- | --- |
-| Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 3.0.0，单个通用包内含四种 ABI 与多架构 Java 运行环境；不内置整合包，体积更轻 |
-| iOS / iPadOS | IPA | arm64 | 3.0.0，iOS 26.5 SDK 交叉编译；接入 iOS 26 液态玻璃界面，修复虚拟鼠标箭头误显示，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
-| Windows | EXE | x64 | 3.0.0，极简黑白 UI，支持应用内自动更新 |
+| Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 3.1.0，单个通用包内含四种 ABI 与多架构 Java 运行环境；不内置整合包，体积更轻 |
+| iOS / iPadOS | IPA | arm64 | 3.1.0，iOS 26.5 SDK 交叉编译；接入 iOS 26 液态玻璃界面与界面音效，支持光影包 overrides，不内置整合包，保持远程更新 |
+| Windows | EXE | x64 | 3.1.0，高端深色玻璃 UI、3D 史蒂夫皮肤、界面音效、远程整合包同步与后台静默下载 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
 | Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.14.0 |
 
@@ -96,13 +99,13 @@
 
 ```json
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "tag": "v2.9.5",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.0.0-win-x64.exe",
-  "sha256": "c5f948b9c7315d9f6ca092d8f12a44d823175f8df8869253409d0e663f003d92",
-  "size": 61790723,
-  "notes": "MCServer 琉璃启动器 Windows 桌面端 3.0.0 · 极简黑白界面",
-  "publishedAt": "2026-12-20T04:25:00Z"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.1.0-win-x64.exe",
+  "sha256": "7a03423e3cc5f55ab0b6d20d6465d7fefb2ef7628e6ecc0b4e33d55f424eee06",
+  "size": 62156444,
+  "notes": "MCServer 琉璃启动器 Windows 桌面端 3.1.0 · 高端玻璃界面 / 3D 皮肤 / 界面音效",
+  "publishedAt": "2026-12-20T14:35:00Z"
 }
 ```
 
@@ -113,12 +116,12 @@
 
 ```json
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "tag": "v2.9.5",
-  "fileName": "MCServer-Glass-iOS-v3.0.0.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.0.0.ipa",
-  "size": 240364618,
-  "sha256": "c261daef292bc731f2f162efb26951464bfc05f84d928e1bc66907697ab5a067",
+  "fileName": "MCServer-Glass-iOS-v3.1.0.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.1.0.ipa",
+  "size": 240371399,
+  "sha256": "aaf3df6c5fa5b9c083b01117939168789c414d80f5b465a041a5166070a47c3a",
   "bundleId": "cn.mcserver.glasslauncher",
   "minOS": "14.0"
 }
@@ -131,13 +134,13 @@
 
 ```json
 {
-  "version": "3.0.0",
-  "versionCode": 3000000,
+  "version": "3.1.0",
+  "versionCode": 3100000,
   "tag": "v2.9.5",
-  "fileName": "MCServer-Glass-Android-v3.0.0.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Android-v3.0.0.apk",
-  "size": 387103897,
-  "sha256": "7fdb921be62bf698f941c3a4645ff21e90130ca69044d9abf01e4562d9abac02"
+  "fileName": "MCServer-Glass-Android-v3.1.0.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Android-v3.1.0.apk",
+  "size": 387356243,
+  "sha256": "c6caf36c245ed8edf778af47c560e3e772c788dca9d7bd69b1d2d0a7e3452678"
 }
 ```
 
