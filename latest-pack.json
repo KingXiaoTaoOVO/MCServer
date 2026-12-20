@@ -1,16 +1,16 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "name": "MCServer Fabric 26.3 统一客户端整合包",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-20T11:48:00+08:00",
-  "notes": "统一客户端整合包 1.14.0：全部 51 个 Modrinth 模组、3 个自定义模组、Fresh Umbrella Villager News 1.2、小困 256x 四套材质包、INF_SE 256x / 128x 材质包（默认启用 256x）、iterationT 3.2.0 与 Revelation 光影全部内嵌 overrides，files 为空，零 CDN 外链下载。启动器安装包不内置整合包，首次安装与后续更新均由启动器从 GitHub 远程下载并校验安装。",
-  "fileName": "MCServer-Fabric-26.3-Client-1.14.0.mrpack",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.14.0.mrpack",
-  "size": 1171566941,
-  "sha256": "945973752c251a12bbee5fc51e74e6aa2c9e8478420ee5ff70bfec1ca9166d91",
-  "sha1": "2a3d3d96f57e07c41a87afc87448f599768f90d9",
+  "publishedAt": "2026-12-21T03:45:00+08:00",
+  "notes": "统一客户端整合包 1.15.0：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCSGlass 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。全部模组、材质包与光影内嵌 overrides，files 为空，零 CDN 外链下载。启动器安装包不内置整合包，首次安装与后续更新均由启动器从 GitHub 远程下载并校验安装。",
+  "fileName": "MCServer-Fabric-26.3-Client-1.15.0.mrpack",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.0.mrpack",
+  "size": 1197427119,
+  "sha256": "19a3d256e231a2422544b0bd4e4355122a216dc77a4b2e8d649ae4b6eebf8afb",
+  "sha1": "dc38b5212a080a1b565fcbc004ebc09148f32ccc",
   "mirrorUrls": [
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.14.0.mrpack"
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.0.mrpack"
   ],
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5"
 }
