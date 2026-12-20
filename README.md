@@ -20,18 +20,20 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包 | 1.11.0 | `MCServer-Fabric-26.3-Client-1.11.0.mrpack` | `latest-pack.json` |
-| Android | 2.9.3-mcserver.13 | `MCServer-Glass-Android-v2.9.3-mcserver.13.apk` | `latest-android.json` |
+| 官方整合包 | 1.12.0 | `MCServer-Fabric-26.3-Client-1.12.0.mrpack` | `latest-pack.json` |
+| Android | 2.9.3-mcserver.14 | `MCServer-Glass-Android-v2.9.3-mcserver.14.apk` | `latest-android.json` |
 | iOS / iPadOS | 2.9.4 | `MCServer-Glass-iOS-v2.9.4.ipa` | `latest-ios.json` |
-| Windows x64 | 2.9.4 | `MCServer-Glass-Desktop-v2.9.4-win-x64.exe` | `latest-desktop.json` |
+| Windows x64 | 2.9.4（源码已升级黑白 UI，3.0.0 待 Windows 构建） | `MCServer-Glass-Desktop-v2.9.4-win-x64.exe` | `latest-desktop.json` |
+
+私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
 
 > 官方整合包现为**统一客户端整合包**：Android、iOS 与桌面端共用同一份 Fabric 26.3 客户端整合包，不再单独发布移动端整合包。整合包清单由 `latest-pack.json` 提供，启动器启动后可自动检查更新并同步。
 
 ## 三端统一特性
 
-- **MCServer 品牌体系**：深炭蓝毛玻璃、冰蓝细线、极简菱形播放标识，启动器、官网清单与游戏内 MCSGlass 界面保持同一视觉语言。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.11.0.mrpack`。
-- **1.11.0 整合包内容**：客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），移除含后门的旧版 VillagerNews 与旧移动端整合包；移除 512x 材质，换装小困 256x v2.8 四件套材质包与 iterationT 3.2.0 光影，并内置 Iris 1.12.3。
+- **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.12.0.mrpack`。
+- **1.12.0 整合包内容**：客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），移除含后门的旧版 VillagerNews 与旧移动端整合包；移除 512x 材质，换装小困 256x v2.8 四件套材质包与 iterationT 3.2.0 光影，并内置 Iris 1.12.3。1.12.0 起所有外部资源直接内嵌在 mrpack 的 overrides 中，不再外链单独下载，修复手机导入整合包时文件下载失败；发布页不再单独上传 mod、材质包或光影。
 - **移动端双触控布局**：方向键与虚拟摇杆两套官方预设，按操作分区排布，互不重叠，可在启动器控制布局设置中切换。
 - **多端自动更新**：Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
 - **统一发布流水线**：每次发布同步更新三端安装包、SHA-256 校验文件与更新清单。
@@ -46,8 +48,8 @@
 
 - 清单地址：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack.json`
 - 加速地址：`https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@main/latest-pack.json`
-- 发布页面：`https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/pack-v1.11.0`
-- 校验：下载后按 `sha256` / `sha1` 校验；外部模组、材质包与光影由清单中的 GitHub Release 地址按文件校验后下载。
+- 发布页面：`https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5`
+- 校验：下载后按 `sha256` / `sha1` 校验；整合包已内置全部模组、材质包与光影，导入时无需再访问 GitHub Release 单独下载；启动器主页会自动读取清单并提示同步更新。
 
 ## 客户端自动更新
 
@@ -80,7 +82,7 @@
 | iOS / iPadOS | IPA | arm64 | 当前 2.9.4 打包文件；源码已去除上游品牌并包含方向键/摇杆双布局，重编需 macOS + Xcode 或自托管 macOS Runner |
 | Windows | EXE | x64 | 2.9.4，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
-| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.11.0 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.12.0 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
 
@@ -126,12 +128,12 @@
 
 ```json
 {
-  "version": "2.9.3-mcserver.13",
-  "versionCode": 20005313,
+  "version": "2.9.3-mcserver.14",
+  "versionCode": 20005314,
   "tag": "v2.9.4",
-  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.13.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Android-v2.9.3-mcserver.13.apk",
-  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.13/apk-chunks/2.9.3-mcserver.13",
+  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.14.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Android-v2.9.3-mcserver.14.apk",
+  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.14/apk-chunks/2.9.3-mcserver.14",
   "chunkSize": 15728640,
   "chunkCount": 29
 }

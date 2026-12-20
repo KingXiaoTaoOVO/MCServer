@@ -1,14 +1,15 @@
 {
   "version": "2.9.4",
-  "tag": "v2.9.4",
+  "tag": "v2.9.5",
   "publishedAt": "2026-12-20T04:25:00Z",
   "notes": "MCServer 琉璃启动器 iOS / iPadOS 2.9.4\n\n- 应用标识全面切换为 cn.mcserver.glasslauncher，显示名 MCServer 琉璃启动器，应用图标与启动横幅全面替换为 MCServer 品牌\n- 新增官方方向键布局 default.json 与虚拟摇杆布局 mcserver_joystick.json，按键分区排布、互不重叠\n- 启动画面、控制布局与更新检查统一指向 MCServer 发布仓库\n- 支持在设置中切换方向键 / 摇杆两套触控布局（源码版）\n- 安装方式：AltStore / SideStore / TrollStore / 自签工具",
   "fileName": "MCServer-Glass-iOS-v2.9.4.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-iOS-v2.9.4.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v2.9.4.ipa",
   "size": 303793834,
   "sha256": "3ddb97012d2346f9b5c5a24fa114486de0265fff3f4d55e42c58b7b4dae35a82",
   "bundleId": "cn.mcserver.glasslauncher",
   "minOS": "14.0",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.4",
-  "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1"
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
+  "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v2.9.4.ipa"
 }
