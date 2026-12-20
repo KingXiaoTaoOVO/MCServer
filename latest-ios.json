@@ -1,15 +1,15 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-20T13:05:03Z",
-  "notes": "MCServer 琉璃启动器 iOS / iPadOS 3.0.0\n\n- 与 Android / Windows 桌面端统一为 3.0.0（CFBundleShortVersionString / CFBundleVersion 均为 3.0.0）\n- 原生层使用 iOS 26.5 SDK 重新编译，接入 iOS 26 液态玻璃界面（UIGlassEffect / glassButtonConfiguration），旧系统自动回退毛玻璃样式\n- 修复进入游戏后虚拟鼠标箭头在移动端误显示的问题\n- Java 端重新编译为 3.0.0，接入 MCServerAccountJNI 账户库并补齐 libMCServerAccountJNI.dylib、libawt_headless.dylib\n- 移除内置旧版移动端整合包，统一通过 GitHub 远程获取最新整合包\n- 安装方式：AltStore / SideStore / TrollStore / 自签工具；如已安装旧版建议卸载后重新安装",
-  "fileName": "MCServer-Glass-iOS-v3.0.0.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.0.0.ipa",
-  "size": 240364618,
-  "sha256": "c261daef292bc731f2f162efb26951464bfc05f84d928e1bc66907697ab5a067",
+  "publishedAt": "2026-12-20T14:35:00Z",
+  "notes": "MCServer 琉璃启动器 iOS / iPadOS 3.1.0\n\n- 与 Android / Windows 桌面端统一为 3.1.0（CFBundleShortVersionString 3.1.0 / CFBundleVersion 3100000）\n- 新增玻璃质感界面音效（按钮点击、开关切换与页面切换），可在 设置 → 界面音效 关闭\n- 图标与三端统一为无背景透明高级感标识\n- 原生层使用 iOS 26.5 SDK 重新编译；整合包 overrides 完整解压，支持光影包（shaderpacks）\n- 安装方式：AltStore / SideStore / TrollStore / 自签工具；如已安装旧版建议卸载后重新安装",
+  "fileName": "MCServer-Glass-iOS-v3.1.0.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.1.0.ipa",
+  "size": 240371399,
+  "sha256": "aaf3df6c5fa5b9c083b01117939168789c414d80f5b465a041a5166070a47c3a",
   "bundleId": "cn.mcserver.glasslauncher",
   "minOS": "14.0",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.0.0.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.1.0.ipa"
 }
