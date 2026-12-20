@@ -1,15 +1,15 @@
 {
-  "version": "3.1.0",
+  "version": "3.1.1",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-20T14:35:00Z",
-  "notes": "MCServer 琉璃启动器 iOS / iPadOS 3.1.0\n\n- 与 Android / Windows 桌面端统一为 3.1.0（CFBundleShortVersionString 3.1.0 / CFBundleVersion 3100000）\n- 新增玻璃质感界面音效（按钮点击、开关切换与页面切换），可在 设置 → 界面音效 关闭\n- 图标与三端统一为无背景透明高级感标识\n- 原生层使用 iOS 26.5 SDK 重新编译；整合包 overrides 完整解压，支持光影包（shaderpacks）\n- 安装方式：AltStore / SideStore / TrollStore / 自签工具；如已安装旧版建议卸载后重新安装",
-  "fileName": "MCServer-Glass-iOS-v3.1.0.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.1.0.ipa",
-  "size": 240371399,
-  "sha256": "aaf3df6c5fa5b9c083b01117939168789c414d80f5b465a041a5166070a47c3a",
+  "publishedAt": "2026-12-20T23:40:00Z",
+  "notes": "MCServer 琉璃启动器 iOS / iPadOS 3.1.1\n\n- 三端同步重做游戏内触控按键：透明背景 + 白色描边、大号精致按钮，默认布局与虚拟摇杆全部重排并避免重叠\n- 按钮使用白色 semibold 字体与按下高亮；旧内置配色预设会在首次启动时自动升级为白色描边新版（保留玩家自定义布局）\n- 版本 3.1.1（CFBundleShortVersionString 3.1.1 / CFBundleVersion 3100100），与 Android / Windows 统一\n- 安装方式：AltStore / SideStore / TrollStore / 自签工具；如已安装旧版建议卸载后重新安装",
+  "fileName": "MCServer-Glass-iOS-v3.1.1.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.1.1.ipa",
+  "size": 240372961,
+  "sha256": "134a8647eb5f868249c3037bbd3c7cc9b56a745ec7f247a7a3f0606db3d72626",
   "bundleId": "cn.mcserver.glasslauncher",
   "minOS": "14.0",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.1.0.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.1.1.ipa"
 }
