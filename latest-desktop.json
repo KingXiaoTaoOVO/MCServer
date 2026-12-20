@@ -1,15 +1,15 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-20T05:42:00Z",
-  "notes": "MCServer 琉璃启动器 Windows 桌面端 3.0.0\n\n- 极简黑白中性灰界面，去除旧蓝色渐变与冰蓝细线，统一白色菱形标识与浅色按钮\n- 离线账号、版本管理与继承版本解析（Fabric / Quilt / Forge）\n- 自动补齐客户端 JAR、libraries、natives 与资源索引，支持 SHA-1 校验\n- 内存、分辨率、全屏、JVM 参数与服务器地址配置\n- 基于 latest-desktop.json 的自动更新，支持 SHA-256 校验、自动替换并重启\n- 自包含单文件 exe，无需安装 .NET 运行时",
-  "fileName": "MCServer-Glass-Desktop-v3.0.0-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.0.0-win-x64.exe",
-  "size": 61789468,
-  "sha256": "0e4e0ecfefbd5bb4b8b07c578848f18f03733f19db05d702d875d96a448f9374",
+  "publishedAt": "2026-12-20T14:35:00Z",
+  "notes": "MCServer 琉璃启动器 Windows 桌面端 3.1.0\n\n- 全新透明高级感品牌图标，去掉桌面 exe 的大圆角方形背景\n- 高端深色玻璃界面：首页可拖动旋转 / 滚轮缩放史蒂夫 3D 皮肤展示，启动透明渐入动画\n- 补齐「整合包」「模组与光影」「版本管理」「账号」「设置」等页面；官方整合包远程同步、断点续传、后台静默下载弹窗与 SHA-256 校验\n- 点击按钮与切换页面带玻璃质感音效，可在设置中关闭\n- 修复旧版同步更新/整合包下载卡住问题",
+  "fileName": "MCServer-Glass-Desktop-v3.1.0-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.1.0-win-x64.exe",
+  "size": 62156444,
+  "sha256": "7a03423e3cc5f55ab0b6d20d6465d7fefb2ef7628e6ecc0b4e33d55f424eee06",
   "platform": "windows-x64",
   "minOS": "Windows 10 1809",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.0.0-win-x64.exe"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.1.0-win-x64.exe"
 }
