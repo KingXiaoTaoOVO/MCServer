@@ -1,13 +1,13 @@
 {
   "version": "3.1.2",
-  "versionCode": 3100200,
+  "versionCode": 31002000,
   "tag": "v2.9.5",
   "publishedAt": "2026-12-21T01:30:00Z",
   "notes": "MCServer 琉璃启动器 Android 3.1.2\n\n- 修复整合包导入/下载偶发「一些文件下载失败」：下载失败增加多轮退避重试，不再因单个文件瞬时抖动直接判定整包失败\n- 镜像源同时尝试 BMCLAPI 主域与备用域；整合包清单与更新清单改为并发拉取多源并取最新，避免 CDN 缓存旧清单\n- 整合包下载新增 ghproxy.net 加速回退；启动器自动更新新增多源清单比对与直链/加速代理回退\n- 版本 3.1.2（3100200）",
   "fileName": "MCServer-Glass-Android-v3.1.2.apk",
   "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Android-v3.1.2.apk",
-  "size": 387357731,
-  "sha256": "d3128ec751f057297396aad63817a0c7f863c336af72ec6fd6378473a877e767",
+  "size": 387357823,
+  "sha256": "fd165420a2865291412f16400abb9b9446103ab89a7db95ed70f420021fcd05f",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "supportedAbis": [
     "arm64-v8a",
