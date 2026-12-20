@@ -23,7 +23,7 @@
 | 官方整合包 | 1.13.0 | `MCServer-Fabric-26.3-Client-1.13.0.mrpack` | `latest-pack.json` |
 | Android | 2.9.3-mcserver.15 | `MCServer-Glass-Android-v2.9.3-mcserver.15.apk` | `latest-android.json` |
 | iOS / iPadOS | 2.9.4 | `MCServer-Glass-iOS-v2.9.4.ipa` | `latest-ios.json` |
-| Windows x64 | 2.9.4（源码已升级黑白 UI，3.0.0 待 Windows 构建） | `MCServer-Glass-Desktop-v2.9.4-win-x64.exe` | `latest-desktop.json` |
+| Windows x64 | 3.0.0 | `MCServer-Glass-Desktop-v3.0.0-win-x64.exe` | `latest-desktop.json` |
 
 私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
 
@@ -95,7 +95,7 @@
 {
   "version": "2.9.4",
   "tag": "v2.9.4",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Desktop-v2.9.4-win-x64.exe",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Desktop-v3.0.0-win-x64.exe",
   "sha256": "c5f948b9c7315d9f6ca092d8f12a44d823175f8df8869253409d0e663f003d92",
   "size": 61790723,
   "notes": "MCServer 琉璃启动器 Windows 桌面端 2.9.4",
