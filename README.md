@@ -20,16 +20,20 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
+| 官方整合包 | 1.11.0 | `MCServer-Fabric-26.3-Client-1.11.0.mrpack` | `latest-pack.json` |
 | Android | 2.9.3-mcserver.12 | `MCServer-Glass-Android-v2.9.3-mcserver.12.apk` | `latest-android.json` |
 | iOS / iPadOS | 2.9.4 | `MCServer-Glass-iOS-v2.9.4.ipa` | `latest-ios.json` |
 | Windows x64 | 2.9.4 | `MCServer-Glass-Desktop-v2.9.4-win-x64.exe` | `latest-desktop.json` |
 
+> 官方整合包现为**统一客户端整合包**：Android、iOS 与桌面端共用同一份 Fabric 26.3 客户端整合包，不再单独发布移动端整合包。整合包清单由 `latest-pack.json` 提供，启动器启动后可自动检查更新并同步。
+
 ## 三端统一特性
 
 - **MCServer 品牌体系**：深炭蓝毛玻璃、冰蓝细线、极简菱形播放标识，启动器、官网清单与游戏内 MCSGlass 界面保持同一视觉语言。
-- **官方整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.11.0.mrpack`。
+- **1.11.0 整合包内容**：客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），移除含后门的旧版 VillagerNews 与旧移动端整合包；移除 512x 材质，换装小困 256x v2.8 四件套材质包与 iterationT 3.2.0 光影，并内置 Iris 1.12.3。
 - **移动端双触控布局**：方向键与虚拟摇杆两套官方预设，按操作分区排布，互不重叠，可在启动器控制布局设置中切换。
-- **三端自动更新**：Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`。
+- **多端自动更新**：Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
 - **统一发布流水线**：每次发布同步更新三端安装包、SHA-256 校验文件与更新清单。
 
 ## 界面预览
@@ -37,6 +41,13 @@
 <p align="center">
   <img src="assets/brand/desktop_preview.png" width="720" alt="Windows 桌面端界面预览">
 </p>
+
+## 整合包自动更新
+
+- 清单地址：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack.json`
+- 加速地址：`https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@main/latest-pack.json`
+- 发布页面：`https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/pack-v1.11.0`
+- 校验：下载后按 `sha256` / `sha1` 校验；外部模组、材质包与光影由清单中的 GitHub Release 地址按文件校验后下载。
 
 ## 客户端自动更新
 
@@ -130,6 +141,7 @@
 
 | 路径 | 说明 |
 | --- | --- |
+| `latest-pack.json` | 官方统一客户端整合包更新清单 |
 | `latest-android.json` | Android 更新清单 |
 | `latest-ios.json` | iOS / iPadOS 发布记录 |
 | `latest-desktop.json` | Windows 桌面端更新清单 |

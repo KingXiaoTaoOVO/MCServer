@@ -1,16 +1,16 @@
 {
-  "version": "1.10.7-mobile.1",
-  "name": "MCServer Fabric 26.3 移动端整合包",
-  "tag": "pack-v1.10.7-mobile.1",
-  "publishedAt": "2026-12-20T14:38:00+08:00",
-  "notes": "Minecraft 26.3 · Fabric 0.20.1 · 移除 Falling Leaves 修复跨服切换崩溃，修正 TACZ 占用聊天键 T 的冲突，并保留 SimpleBackpacks / VillagerNews 注册表同步修复。",
-  "fileName": "MCServer-Fabric-26.3-Mobile-1.10.7-mobile.1.mrpack",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.7-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.7-mobile.1.mrpack",
-  "size": 64319698,
-  "sha256": "ef92f2f3e9f80c905b79e596aa15e2ac7d8a149607f856773918986a4c9c2d91",
-  "sha1": "74ca496535d2b698c011a40511684751d5b3e678",
+  "version": "1.11.0",
+  "name": "MCServer Fabric 26.3 官方客户端整合包",
+  "tag": "pack-v1.11.0",
+  "publishedAt": "2026-12-20T11:05:00+08:00",
+  "notes": "Minecraft 26.3 · Fabric 0.20.1 · 统一客户端整合包（手机与桌面通用）：移除含后门的旧版 VillagerNews 与 512x 材质，换装 Fresh Umbrella Villager News 1.2 并同步服务端，新增 Iris 与 iterationT 3.2.0 光影、小困 256x 四件套材质包。",
+  "fileName": "MCServer-Fabric-26.3-Client-1.11.0.mrpack",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.11.0/MCServer-Fabric-26.3-Client-1.11.0.mrpack",
+  "size": 64426453,
+  "sha256": "c05c3306d20b8e1bc22e0c50ef1acee7ac2335c6eda0af55d79893a87afc15f8",
+  "sha1": "e582037b9a24ecd3359fb868f5953914ea802ee4",
   "mirrorUrls": [
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.10.7-mobile.1/MCServer-Fabric-26.3-Mobile-1.10.7-mobile.1.mrpack"
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.11.0/MCServer-Fabric-26.3-Client-1.11.0.mrpack"
   ],
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/pack-v1.10.7-mobile.1"
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/pack-v1.11.0"
 }
