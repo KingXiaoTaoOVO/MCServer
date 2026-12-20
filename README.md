@@ -21,8 +21,8 @@
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
 | 官方整合包 | 1.14.0 | `MCServer-Fabric-26.3-Client-1.14.0.mrpack` | `latest-pack.json` |
-| Android | 2.9.3-mcserver.15 | `MCServer-Glass-Android-v2.9.3-mcserver.15.apk` | `latest-android.json` |
-| iOS / iPadOS | 2.9.4 | `MCServer-Glass-iOS-v2.9.4.ipa` | `latest-ios.json` |
+| Android | 3.0.0 | `MCServer-Glass-Android-v3.0.0.apk` | `latest-android.json` |
+| iOS / iPadOS | 2.9.4（源码 3.0.0） | `MCServer-Glass-iOS-v2.9.4.ipa` | `latest-ios.json` |
 | Windows x64 | 3.0.0 | `MCServer-Glass-Desktop-v3.0.0-win-x64.exe` | `latest-desktop.json` |
 
 私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
@@ -35,7 +35,9 @@
 - **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.14.0.mrpack`。
 - **1.14.0 整合包内容**：客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），移除含后门的旧版 VillagerNews 与旧移动端整合包；移除 512x 材质，换装小困 256x v2.8 四件套材质包与 iterationT 3.2.0 光影，并内置 Iris 1.12.3。1.14.0 起所有外部资源直接内嵌在 mrpack 的 overrides 中，不再外链单独下载，修复手机导入整合包时文件下载失败；发布页不再单独上传 mod、材质包或光影。
 - **移动端双触控布局**：方向键与虚拟摇杆两套官方预设，按操作分区排布，互不重叠，可在启动器控制布局设置中切换。
-- **多端自动更新**：Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
+- **多端自动更新**：Android 与 Windows 桌面端统一为 3.0.0；Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
+- **远程整合包安装**：启动器安装包不内置 1.1GB 整合包，首次安装与后续「同步更新」都由启动器从 GitHub 下载最新 `.mrpack`，安装包更轻量，模组、材质包与光影随整合包持续同步更新。
+- **整合包安装崩溃修复**：解压/复制改为 `.part` 临时文件原子落盘，失败不再静默跳过；逐文件校验 JAR 完整性，磁盘空间不足直接提示；更新前清理旧 mods / resourcepacks / shaderpacks 残留，避免损坏模组导致 Fabric 启动崩溃。
 - **统一发布流水线**：每次发布同步更新三端安装包、SHA-256 校验文件与更新清单。
 
 ## 界面预览
@@ -47,9 +49,10 @@
 ## 整合包自动更新
 
 - 清单地址：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack.json`
-- 加速地址：`https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@main/latest-pack.json`
+- 加速地址：`https://gh-proxy.com/https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack.json`
 - 发布页面：`https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5`
-- 校验：下载后按 `sha256` / `sha1` 校验；整合包已内置全部模组、材质包与光影，导入时无需再访问 GitHub Release 或 Modrinth CDN 单独下载（PCL、HMCL、Prism、Modrinth App 与官方启动器均可离线解压安装）；启动器主页会自动读取清单并提示同步更新。
+- 安装方式：启动器不内置整合包；主页卡片自动读取 `latest-pack.json`，点击「下载并安装最新整合包 / 同步更新到 vX」后从 GitHub 下载 `.mrpack`，支持多源切换、断点续传与 SHA-256 校验；解压后逐文件校验 JAR，确认完整才写入版本目录。
+- 兼容性：整合包本体已内置全部模组、材质包与光影（`files` 为空），也可用 PCL、HMCL、Prism、Modrinth App 直接离线导入该 `.mrpack`。
 
 ## 客户端自动更新
 
@@ -59,8 +62,8 @@
 - 主清单：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json`
 - 加速清单：`https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@main/latest-android.json`
 - 回退源：`https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=30`
-- 支持 `chunkBaseUrl` / `chunkSize` / `chunkCount` 分片更新：APK 以 15 MB 分片提交至 `apk-chunks/<版本>/`，由 jsDelivr CDN 并发下载并校验 SHA-256。
-- 应用内下载完成后自动拉起系统安装器。
+- 新版轻量 APK（不含整合包本体）直接通过 GitHub / gh-proxy 下载并校验 SHA-256，下载完成后自动拉起系统安装器。
+- 整合包更新独立于 APK：主页卡片点击「同步更新」立即进入加载态并展示进度，下载安装完成后自动记录版本号。
 
 ### iOS / iPadOS（`cn.mcserver.glasslauncher`）
 
@@ -78,7 +81,7 @@
 
 | 平台 | 产物 | 架构 / 位数 | 说明 |
 | --- | --- | --- | --- |
-| Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 单个通用包内含四种 ABI 与多架构 Java 运行环境 |
+| Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 3.0.0，单个通用包内含四种 ABI 与多架构 Java 运行环境；不内置整合包，体积更轻 |
 | iOS / iPadOS | IPA | arm64 | 当前 2.9.4 打包文件；源码已去除上游品牌并包含方向键/摇杆双布局，重编需 macOS + Xcode 或自托管 macOS Runner |
 | Windows | EXE | x64 | 3.0.0，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
@@ -128,14 +131,13 @@
 
 ```json
 {
-  "version": "2.9.3-mcserver.15",
-  "versionCode": 20005315,
+  "version": "3.0.0",
+  "versionCode": 3000000,
   "tag": "v2.9.5",
-  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.15.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Android-v2.9.3-mcserver.15.apk",
-  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.15/apk-chunks/2.9.3-mcserver.15",
-  "chunkSize": 15728640,
-  "chunkCount": 29
+  "fileName": "MCServer-Glass-Android-v3.0.0.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Android-v3.0.0.apk",
+  "size": 387103897,
+  "sha256": "7fdb921be62bf698f941c3a4645ff21e90130ca69044d9abf01e4562d9abac02"
 }
 ```
 
@@ -143,13 +145,13 @@
 
 ## 源码仓库
 
-本仓库仅包含发布清单与品牌资源；完整可构建源码分别维护在以下仓库：
+本仓库仅包含发布清单与品牌资源；完整可构建源码统一维护在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（目录：`launchers/android`、`launchers/ios`、`launchers/desktop`、`pack`、`server`、`client-pack`、`release-hub`）。
 
-| 平台 | 源码仓库 | 技术栈 |
+| 平台 | 源码目录（私有 Monorepo） | 技术栈 |
 | --- | --- | --- |
-| Android | [MCServer-Glass-Android](https://github.com/KingXiaoTaoOVO/MCServer-Glass-Android) | Kotlin / Jetpack Compose / Gradle |
-| iOS / iPadOS | [MCServer-Glass-iOS](https://github.com/KingXiaoTaoOVO/MCServer-Glass-iOS) | Objective-C / Swift / Xcode |
-| Windows | [MCServer-Glass-Desktop](https://github.com/KingXiaoTaoOVO/MCServer-Glass-Desktop) | C# / .NET 10 WPF |
+| Android | `launchers/android` | Kotlin / Jetpack Compose / Gradle |
+| iOS / iPadOS | `launchers/ios` | Objective-C / Swift / Xcode |
+| Windows | `launchers/desktop` | C# / .NET 10 WPF |
 
 ## 仓库结构
 
