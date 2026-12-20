@@ -1,16 +1,16 @@
 {
-  "version": "1.13.0",
+  "version": "1.14.0",
   "name": "MCServer Fabric 26.3 统一客户端整合包",
   "tag": "pack-v1.12.0",
   "publishedAt": "2026-12-20T11:48:00+08:00",
-  "notes": "统一客户端整合包 1.13.0：全部 51 个 Modrinth 模组 + Fresh Umbrella Villager News 1.2 + 小困 256x 四件套 + iterationT 3.2.0 光影全部内嵌在 overrides 中，files 为空，安装时不再请求任何 Modrinth CDN / 镜像外链，彻底修复 lithostitched 版本号拼写错误及部分网络下 404 导致整合包安装失败的问题。",
-  "fileName": "MCServer-Fabric-26.3-Client-1.13.0.mrpack",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.13.0.mrpack",
-  "size": 734484275,
-  "sha256": "a98283079cfcd561d5ef5ae8bfb82e522a8d45ef99019bb8ae215fccb2e4f164",
-  "sha1": "f9875d16fca89d9ed43090c922e21a62bdc34cf1",
+  "notes": "统一客户端整合包 1.14.0：全部 51 个 Modrinth 模组、3 个自定义模组、Fresh Umbrella Villager News 1.2、小困 256x 四套材质包、INF_SE 256x / 128x 材质包（默认启用 256x）、iterationT 3.2.0 与 Revelation 光影全部内嵌 overrides，files 为空，零 CDN 外链下载。",
+  "fileName": "MCServer-Fabric-26.3-Client-1.14.0.mrpack",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.14.0.mrpack",
+  "size": 1171566941,
+  "sha256": "945973752c251a12bbee5fc51e74e6aa2c9e8478420ee5ff70bfec1ca9166d91",
+  "sha1": "2a3d3d96f57e07c41a87afc87448f599768f90d9",
   "mirrorUrls": [
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.13.0.mrpack"
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.14.0.mrpack"
   ],
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5"
 }
