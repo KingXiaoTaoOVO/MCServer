@@ -9,7 +9,7 @@
   "size": 1063747797,
   "sha256": "d559d30894152c732673d99f06a21ab6dc31f4cb40bfafb52dcb166842fc2aad",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
-  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.14/apk-chunks/2.9.3-mcserver.14",
+  "chunkBaseUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/apk-2.9.3-mcserver.14/apk-chunks/2.9.3-mcserver.14",
   "chunkSize": 15728640,
   "chunkCount": 68,
   "supportedAbis": [
