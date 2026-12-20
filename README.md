@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases"><img src="https://img.shields.io/badge/Release-v2.9.4-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Release"></a>
+  <a href="../../releases"><img src="https://img.shields.io/badge/Release-v2.9.5-FAFAFA?style=for-the-badge&logo=github&logoColor=white" alt="Release"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-0F172A?style=for-the-badge&logo=android&logoColor=white" alt="Android">
   <img src="https://img.shields.io/badge/iOS%20%7C%20iPadOS-14.0%2B-0F172A?style=for-the-badge&logo=apple&logoColor=white" alt="iOS">
   <img src="https://img.shields.io/badge/Windows-x64-0F172A?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
@@ -80,7 +80,7 @@
 | --- | --- | --- | --- |
 | Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 单个通用包内含四种 ABI 与多架构 Java 运行环境 |
 | iOS / iPadOS | IPA | arm64 | 当前 2.9.4 打包文件；源码已去除上游品牌并包含方向键/摇杆双布局，重编需 macOS + Xcode 或自托管 macOS Runner |
-| Windows | EXE | x64 | 2.9.4，支持应用内自动更新 |
+| Windows | EXE | x64 | 3.0.0，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
 | Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.13.0 |
 
@@ -93,12 +93,12 @@
 
 ```json
 {
-  "version": "2.9.4",
-  "tag": "v2.9.4",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Desktop-v3.0.0-win-x64.exe",
+  "version": "3.0.0",
+  "tag": "v2.9.5",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.0.0-win-x64.exe",
   "sha256": "c5f948b9c7315d9f6ca092d8f12a44d823175f8df8869253409d0e663f003d92",
   "size": 61790723,
-  "notes": "MCServer 琉璃启动器 Windows 桌面端 2.9.4",
+  "notes": "MCServer 琉璃启动器 Windows 桌面端 3.0.0 · 极简黑白界面",
   "publishedAt": "2026-12-20T04:25:00Z"
 }
 ```
@@ -111,9 +111,9 @@
 ```json
 {
   "version": "2.9.4",
-  "tag": "v2.9.4",
+  "tag": "v2.9.5",
   "fileName": "MCServer-Glass-iOS-v2.9.4.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-iOS-v2.9.4.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v2.9.4.ipa",
   "size": 303793834,
   "sha256": "3ddb97012d2346f9b5c5a24fa114486de0265fff3f4d55e42c58b7b4dae35a82",
   "bundleId": "cn.mcserver.glasslauncher",
@@ -130,9 +130,9 @@
 {
   "version": "2.9.3-mcserver.15",
   "versionCode": 20005315,
-  "tag": "v2.9.4",
+  "tag": "v2.9.5",
   "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.15.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Android-v2.9.3-mcserver.15.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Android-v2.9.3-mcserver.15.apk",
   "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.15/apk-chunks/2.9.3-mcserver.15",
   "chunkSize": 15728640,
   "chunkCount": 29
