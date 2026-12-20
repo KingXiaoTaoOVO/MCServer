@@ -1,15 +1,21 @@
 {
-  "version": "2.9.3-mcserver.12",
-  "versionCode": 20005312,
+  "version": "2.9.3-mcserver.13",
+  "versionCode": 20005313,
   "tag": "v2.9.4",
-  "publishedAt": "2026-12-20T07:02:00Z",
-  "notes": "## MCServer 琉璃启动器 2.9.3-mcserver.12\n\n### 整合包 1.10.7 与跨服稳定性\n- 内置整合包升级至 1.10.7-mobile.1：移除 Falling Leaves，修复切换 Fabric 模组生存世界时 FallingLeafParticle 触发 Lithium 区块段初始化异常导致的客户端崩溃。\n- 启动前自动把旧安装目录的 fallingleaves-2.0.9*.jar 移到 mods-disabled（不删除文件），旧版本用户无需手动重装即可避免崩溃。\n- 启动前自动把 options.txt 中 TACZ 的 open_config 默认键从 T 改为 F7，修复触控布局点 T 打开 TACZ 配置而不是聊天栏的问题，可正常输入 /server Fabric。\n- 保留 OIT 着色器修复资源包注入逻辑，且不重置已有资源包顺序与其他按键设置。\n\n### 已包含的修复\n- SimpleBackpacks / VillagerNews 注册表同步修复，避免进入 Fabric 模组生存服因注册表不一致被踢出\n- 添加主页卡片后按钮切换为可点击的「取消主页卡片」，移除后同步清理网格，修复空白草方块幽灵卡片\n- 方向键与虚拟摇杆两套官方预设，按键分区排布、互不重叠，可在控制布局中切换\n- 版本信息：应用标识 cn.mcserver.glasslauncher · 版本号 20005312（2.9.3-mcserver.12）",
-  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.12.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Android-v2.9.3-mcserver.12.apk",
-  "size": 451429196,
-  "sha256": "7a4a2c5c16e524ee18476ffe1e262c480b475f6957cbe67aec24f480376f8286",
+  "publishedAt": "2026-12-20T03:23:03Z",
+  "notes": "## MCServer 琉璃启动器 2.9.3-mcserver.13\n\n### 统一客户端整合包 1.11.0\n- 内置整合包升级为统一客户端整合包 `MCServer-Fabric-26.3-Client-1.11.0.mrpack`，手机、平板与桌面共用同一份 Fabric 26.3 客户端整合包，不再单独发布移动端整合包。\n- 首次启动自动导入统一客户端整合包；后续启动读取 `latest-pack.json` 检查并同步整合包更新。\n- 客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），修复因旧 VillagerNews 注册表命名空间不一致导致的踢服问题；旧 VillagerNews 已移除并隔离。\n- 移除 512x 材质，换装小困 256x v2.8 四件套（基础、植物、装备、颜色叠加）并修复 pack.mcmeta 以兼容 26.3；新增 Iris 1.12.3 与 iterationT 3.2.0 光影并写入 options.txt / iris.properties。\n- 保留方向键与虚拟摇杆两套官方 MC 触控布局、OIT 着色器修复、TACZ 改键修复与 SimpleBackpacks 注册表同步。\n- 版本信息：应用标识 cn.mcserver.glasslauncher · 通用 APK（arm64-v8a / armeabi-v7a / x86 / x86_64）· 版本号 20005313（2.9.3-mcserver.13）。\n",
+  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.13.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Android-v2.9.3-mcserver.13.apk",
+  "size": 451433180,
+  "sha256": "ebf0921110ce8e03eaa3b3b31af699c4e2fc86ec0687054a00fdff6ca4a4d0de",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.4",
-  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.12/apk-chunks/2.9.3-mcserver.12",
+  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.13/apk-chunks/2.9.3-mcserver.13",
   "chunkSize": 15728640,
-  "chunkCount": 29
+  "chunkCount": 29,
+  "supportedAbis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ]
 }

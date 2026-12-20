@@ -21,7 +21,7 @@
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
 | 官方整合包 | 1.11.0 | `MCServer-Fabric-26.3-Client-1.11.0.mrpack` | `latest-pack.json` |
-| Android | 2.9.3-mcserver.12 | `MCServer-Glass-Android-v2.9.3-mcserver.12.apk` | `latest-android.json` |
+| Android | 2.9.3-mcserver.13 | `MCServer-Glass-Android-v2.9.3-mcserver.13.apk` | `latest-android.json` |
 | iOS / iPadOS | 2.9.4 | `MCServer-Glass-iOS-v2.9.4.ipa` | `latest-ios.json` |
 | Windows x64 | 2.9.4 | `MCServer-Glass-Desktop-v2.9.4-win-x64.exe` | `latest-desktop.json` |
 
@@ -72,6 +72,18 @@
 - 应用内下载更新包并校验 SHA-256，自动替换当前 exe 并重启。
 - 支持静默检查，也可在主页或标题栏点击「检查更新」手动触发。
 
+## 平台与架构支持
+
+| 平台 | 产物 | 架构 / 位数 | 说明 |
+| --- | --- | --- | --- |
+| Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 单个通用包内含四种 ABI 与多架构 Java 运行环境 |
+| iOS / iPadOS | IPA | arm64 | 当前 2.9.4 打包文件；源码已去除上游品牌并包含方向键/摇杆双布局，重编需 macOS + Xcode 或自托管 macOS Runner |
+| Windows | EXE | x64 | 2.9.4，支持应用内自动更新 |
+| Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.11.0 |
+
+> MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
+
 ## 更新清单格式
 
 <details>
@@ -114,12 +126,12 @@
 
 ```json
 {
-  "version": "2.9.3-mcserver.12",
-  "versionCode": 20005312,
+  "version": "2.9.3-mcserver.13",
+  "versionCode": 20005313,
   "tag": "v2.9.4",
-  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.12.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Android-v2.9.3-mcserver.12.apk",
-  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.12/apk-chunks/2.9.3-mcserver.12",
+  "fileName": "MCServer-Glass-Android-v2.9.3-mcserver.13.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.4/MCServer-Glass-Android-v2.9.3-mcserver.13.apk",
+  "chunkBaseUrl": "https://cdn.jsdelivr.net/gh/KingXiaoTaoOVO/MCServer@apk-2.9.3-mcserver.13/apk-chunks/2.9.3-mcserver.13",
   "chunkSize": 15728640,
   "chunkCount": 29
 }
