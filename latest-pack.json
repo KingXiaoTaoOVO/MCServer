@@ -1,16 +1,16 @@
 {
-  "version": "1.11.0",
-  "name": "MCServer Fabric 26.3 官方客户端整合包",
-  "tag": "pack-v1.11.0",
-  "publishedAt": "2026-12-20T11:05:00+08:00",
-  "notes": "Minecraft 26.3 · Fabric 0.20.1 · 统一客户端整合包（手机与桌面通用）：移除含后门的旧版 VillagerNews 与 512x 材质，换装 Fresh Umbrella Villager News 1.2 并同步服务端，新增 Iris 与 iterationT 3.2.0 光影、小困 256x 四件套材质包。",
-  "fileName": "MCServer-Fabric-26.3-Client-1.11.0.mrpack",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.11.0/MCServer-Fabric-26.3-Client-1.11.0.mrpack",
-  "size": 64426453,
-  "sha256": "c05c3306d20b8e1bc22e0c50ef1acee7ac2335c6eda0af55d79893a87afc15f8",
-  "sha1": "e582037b9a24ecd3359fb868f5953914ea802ee4",
+  "version": "1.12.0",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "tag": "pack-v1.12.0",
+  "publishedAt": "2026-12-20T11:48:00+08:00",
+  "notes": "统一客户端整合包 1.12.0（PC / Linux / macOS / Android / iOS 共用同一份整合包）：内置 Fresh Umbrella Villager News 1.2、4 套小困 256x 材质包与 iterationT 3.2.0 光影，不再依赖 GitHub 外链单独下载，修复手机导入整合包时文件下载失败；移除 512x 材质包。",
+  "fileName": "MCServer-Fabric-26.3-Client-1.12.0.mrpack",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.12.0/MCServer-Fabric-26.3-Client-1.12.0.mrpack",
+  "size": 679517333,
+  "sha256": "2077d20d68391f01f8580ea40a11f7ec73e3fad4762a16dbc276117acb320093",
+  "sha1": "c7db55fdac4c8ca680210f05671017624121082c",
   "mirrorUrls": [
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.11.0/MCServer-Fabric-26.3-Client-1.11.0.mrpack"
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/pack-v1.12.0/MCServer-Fabric-26.3-Client-1.12.0.mrpack"
   ],
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/pack-v1.11.0"
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/pack-v1.12.0"
 }
