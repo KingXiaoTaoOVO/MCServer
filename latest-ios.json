@@ -1,15 +1,15 @@
 {
-  "version": "3.3.2",
+  "version": "3.3.3",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T17:36:05Z",
-  "notes": "MCServer Glass iOS / iPadOS 3.3.2\n\n- 修复 3.1.1 / 3.3.0 / 3.3.1 启动即闪退：dyld 报 \"Library not loaded: /home/*/libAFNetworking.dylib\"\n- 根因：Linux 交叉编译时 CMake 把 libAFNetworking、libproxy_server_ios 等 7 个动态库的 install name 写成了构建机绝对路径，主程序链接后继承了该路径，真机启动时 dyld 找不到该库直接崩溃\n- 修复：全部动态库改用 @rpath install name（LC_ID_DYLIB = @rpath/libAFNetworking.dylib 等），主程序重新链接为 @rpath/...，仅从 App 内 Frameworks 加载\n- 安装包仍为 iOS 14.0+ / arm64，已完成签名；3.1.1 ~ 3.3.1 用户请全部升级到此版本",
-  "fileName": "MCServer-Glass-iOS-v3.3.2.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.2.ipa",
-  "size": 222787033,
-  "sha256": "eb431e09b3c33b2d0b452f90ccd866a84aefcbe29fed596eaae67ae03ec426aa",
+  "publishedAt": "2026-12-21T19:05:30Z",
+  "notes": "MCServer Glass iOS / iPadOS 3.3.3\n\n- 图标全面换新：App 根目录 12 个散装 PNG 图标（AppIcon-60@2x/@3x、iPad 76/83.5、Light/Dark/White 各尺寸）与 Assets.xcassets 全部换成 3.3.0 起的「黑底圆角方块 + 白色播放三角」黑白图标，不再使用 3.2.0 的蓝色水晶旧图\n- 修复安装后空白图标：3.3.2 的 Info.plist 写入 CFBundleIconName=AppIcon-Light，但包内 Assets.car 是旧资源目录、不含该图标名，iOS 找不到图标时显示空白占位方块；3.3.3 移除 CFBundleIconName，改用 CFBundleIconFiles（AppIcon-60 / AppIcon-76@2x~ipad）直接指向更新后的散装 PNG\n- 恢复 3.3.2 丢失的 Info.plist 平台字段：CFBundleSupportedPlatforms=iPhoneOS、DTCompiler、DTPlatformName、DTSDKName=iphoneos26.5，UIDeviceFamily 改回 [1,2]，CFBundleName 恢复 MCServer Glass\n- 嵌套组件版本号同步为 3.3.3（PocketJJITHelper.appex / PocketJJITCoordinator.framework）；版本 3.3.3（3303000），iOS 14.0+ / arm64，已重新签名",
+  "fileName": "MCServer-Glass-iOS-v3.3.3.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.3.ipa",
+  "size": 222641379,
+  "sha256": "0fd4cd016e0245aef3a82c44409275f272767e3ee73b818c95ed4e008b974824",
   "bundleId": "cn.mcserver.glasslauncher",
   "minOS": "14.0",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.2.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.3.ipa"
 }
