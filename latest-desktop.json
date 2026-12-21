@@ -1,15 +1,15 @@
 {
-  "version": "3.2.0",
+  "version": "3.3.0",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T10:46:00+08:00",
-  "notes": "MCServer Glass Windows 桌面端 3.2.0\n\n- 中文名统一改为英文 MCServer Glass，图标统一为深海军蓝玻璃底蓝色晶体图标\n- 使用 .NET 10 重新完整编译单文件 EXE（版本 3.2.0.0）\n- 保留深色玻璃界面、史蒂夫 3D 皮肤展示、应用内自动更新与界面音效",
-  "fileName": "MCServer-Glass-Desktop-v3.2.0-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.2.0-win-x64.exe",
-  "size": 62280860,
-  "sha256": "7b4cd1ab75b346e10ae56bc20426b8d9234c1922844b7feaa5522c6916da42bd",
+  "publishedAt": "2026-12-21T12:04:44+08:00",
+  "notes": "MCServer Glass Windows 桌面端 3.3.0\n\n- 全新 Axolotl / Modrinth 风格浅色界面：雾白背景、纯白圆角卡片、绿色品牌强调色、精简图标侧栏\n- 首页重做：问候 Hero、可拖动旋转 3D 皮肤预览、数据概览卡、快速启动、官方整合包 / 启动器更新 / 快捷入口\n- 整合包、版本管理、模组与光影、账号、设置、关于、下载弹窗与启动动画全站统一重做\n- 修复设置页窗口宽高输入框错位重叠与旧版统计卡裁切\n- 新图标：透明背景、圆角黑色方块 + 白色播放箭头，已写入 EXE 图标资源\n- 版本号升级至 3.3.0，支持应用内自动更新",
+  "fileName": "MCServer-Glass-Desktop-v3.3.0-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.3.0-win-x64.exe",
+  "size": 61810512,
+  "sha256": "2bc2888f4d84a6d9825ef4acc648ecbc5bc41264cc1fdf6432ad5309ce71bf05",
   "platform": "windows-x64",
   "minOS": "Windows 10 1809",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.2.0-win-x64.exe"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.3.0-win-x64.exe"
 }
