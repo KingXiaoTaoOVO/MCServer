@@ -1,15 +1,15 @@
 {
-  "version": "3.3.0",
+  "version": "3.3.1",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T05:35:57Z",
-  "notes": "MCServer Glass iOS / iPadOS 3.3.0\n\n- Android 与 iOS 共用同一套黑白移动端界面：首页 / 实例 / 发现 / 账户 / 设置，布局、样式、图标与动效完全一致\n- 首页 Hero 启动卡、四宫格统计、官方整合包、启动器更新、多人游戏直连、游玩洞察柱状图与每日挑战\n- 发现页接入 Modrinth，支持整合包 / 模组 / 资源包 / 光影分类与搜索\n- 浅色 / 深色 / 跟随系统主题，独立底部 Dock 与实例切换面板\n- 原生层使用 WKWebView 承载共享界面，已于 iOS 26.5 SDK 重新交叉编译并完成签名\n- - 与 Android / iOS / Windows 共用同一套黑白高定界面、图标、账号体系与发布通道\n- 移除全部外部品牌文案，统一为 MCServer Glass 自有产品呈现",
-  "fileName": "MCServer-Glass-iOS-v3.3.0.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.0.ipa",
-  "size": 223167875,
-  "sha256": "73ce42181cbe085601b41428540faf310974762f21496e3a0c40f27bb4c88f3a",
+  "publishedAt": "2026-12-21T06:27:11Z",
+  "notes": "MCServer Glass iOS / iPadOS 3.3.1\n\n- 触控键位重做：参考 FCL / PocketJLauncher / FlameLauncher / NCLR 的方键分组与克制描边语言\n- 圆形蓝灰气泡替换为圆角方键：墨黑玻璃底 + 1px 白描边，亮暗场景都清晰\n- 黑白层级：菜单 / 跳跃 / 左键为 95% 瓷白底 + 墨黑字，其余功能键为 65% 墨黑玻璃\n- 按下反馈：白键变墨黑、墨黑键变瓷白，0.94x 回弹缩放，Android 与 iOS 同步实现\n- 布局重排：左上两行快捷功能键、右上菜单、左下方向键/摇杆、右下 3x3 操作网格\n- 方向键与摇杆双预设；Android 与 iOS 四份布局资源尺寸与位置一一对应\n- 升级后自动刷新旧版官方预设文件，玩家另存的自定义布局不受影响\n- 原生层 ControlButton / ControlJoystick 同步实现黑白反转与 0.94x 回弹，已于 iOS 26.5 SDK 重新交叉编译并完成签名",
+  "fileName": "MCServer-Glass-iOS-v3.3.1.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.1.ipa",
+  "size": 223165925,
+  "sha256": "aa40ef44ac8636a5b7195c3ce3ffe9bbf944b94e8ee558a46f4a5bf68e3d8941",
   "bundleId": "cn.mcserver.glasslauncher",
   "minOS": "14.0",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.0.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.1.ipa"
 }
