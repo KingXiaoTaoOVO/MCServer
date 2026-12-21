@@ -1,15 +1,15 @@
 {
-  "version": "3.4.1",
+  "version": "3.5.0",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T05:35:57Z",
-  "notes": "MCServer Glass Windows 桌面端 3.4.1\n\n- 桌面端专属黑白旗舰排版：左侧 64px 图标导航栏、顶部 48px 标题栏、圆角主视口、右侧 300px 可折叠侧栏\n- 动效：导航滑块平滑滑动、页面切换淡入上移、侧栏折叠展开过渡、按钮悬停缩放\n- 首页小部件：启动 Hero 卡、最近项目、官方整合包、启动器更新、启动配置、日历、内容概览、皮肤预览、快捷入口\n- 右侧栏：账号卡、本周游玩洞察、每日挑战、最新动态\n- 发现页：整合包 / 模组 / 资源包 / 光影分类浏览，接入 Modrinth 搜索与精选\n- 桌面端全量移除外部品牌文案，统一 MCServer Glass 自有品牌表达\n- 与 Android / iOS 共用同一套版本号与更新服务，支持应用内自动更新\n- 沿用透明背景圆角黑底白箭头图标",
-  "fileName": "MCServer-Glass-Desktop-v3.4.1-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.4.1-win-x64.exe",
-  "size": 61827625,
-  "sha256": "bb854007fa476f65000299aeb761c36802059fff59bcbe37ab9ed0546cf7560a",
+  "publishedAt": "2026-12-21T07:07:13Z",
+  "notes": "MCServer Glass Windows 桌面端 3.5.0\n\n- 新增首次启动引导：欢迎、玩家类型（新玩家/老玩家）、扫描并导入现有 .minecraft、Java 与内存、外观与偏好，随时可在设置中重新打开\n- 新增皮肤页：3D 实时试穿、8 套内置主题皮肤、Classic/Slim 手臂模型、导入 64×64 本地皮肤 PNG 并保存\n- 导航栏按演示顺序重排：主页、截图、世界、发现、皮肤、多人、实例库、实验室、官方整合包、模组与资源、账号\n- 多人游戏重做：保存服务器列表、在线状态、延迟、在线人数与版本实时 Ping，一键启动并连接\n- 发现内容升级：Modrinth 项目详情、版本列表与真实安装（模组、整合包、资源包、光影、数据包）\n- 实验室：命令生成器、渐变文字、种子地图、要塞定位、3×3 合成配方 JSON、旗帜设计与结构文件扫描\n- 设置分为通用、外观与启动、网络诊断；网络诊断逐项检测 CurseForge、Modrinth API/CDN、Mojang、Minecraft Services 与更新服务\n- 延续黑白旗舰排版与 MCServer Glass 自有品牌，不包含任何外部参考品牌文案",
+  "fileName": "MCServer-Glass-Desktop-v3.5.0-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.5.0-win-x64.exe",
+  "size": 61881957,
+  "sha256": "96371f86a48ccd96c4eef72fb3d41992572c769ce6bcc3472d9489f95129a13e",
   "platform": "windows-x64",
   "minOS": "Windows 10 1809",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.4.1-win-x64.exe"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.5.0-win-x64.exe"
 }
