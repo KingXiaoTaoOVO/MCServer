@@ -1,15 +1,15 @@
 {
-  "version": "3.3.1",
+  "version": "3.3.2",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T06:27:11Z",
-  "notes": "MCServer Glass iOS / iPadOS 3.3.1\n\n- 触控键位重做：参考 FCL / PocketJLauncher / FlameLauncher / NCLR 的方键分组与克制描边语言\n- 圆形蓝灰气泡替换为圆角方键：墨黑玻璃底 + 1px 白描边，亮暗场景都清晰\n- 黑白层级：菜单 / 跳跃 / 左键为 95% 瓷白底 + 墨黑字，其余功能键为 65% 墨黑玻璃\n- 按下反馈：白键变墨黑、墨黑键变瓷白，0.94x 回弹缩放，Android 与 iOS 同步实现\n- 布局重排：左上两行快捷功能键、右上菜单、左下方向键/摇杆、右下 3x3 操作网格\n- 方向键与摇杆双预设；Android 与 iOS 四份布局资源尺寸与位置一一对应\n- 升级后自动刷新旧版官方预设文件，玩家另存的自定义布局不受影响\n- 原生层 ControlButton / ControlJoystick 同步实现黑白反转与 0.94x 回弹，已于 iOS 26.5 SDK 重新交叉编译并完成签名",
-  "fileName": "MCServer-Glass-iOS-v3.3.1.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.1.ipa",
-  "size": 223165925,
-  "sha256": "aa40ef44ac8636a5b7195c3ce3ffe9bbf944b94e8ee558a46f4a5bf68e3d8941",
+  "publishedAt": "2026-12-21T17:36:05Z",
+  "notes": "MCServer Glass iOS / iPadOS 3.3.2\n\n- 修复 3.1.1 / 3.3.0 / 3.3.1 启动即闪退：dyld 报 \"Library not loaded: /home/*/libAFNetworking.dylib\"\n- 根因：Linux 交叉编译时 CMake 把 libAFNetworking、libproxy_server_ios 等 7 个动态库的 install name 写成了构建机绝对路径，主程序链接后继承了该路径，真机启动时 dyld 找不到该库直接崩溃\n- 修复：全部动态库改用 @rpath install name（LC_ID_DYLIB = @rpath/libAFNetworking.dylib 等），主程序重新链接为 @rpath/...，仅从 App 内 Frameworks 加载\n- 安装包仍为 iOS 14.0+ / arm64，已完成签名；3.1.1 ~ 3.3.1 用户请全部升级到此版本",
+  "fileName": "MCServer-Glass-iOS-v3.3.2.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.2.ipa",
+  "size": 222787033,
+  "sha256": "eb431e09b3c33b2d0b452f90ccd866a84aefcbe29fed596eaae67ae03ec426aa",
   "bundleId": "cn.mcserver.glasslauncher",
   "minOS": "14.0",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.1.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.2.ipa"
 }

@@ -21,9 +21,9 @@
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
 | 官方整合包 | 1.15.0 | `MCServer-Fabric-26.3-Client-1.15.0.mrpack` | `latest-pack.json` |
-| Android | 3.1.1 | `MCServer-Glass-Android-v3.1.1.apk` | `latest-android.json` |
-| iOS / iPadOS | 3.1.1 | `MCServer-Glass-iOS-v3.1.1.ipa` | `latest-ios.json` |
-| Windows x64 | 3.1.1 | `MCServer-Glass-Desktop-v3.1.1-win-x64.exe` | `latest-desktop.json` |
+| Android | 3.3.2 | `MCServer-Glass-Android-v3.3.2.apk` | `latest-android.json` |
+| iOS / iPadOS | 3.3.2 | `MCServer-Glass-iOS-v3.3.2.ipa` | `latest-ios.json` |
+| Windows x64 | 3.5.1 | `MCServer-Glass-Desktop-v3.5.1-win-x64.exe` | `latest-desktop.json` |
 
 私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
 
@@ -37,7 +37,9 @@
 - **1.14.0 整合包内容**：客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），移除含后门的旧版 VillagerNews 与旧移动端整合包；移除 512x 材质，换装小困 256x v2.8 四件套材质包与 iterationT 3.2.0 光影，并内置 Iris 1.12.3。1.14.0 起所有外部资源直接内嵌在 mrpack 的 overrides 中，不再外链单独下载，修复手机导入整合包时文件下载失败；发布页不再单独上传 mod、材质包或光影。
 - **三端透明描边触控布局**：Android / iOS 内置方向键与虚拟摇杆两套官方预设，全部改为透明背景 + 高级白色描边的大号按钮，按操作分区排布、互不重叠，可在启动器控制布局设置中切换。
 - **启动提速**：Android 12 小时内核心文件未变化时跳过重复完整哈希校验；Windows 桌面端按签名复用已解压 native 库，二次启动不再重复解压。
-- **多端自动更新**：Android、Windows 桌面端与 iOS 统一为 3.1.1；Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
+- **多端自动更新**：Android 与 iOS 统一为 3.3.2，Windows 桌面端为 3.5.1；Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
+- **iOS 启动崩溃修复（3.3.2）**：3.1.1 / 3.3.0 / 3.3.1 的 IPA 把 `libAFNetworking.dylib`、`libproxy_server_ios.dylib` 的构建机绝对路径写进了主程序，真机启动时 dyld 报 `Library not loaded: /home/*/libAFNetworking.dylib` 直接闪退；3.3.2 起全部动态库改用 `@rpath` install name 并重新链接签名，旧版本用户请务必升级。
+- **桌面端自动更新基线修复（3.5.1）**：修正自动更新检查里写死的当前版本号（3.4.1 → 3.5.1），不会再误报有新版或重复下载更新包。
 - **远程整合包安装**：启动器安装包不内置 1.1GB 整合包，首次安装与后续「同步更新」都由启动器从 GitHub 下载最新 `.mrpack`，安装包更轻量，模组、材质包与光影随整合包持续同步更新。
 - **整合包安装崩溃修复**：解压/复制改为 `.part` 临时文件原子落盘，失败不再静默跳过；逐文件校验 JAR 完整性，磁盘空间不足直接提示；更新前清理旧 mods / resourcepacks / shaderpacks 残留，避免损坏模组导致 Fabric 启动崩溃。
 - **统一发布流水线**：每次发布同步更新三端安装包、SHA-256 校验文件与更新清单。
@@ -70,7 +72,7 @@
 ### iOS / iPadOS（`cn.mcserver.glasslauncher`）
 
 - 应用内更新检查读取本仓库 Releases API：`https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1`
-- 当前发布版本为 3.1.1（`MCServer-Glass-iOS-v3.1.1.ipa`），「立即更新」跳转本仓库 Releases 页面。
+- 当前发布版本为 3.3.2（`MCServer-Glass-iOS-v3.3.2.ipa`），修复 3.1.1 ~ 3.3.1 启动时 dyld 找不到 `libAFNetworking.dylib` 的崩溃，建议旧版本全部升级；「立即更新」跳转本仓库 Releases 页面。
 - 安装与更新方式：AltStore / SideStore / TrollStore / 自签工具。
 
 ### Windows 桌面端
@@ -83,9 +85,9 @@
 
 | 平台 | 产物 | 架构 / 位数 | 说明 |
 | --- | --- | --- | --- |
-| Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 3.1.1，单个通用包内含四种 ABI 与多架构 Java 运行环境；不内置整合包，体积更轻 |
-| iOS / iPadOS | IPA | arm64 | 3.1.1，iOS 26.5 SDK 交叉编译；接入 iOS 26 液态玻璃界面，修复虚拟鼠标箭头误显示，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
-| Windows | EXE | x64 | 3.1.1，极简黑白 UI，支持应用内自动更新 |
+| Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 3.3.2，单个通用包内含四种 ABI 与多架构 Java 运行环境；不内置整合包，体积更轻 |
+| iOS / iPadOS | IPA | arm64 | 3.3.2，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name 修复启动崩溃；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
+| Windows | EXE | x64 | 3.5.1，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
 | Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.0 |
 
@@ -98,17 +100,19 @@
 
 ```json
 {
-  "version": "3.1.1",
+  "version": "3.5.1",
   "tag": "v2.9.5",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.1.1-win-x64.exe",
-  "sha256": "c715d0e6942c38ce1590b24d20dccb6d68ca08f101a00b6ba5ff1a887d90706f",
-  "size": 62156444,
-  "notes": "MCServer 琉璃启动器 Windows 桌面端 3.1.1
-
-- 启动提速：native 库按签名缓存复用，二次启动不再每次删除并重新解压全部 native jar
-- 三端版本统一为 3.1.1，修复旧版启动器更新的兼容问题
-- 保留透明高级感品牌图标、深色玻璃界面、史蒂夫 3D 皮肤展示、应用内自动更新、后台静默下载与界面音效",
-  "publishedAt": "2026-12-20T23:40:00Z"
+  "publishedAt": "2026-12-21T17:36:05Z",
+  "notes": "MCServer Glass Windows 桌面端 3.5.1\n\n- 修复自动更新检查的当前版本基线（UpdateService.CurrentVersion 3.4.1 → 3.5.1），不再把已安装的 3.5.x 误判为旧版本\n- 版本号与请求 User-Agent 统一为 3.5.1\n- 延续 3.5.0：首次启动引导、皮肤页 3D 试穿、多人游戏实时 Ping、发现页 Modrinth 详情与安装、实验室工具、网络诊断",
+  "fileName": "MCServer-Glass-Desktop-v3.5.1-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.5.1-win-x64.exe",
+  "size": 61881538,
+  "sha256": "85a6ef3e760168702ef8957fac76858a60067dac1c20b71aab77ea7762dc25d7",
+  "platform": "windows-x64",
+  "minOS": "Windows 10 1809",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
+  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.5.1-win-x64.exe"
 }
 ```
 
@@ -119,14 +123,19 @@
 
 ```json
 {
-  "version": "3.1.1",
+  "version": "3.3.2",
   "tag": "v2.9.5",
-  "fileName": "MCServer-Glass-iOS-v3.1.1.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.1.1.ipa",
-  "size": 240372961,
-  "sha256": "134a8647eb5f868249c3037bbd3c7cc9b56a745ec7f247a7a3f0606db3d72626",
+  "publishedAt": "2026-12-21T17:36:05Z",
+  "notes": "MCServer Glass iOS / iPadOS 3.3.2\n\n- 修复 3.1.1 / 3.3.0 / 3.3.1 启动即闪退：dyld 报 \"Library not loaded: /home/*/libAFNetworking.dylib\"\n- 根因：Linux 交叉编译时 CMake 把 libAFNetworking、libproxy_server_ios 等 7 个动态库的 install name 写成了构建机绝对路径，主程序链接后继承了该路径，真机启动时 dyld 找不到该库直接崩溃\n- 修复：全部动态库改用 @rpath install name（LC_ID_DYLIB = @rpath/libAFNetworking.dylib 等），主程序重新链接为 @rpath/...，仅从 App 内 Frameworks 加载\n- 安装包仍为 iOS 14.0+ / arm64，已完成签名；3.1.1 ~ 3.3.1 用户请全部升级到此版本",
+  "fileName": "MCServer-Glass-iOS-v3.3.2.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.2.ipa",
+  "size": 222787033,
+  "sha256": "eb431e09b3c33b2d0b452f90ccd866a84aefcbe29fed596eaae67ae03ec426aa",
   "bundleId": "cn.mcserver.glasslauncher",
-  "minOS": "14.0"
+  "minOS": "14.0",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
+  "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.2.ipa"
 }
 ```
 
@@ -137,13 +146,22 @@
 
 ```json
 {
-  "version": "3.1.1",
-  "versionCode": 3100100,
+  "version": "3.3.2",
+  "versionCode": 33020000,
   "tag": "v2.9.5",
-  "fileName": "MCServer-Glass-Android-v3.1.1.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Android-v3.1.1.apk",
-  "size": 387356023,
-  "sha256": "d051e707ae4ef2cb07d2bb989f78a25f2e7a627ae6a5579f735e675b1c481ab3"
+  "publishedAt": "2026-12-21T17:36:05Z",
+  "notes": "MCServer Glass Android 3.3.2\n\n- 与 iOS 3.3.2 同步版本号（versionCode 33020000），重新打包并签名发布\n- 自动更新清单 latest-android.json 已指向 3.3.2，3.3.1 及更早版本可在应用内直接升级\n- 延续 3.3.1 触控键位：墨黑玻璃 / 瓷白主键圆角方键、黑白按下反转与 0.94x 回弹缩放、方向键与摇杆双预设\n- 延续三端统一的黑白界面、远程整合包安装与 SHA-256 校验自动更新",
+  "fileName": "MCServer-Glass-Android-v3.3.2.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Android-v3.3.2.apk",
+  "size": 387448012,
+  "sha256": "b394a7ab01345d41c515eabf9e421dd0246b77968833b1cea4ddfbccdb93c357",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
+  "supportedAbis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ]
 }
 ```
 
