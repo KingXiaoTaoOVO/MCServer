@@ -1,15 +1,15 @@
 {
-  "version": "3.2.0",
+  "version": "3.3.0",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T10:46:00+08:00",
-  "notes": "MCServer Glass iOS / iPadOS 3.2.0\n\n- 修复签名后启动闪退：修正主程序依赖的第三方动态库加载路径（原先指向构建机绝对路径，iOS 启动时找不到 dylib 必然崩溃），改为 @loader_path/Frameworks 相对加载\n- 修复安装后仍是旧图标：重新生成全部 AppIcon 集与 Assets.car 并写入新版深海军蓝玻璃底蓝色晶体图标，移除旧 CFBundleIconName 指向\n- 显示名统一为英文 MCServer Glass（Info.plist 及各语言 InfoPlist.strings），同时修复扩展 bundle id 与宿主一致\n- 由于 iOS 会缓存同 bundle id 的桌面图标，安装 3.2.0 前请先卸载旧版再安装；版本 3.2.0（Build 3200000）",
-  "fileName": "MCServer-Glass-iOS-v3.2.0.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.2.0.ipa",
-  "size": 223595653,
-  "sha256": "4c61dcff35b42c096414666f6cde485c8845d15ebc4df9741d4a8a623a44c8c8",
+  "publishedAt": "2026-12-21T05:35:57Z",
+  "notes": "MCServer Glass iOS / iPadOS 3.3.0\n\n- Android 与 iOS 共用同一套黑白移动端界面：首页 / 实例 / 发现 / 账户 / 设置，布局、样式、图标与动效完全一致\n- 首页 Hero 启动卡、四宫格统计、官方整合包、启动器更新、多人游戏直连、游玩洞察柱状图与每日挑战\n- 发现页接入 Modrinth，支持整合包 / 模组 / 资源包 / 光影分类与搜索\n- 浅色 / 深色 / 跟随系统主题，独立底部 Dock 与实例切换面板\n- 原生层使用 WKWebView 承载共享界面，已于 iOS 26.5 SDK 重新交叉编译并完成签名\n- - 与 Android / iOS / Windows 共用同一套黑白高定界面、图标、账号体系与发布通道\n- 移除全部外部品牌文案，统一为 MCServer Glass 自有产品呈现",
+  "fileName": "MCServer-Glass-iOS-v3.3.0.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.0.ipa",
+  "size": 223167875,
+  "sha256": "73ce42181cbe085601b41428540faf310974762f21496e3a0c40f27bb4c88f3a",
   "bundleId": "cn.mcserver.glasslauncher",
   "minOS": "14.0",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.2.0.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.0.ipa"
 }
