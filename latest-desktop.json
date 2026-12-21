@@ -1,15 +1,15 @@
 {
-  "version": "3.3.0",
+  "version": "3.4.0",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T12:04:44+08:00",
-  "notes": "MCServer Glass Windows 桌面端 3.3.0\n\n- 全新 Axolotl / Modrinth 风格浅色界面：雾白背景、纯白圆角卡片、绿色品牌强调色、精简图标侧栏\n- 首页重做：问候 Hero、可拖动旋转 3D 皮肤预览、数据概览卡、快速启动、官方整合包 / 启动器更新 / 快捷入口\n- 整合包、版本管理、模组与光影、账号、设置、关于、下载弹窗与启动动画全站统一重做\n- 修复设置页窗口宽高输入框错位重叠与旧版统计卡裁切\n- 新图标：透明背景、圆角黑色方块 + 白色播放箭头，已写入 EXE 图标资源\n- 版本号升级至 3.3.0，支持应用内自动更新",
-  "fileName": "MCServer-Glass-Desktop-v3.3.0-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.3.0-win-x64.exe",
-  "size": 61810512,
-  "sha256": "2bc2888f4d84a6d9825ef4acc648ecbc5bc41264cc1fdf6432ad5309ce71bf05",
+  "publishedAt": "2026-12-21T12:32:59+08:00",
+  "notes": "MCServer Glass Windows 桌面端 3.4.0\n\n- 完全按照 Axolotl Launcher 的界面结构重做，并改为纯黑白灰配色：左侧 64px 圆角图标导航栏、顶部 48px 标题栏、左上 16px 圆角主视口、右侧 300px 可折叠侧栏\n- 动效：导航选中滑块平滑滑动、页面切换淡入上移、侧栏折叠展开过渡、按钮悬停缩放\n- 首页小部件化：启动 Hero 卡、最近项目、官方整合包、启动器更新、启动配置、日历、内容概览、皮肤预览、快捷入口\n- 右侧栏：正在游玩身份账号卡、本周游玩洞察、每日挑战、最新动态\n- 新增发现页：整合包 / 模组 / 资源包 / 光影分类浏览，接入 Modrinth 搜索与精选\n- 新增世界、截图、多人游戏页面；账号页与设置页同步新风格\n- 修复并统一 3.4.0 版本号，支持应用内自动更新\n- 沿用透明背景圆角黑底白箭头图标",
+  "fileName": "MCServer-Glass-Desktop-v3.4.0-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.4.0-win-x64.exe",
+  "size": 61828307,
+  "sha256": "5dc017c2902644202d97feaf24a5df322c855ed8ab613815adfd7dbb056a5885",
   "platform": "windows-x64",
   "minOS": "Windows 10 1809",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.3.0-win-x64.exe"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.4.0-win-x64.exe"
 }
