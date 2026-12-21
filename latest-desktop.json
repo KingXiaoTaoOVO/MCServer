@@ -1,15 +1,15 @@
 {
-  "version": "3.1.1",
+  "version": "3.2.0",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-20T23:40:00Z",
-  "notes": "MCServer 琉璃启动器 Windows 桌面端 3.1.1\n\n- 启动提速：native 库按签名缓存复用，二次启动不再每次删除并重新解压全部 native jar\n- 三端版本统一为 3.1.1，修复旧版启动器更新的兼容问题\n- 保留透明高级感品牌图标、深色玻璃界面、史蒂夫 3D 皮肤展示、应用内自动更新、后台静默下载与界面音效",
-  "fileName": "MCServer-Glass-Desktop-v3.1.1-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.1.1-win-x64.exe",
-  "size": 62156444,
-  "sha256": "c715d0e6942c38ce1590b24d20dccb6d68ca08f101a00b6ba5ff1a887d90706f",
+  "publishedAt": "2026-12-21T10:46:00+08:00",
+  "notes": "MCServer Glass Windows 桌面端 3.2.0\n\n- 中文名统一改为英文 MCServer Glass，图标统一为深海军蓝玻璃底蓝色晶体图标\n- 使用 .NET 10 重新完整编译单文件 EXE（版本 3.2.0.0）\n- 保留深色玻璃界面、史蒂夫 3D 皮肤展示、应用内自动更新与界面音效",
+  "fileName": "MCServer-Glass-Desktop-v3.2.0-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.2.0-win-x64.exe",
+  "size": 62280860,
+  "sha256": "7b4cd1ab75b346e10ae56bc20426b8d9234c1922844b7feaa5522c6916da42bd",
   "platform": "windows-x64",
   "minOS": "Windows 10 1809",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.1.1-win-x64.exe"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.2.0-win-x64.exe"
 }
