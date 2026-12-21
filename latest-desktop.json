@@ -1,15 +1,15 @@
 {
-  "version": "3.4.0",
+  "version": "3.4.1",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T12:32:59+08:00",
-  "notes": "MCServer Glass Windows 桌面端 3.4.0\n\n- 完全按照 Axolotl Launcher 的界面结构重做，并改为纯黑白灰配色：左侧 64px 圆角图标导航栏、顶部 48px 标题栏、左上 16px 圆角主视口、右侧 300px 可折叠侧栏\n- 动效：导航选中滑块平滑滑动、页面切换淡入上移、侧栏折叠展开过渡、按钮悬停缩放\n- 首页小部件化：启动 Hero 卡、最近项目、官方整合包、启动器更新、启动配置、日历、内容概览、皮肤预览、快捷入口\n- 右侧栏：正在游玩身份账号卡、本周游玩洞察、每日挑战、最新动态\n- 新增发现页：整合包 / 模组 / 资源包 / 光影分类浏览，接入 Modrinth 搜索与精选\n- 新增世界、截图、多人游戏页面；账号页与设置页同步新风格\n- 修复并统一 3.4.0 版本号，支持应用内自动更新\n- 沿用透明背景圆角黑底白箭头图标",
-  "fileName": "MCServer-Glass-Desktop-v3.4.0-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.4.0-win-x64.exe",
-  "size": 61828307,
-  "sha256": "5dc017c2902644202d97feaf24a5df322c855ed8ab613815adfd7dbb056a5885",
+  "publishedAt": "2026-12-21T05:35:57Z",
+  "notes": "MCServer Glass Windows 桌面端 3.4.1\n\n- 桌面端专属黑白旗舰排版：左侧 64px 图标导航栏、顶部 48px 标题栏、圆角主视口、右侧 300px 可折叠侧栏\n- 动效：导航滑块平滑滑动、页面切换淡入上移、侧栏折叠展开过渡、按钮悬停缩放\n- 首页小部件：启动 Hero 卡、最近项目、官方整合包、启动器更新、启动配置、日历、内容概览、皮肤预览、快捷入口\n- 右侧栏：账号卡、本周游玩洞察、每日挑战、最新动态\n- 发现页：整合包 / 模组 / 资源包 / 光影分类浏览，接入 Modrinth 搜索与精选\n- 桌面端全量移除外部品牌文案，统一 MCServer Glass 自有品牌表达\n- 与 Android / iOS 共用同一套版本号与更新服务，支持应用内自动更新\n- 沿用透明背景圆角黑底白箭头图标",
+  "fileName": "MCServer-Glass-Desktop-v3.4.1-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.4.1-win-x64.exe",
+  "size": 61827625,
+  "sha256": "bb854007fa476f65000299aeb761c36802059fff59bcbe37ab9ed0546cf7560a",
   "platform": "windows-x64",
   "minOS": "Windows 10 1809",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.4.0-win-x64.exe"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.4.1-win-x64.exe"
 }
