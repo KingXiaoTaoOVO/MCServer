@@ -1,15 +1,15 @@
 {
-  "version": "3.3.4",
+  "version": "3.3.6",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-22T16:50:30Z",
-  "notes": "MCServer Glass iOS / iPadOS 3.3.4\n\n- 修复安装后点击图标立刻闪退（EXC_CRASH / SIGABRT，termination namespace=DYLD，reason=\"__DATA_CONST segment missing SG_READ_ONLY flag\"）：主程序 MCServerGlass 在 Linux 上用 zig cc + LLD 链接，__DATA_CONST 段加载命令的 flags 缺少 SG_READ_ONLY(0x10)，iOS 15+ 的 dyld 在 dyld4::prepare 阶段直接 abort；3.3.4 在签名前给主程序的 __DATA_CONST 补上 SG_READ_ONLY，并用 zsign 重新签名\n- 真机模拟环境复测：在 vphone-windows 的 iPhone 虚拟机（iPhone 17,3 / iOS 27.0.1）上安装 3.3.4 实测启动成功\n- 图标保持 3.3.3 的「黑底圆角方块 + 白色播放三角」黑白图标（CFBundleIcons/CFBundleIconFiles 指向 12 张新版散装 PNG）\n- 版本 3.3.4（CFBundleVersion 3304000）；嵌套组件 PocketJJITHelper.appex / PocketJJITCoordinator.framework 同步 3.3.4；iOS 14.0+ / arm64",
-  "fileName": "MCServer-Glass-iOS-v3.3.4.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.4.ipa",
-  "size": 222992971,
-  "sha256": "dcc2b4740ecfc1db30b6bca1682d427b5befb4fcc793b885a085b013b2e0879e",
+  "publishedAt": "2026-12-22T17:57:08Z",
+  "notes": "MCServer Glass iOS / iPadOS 3.3.6\n\n- 修复 TXM selector 24 拒绝（内核日志 TXM [Error]: CodeSignature: selector: 24 | 0x72 | 0x2A | 3，错误码 0x00032A72；dyld 报 libAFNetworking.dylib code signature invalid）：包内 7 个由 zig cc + LLD 链接的自建 dylib（libAFNetworking / libMCServerAccountJNI / libawt_headless / libawt_xawt / liblwjgl341compat / libproxy_server_ios / libtinygl4angle）的 Mach-O 段大小没有按 16KB 页对齐（ld64 会向上取整，LLD 直接写原始大小，如 libAFNetworking __TEXT vmsize/filesize 0x2e670）。TXM 的 selector-24 校验要求段尺寸为整页，CodeDirectory 的 execSegLimit 落在页中间会被直接拒绝；3.3.6 在签名前把 21 个段的 vmsize/filesize 向上取整到 16KB 边界（仅改写 LC_SEGMENT_64，不移动字节，scripts/fix_segment_align.py）\n- 延续 3.3.5：剥离全部 161 个嵌套 dylib / framework 的 entitlements blob（iOS 27 AMFI 不允许非主程序携带 entitlements，scripts/strip_nested_entitlements.py）\n- 延续 3.3.4：主程序 __DATA_CONST 补 SG_READ_ONLY（修复 dyld \"__DATA_CONST segment missing SG_READ_ONLY flag\"，scripts/fix_macho_data_const.py）\n- 图标保持 3.3.3 起的「黑底圆角方块 + 白色播放三角」黑白图标（12 张散装 AppIcon PNG 与 CFBundleIcons 均为新版）\n- 版本 3.3.6（CFBundleVersion 3306000）；嵌套组件 PocketJJITHelper.appex / PocketJJITCoordinator.framework 同步 3.3.6；iOS 14.0+ / arm64\n- 验证状态：3.3.6 已完成构建、重签与签名结构校验；vphone-windows 测试机本轮离线，iPhone 虚拟机上的复测结论待补；此前 3.3.4 的「已实测启动成功」表述有误（3.3.4 只消除了第一层 dyld 崩溃，随后卡在 libAFNetworking.dylib 加载），已更正",
+  "fileName": "MCServer-Glass-iOS-v3.3.6.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.6.ipa",
+  "size": 222959771,
+  "sha256": "eacb3aabe6e212b4e61c7ef375a2691340cf635c71e374ffc8485a98406083b7",
   "bundleId": "cn.mcserver.glasslauncher",
   "minOS": "14.0",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.4.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.6.ipa"
 }
