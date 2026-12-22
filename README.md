@@ -23,7 +23,7 @@
 | 官方整合包 | 1.15.0 | `MCServer-Fabric-26.3-Client-1.15.0.mrpack` | `latest-pack.json` |
 | Android | 3.3.3 | `MCServer-Glass-Android-v3.3.3.apk` | `latest-android.json` |
 | iOS / iPadOS | 3.3.3 | `MCServer-Glass-iOS-v3.3.3.ipa` | `latest-ios.json` |
-| Windows x64 | 3.5.1 | `MCServer-Glass-Desktop-v3.5.1-win-x64.exe` | `latest-desktop.json` |
+| Windows x64 | 3.5.2 | `MCServer-Glass-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
 
 私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
 
