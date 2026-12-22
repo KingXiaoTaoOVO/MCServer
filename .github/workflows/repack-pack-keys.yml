@@ -1,0 +1,38 @@
+name: Repack official client modpack
+
+on:
+  workflow_dispatch:
+    inputs:
+      old_version:
+        description: Current published pack version
+        required: true
+        default: '1.15.0'
+      new_version:
+        description: New pack version to publish
+        required: true
+        default: '1.15.1'
+      tag:
+        description: GitHub Release tag that hosts the pack
+        required: true
+        default: 'v2.9.5'
+
+permissions:
+  contents: write
+
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout release hub
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Patch options.txt and replace release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLD_VERSION: ${{ inputs.old_version }}
+          NEW_VERSION: ${{ inputs.new_version }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: python3 .github/scripts/repack_pack.py
