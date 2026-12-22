@@ -3,7 +3,7 @@
   "name": "MCServer Fabric 26.3 统一客户端整合包",
   "tag": "v2.9.5",
   "publishedAt": "2026-12-22T16:29:23+08:00",
-  "notes": "统一客户端整合包 1.15.0：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCSGlass 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。全部模组、材质包与光影内嵌 overrides，files 为空，零 CDN 外链下载。启动器安装包不内置整合包，首次安装与后续更新均由启动器从 GitHub 远程下载并校验安装。；1.15.1 更新：整合包内置当前客户端完整 182 项按键键位配置（options.txt），修复此前仅内置 1 项键位的问题。",
+  "notes": "统一客户端整合包 1.15.0：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCSGlass 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。全部模组、材质包与光影内嵌 overrides，files 为空，零 CDN 外链下载。启动器安装包不内置整合包，首次安装与后续更新均由启动器从 GitHub 远程下载并校验安装；1.15.1 更新：整合包内置当前客户端完整 182 项按键键位配置（options.txt），修复此前仅内置 1 项键位的问题。",
   "fileName": "MCServer-Fabric-26.3-Client-1.15.1.mrpack",
   "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.1.mrpack",
   "size": 1197431537,
