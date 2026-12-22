@@ -20,7 +20,7 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包 | 1.15.0 | `MCServer-Fabric-26.3-Client-1.15.0.mrpack` | `latest-pack.json` |
+| 官方整合包 | 1.15.1 | `MCServer-Fabric-26.3-Client-1.15.1.mrpack` | `latest-pack.json` |
 | Android | 3.3.3 | `MCServer-Glass-Android-v3.3.3.apk` | `latest-android.json` |
 | iOS / iPadOS | 3.3.3 | `MCServer-Glass-iOS-v3.3.3.ipa` | `latest-ios.json` |
 | Windows x64 | 3.5.2 | `MCServer-Glass-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
@@ -32,7 +32,8 @@
 ## 三端统一特性
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.0.mrpack`。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.1.mrpack`。
+- **1.15.1 整合包内容**：在 1.15.0 基础上同步当前客户端完整 182 项按键键位配置（`options.txt`），修复此前整合包仅内置 1 项键位的问题；模组、材质包与光影内容与 1.15.0 保持一致。
 - **1.15.0 整合包内容**：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCSGlass 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。
 - **1.14.0 整合包内容**：客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），移除含后门的旧版 VillagerNews 与旧移动端整合包；移除 512x 材质，换装小困 256x v2.8 四件套材质包与 iterationT 3.2.0 光影，并内置 Iris 1.12.3。1.14.0 起所有外部资源直接内嵌在 mrpack 的 overrides 中，不再外链单独下载，修复手机导入整合包时文件下载失败；发布页不再单独上传 mod、材质包或光影。
 - **三端透明描边触控布局**：Android / iOS 内置方向键与虚拟摇杆两套官方预设，全部改为透明背景 + 高级白色描边的大号按钮，按操作分区排布、互不重叠，可在启动器控制布局设置中切换。
@@ -90,7 +91,7 @@
 | iOS / iPadOS | IPA | arm64 | 3.3.3，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，图标换新为黑白播放图标并移除导致空白图标的 `CFBundleIconName`；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
 | Windows | EXE | x64 | 3.5.1，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
-| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.0 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.1 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
 
