@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.1",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.1（PC / Linux / macOS / Android / iOS 通用）：在 1.15.0 基础上同步当前客户端完整 182 项按键键位配置（options.txt），保留 MuoniumPlayer 2.8.1、MCSGlass 毛玻璃主题资源包等全部内容；全部模组、材质包与光影内嵌 overrides，零 CDN 外链下载。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
