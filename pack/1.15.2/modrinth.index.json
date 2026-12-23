@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.2",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.2（PC / Linux / macOS / Android / iOS 通用）：在 1.15.1 基础上调整默认启用的资源包与光影——小困 256x 系列、INF_SE_256、MCSGlass 本地包全部改为默认停用，光影 iterationT 3.2.0 默认关闭（enableShaders=false）；仅保留模组自带资源包（tacz_resources、punchy:punchy）与动作类材质包（DetailedAnimations、FreshMovesPlus、HyperPunchy）为默认启用；同步更新 MCSGlass 精简版界面资源包 v0.7（只保留 Dialog 菜单所需字形贴图，移除 TAB/计分板旧 glyph）。全部模组、材质包与光影内嵌 overrides，零 CDN 外链下载。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}

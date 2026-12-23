@@ -1,16 +1,16 @@
 {
-  "version": "1.15.1",
+  "version": "1.15.2",
   "name": "MCServer Fabric 26.3 统一客户端整合包",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-22T16:29:23+08:00",
-  "notes": "统一客户端整合包 1.15.0：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCSGlass 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。全部模组、材质包与光影内嵌 overrides，files 为空，零 CDN 外链下载。启动器安装包不内置整合包，首次安装与后续更新均由启动器从 GitHub 远程下载并校验安装；1.15.1 更新：整合包内置当前客户端完整 182 项按键键位配置（options.txt），修复此前仅内置 1 项键位的问题。",
-  "fileName": "MCServer-Fabric-26.3-Client-1.15.1.mrpack",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.1.mrpack",
-  "size": 1197431537,
-  "sha256": "25238aaae0240e1dfa71491122884dbf0f75c65cc38f96b6f9a2666ee2cfb030",
-  "sha1": "4a1cdc4dd0183d81e4a3a8023df190e1ebd8fb6d",
+  "publishedAt": "2026-12-24T03:09:05+08:00",
+  "notes": "统一客户端整合包 1.15.0：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCSGlass 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。全部模组、材质包与光影内嵌 overrides，files 为空，零 CDN 外链下载。启动器安装包不内置整合包，首次安装与后续更新均由启动器从 GitHub 远程下载并校验安装；1.15.1 更新：整合包内置当前客户端完整 182 项按键键位配置（options.txt），修复此前仅内置 1 项键位的问题。；1.15.2 更新：默认停用全部材质包与光影——小困 256x 四件套、INF_SE_256、MCSGlass 本地资源包不再默认启用，光影 iterationT 3.2.0 默认关闭（enableShaders=false）；仅保留模组自带资源包（tacz_resources、punchy:punchy）与动作类材质包（DetailedAnimations、FreshMovesPlus、HyperPunchy）默认启用；同步换装 MCSGlass 精简版界面资源包 v0.7（只保留 Dialog 菜单所需字形贴图，移除 TAB 与计分板旧 glyph）。",
+  "fileName": "MCServer-Fabric-26.3-Client-1.15.2.mrpack",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.2.mrpack",
+  "size": 1197483218,
+  "sha256": "ff98f8b75f2290014b9fe8c1a190f8ebc1333568e61bfb209b0261e728ac8f2f",
+  "sha1": "6d73b0ca46d37a760f2c9848ecee2e750d7750e7",
   "mirrorUrls": [
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.1.mrpack?v=4a1cdc4dd0"
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.2.mrpack?v=6d73b0ca46"
   ],
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5"
 }
