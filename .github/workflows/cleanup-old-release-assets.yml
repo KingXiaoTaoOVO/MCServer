@@ -1,0 +1,22 @@
+name: Cleanup old release assets
+
+on:
+  push:
+    paths:
+      - '.github/cleanup-old-release-assets.trigger'
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old version assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in 917030559 917436764 917438314 922763169 922919012 923071185; do
+            echo "Deleting asset $id"
+            gh api --method DELETE "repos/${{ github.repository }}/releases/assets/$id"
+          done
