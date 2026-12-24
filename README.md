@@ -20,7 +20,7 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包 | 1.15.3 | `MCServer-Fabric-26.3-Client-1.15.3.mrpack` | `latest-pack.json` |
+| 官方整合包 | 1.15.4 | `MCServer-Fabric-26.3-Client-1.15.4.mrpack` | `latest-pack.json` |
 | Android | 3.3.3 | `MCServer-Glass-Android-v3.3.3.apk` | `latest-android.json` |
 | iOS / iPadOS | 3.3.6 | `MCServer-Glass-iOS-v3.3.6.ipa` | `latest-ios.json` |
 | Windows x64 | 3.5.2 | `MCServer-Glass-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
@@ -32,7 +32,8 @@
 ## 三端统一特性
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.3.mrpack`。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.4.mrpack`。
+- **1.15.4 整合包内容**：内置的 MuoniumPlayer 由 2.8.1 更新至 3.0.0（由上游 3.0.0 源码 26.3-fabric 编译打包，修复客户端启动后反复提示「新版本 3.0.0 已就绪」的问题，并带来 3.0.0 全部改动，如 6 位邀请码加入好友房间）；其余模组、材质包与光影设置与 1.15.3 保持一致。
 - **1.15.3 整合包内容**：内置 GameClub 0.8.3-26.3.30（`overrides/mods/gameclub-26.3.jar`，53 个多人小游戏，按 Esc 暂停菜单点击「游戏俱乐部」打开）；Fabric 26.3 模组服同步安装同版本服务端并已在 zMenu 增加「游戏俱乐部」入口与 `/gameclub` 菜单；继续默认停用全部材质包与光影（小困 256x、`INF_SE_256`、`MCSGlass-Pack.zip` 与 iterationT 3.2.0 均默认关闭），仅保留模组自带资源包与动作类材质包默认启用。
 - **1.15.2 整合包内容**：默认停用全部材质包与光影——小困 256x 四件套、INF_SE_256、MCSGlass 本地资源包不再默认启用，光影 iterationT 3.2.0 默认关闭（`config/iris.properties` 中 `enableShaders=false` 并移除 `options.txt` 的 `shaderPack` 行）；仅保留模组自带资源包（`tacz_resources`、`punchy:punchy`）与动作类材质包（`DetailedAnimationsV0.19`、`FreshMovesPlus-26.3`、`HyperPunchy-v2.8`）默认启用；同步换装 MCSGlass 精简版界面资源包 v0.7（只保留 Dialog 菜单所需字形贴图，移除 TAB 与计分板旧 glyph，7 套主题包体积由约 240KB 降至约 137KB）。
 - **1.15.1 整合包内容**：在 1.15.0 基础上同步当前客户端完整 182 项按键键位配置（`options.txt`），修复此前整合包仅内置 1 项键位的问题；模组、材质包与光影内容与 1.15.0 保持一致。
@@ -94,7 +95,7 @@
 | iOS / iPadOS | IPA | arm64 | 3.3.6，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
 | Windows | EXE | x64 | 3.5.1，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
-| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.3 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.4 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
 
