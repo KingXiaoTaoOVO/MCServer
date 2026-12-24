@@ -2,14 +2,14 @@
   "version": "3.5.2",
   "tag": "v2.9.5",
   "publishedAt": "2026-12-22T06:47:38.615Z",
-  "notes": "MCServer Glass Windows 桌面端 3.5.2\n\n- 修复无端口地址不解析 Minecraft SRV 记录的问题：只填 mc.pcb.im 现在会自动解析到 mc-direct.pcb.im:5051 直连游戏服，不再落到慢速 Minekube Connect 中继\n- 服务器状态 Ping 与启动游戏均使用 SRV 解析后的实际主机和端口，修复只有填写 mc.pcb.im:5051 才能直连的问题\n- 修复 Handshake 包长，避免被 Velocity 拒绝连接\n- 版本号与自动更新基线统一为 3.5.2，3.5.1 及更早版本可自动升级",
-  "fileName": "MCServer-Glass-Desktop-v3.5.2-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.5.2-win-x64.exe",
+  "notes": "MCServer Launcher Windows 桌面端 3.5.2\n\n- 修复无端口地址不解析 Minecraft SRV 记录的问题：只填 mc.pcb.im 现在会自动解析到 mc-direct.pcb.im:5051 直连游戏服，不再落到慢速 Minekube Connect 中继\n- 服务器状态 Ping 与启动游戏均使用 SRV 解析后的实际主机和端口，修复只有填写 mc.pcb.im:5051 才能直连的问题\n- 修复 Handshake 包长，避免被 Velocity 拒绝连接\n- 版本号与自动更新基线统一为 3.5.2，3.5.1 及更早版本可自动升级",
+  "fileName": "MCServerLauncher-Desktop-v3.5.2-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-Desktop-v3.5.2-win-x64.exe",
   "size": 61884229,
   "sha256": "3bf98b6fc6719d7ac38a1322719ffc4e56ef96a8a5a340806ffadfe14ddd9f2a",
   "platform": "windows-x64",
   "minOS": "Windows 10 1809",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.5.2-win-x64.exe"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-Desktop-v3.5.2-win-x64.exe"
 }

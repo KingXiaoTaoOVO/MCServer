@@ -2,14 +2,14 @@
   "version": "3.3.7",
   "tag": "v2.9.5",
   "publishedAt": "2026-12-23T05:27:34Z",
-  "notes": "MCServer Glass iOS / iPadOS 3.3.7\n\n- 最新版 iOS 客户端（3.3.7），自动更新清单 latest-ios.json 已指向 3.3.7\n- 安装包由 release v2.9.5 提供",
-  "fileName": "MCServer-Glass-iOS-v3.3.7.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.7.ipa",
+  "notes": "MCServer Launcher iOS / iPadOS 3.3.7\n\n- 最新版 iOS 客户端（3.3.7），自动更新清单 latest-ios.json 已指向 3.3.7\n- 安装包由 release v2.9.5 提供",
+  "fileName": "MCServerLauncher-iOS-v3.3.7.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-iOS-v3.3.7.ipa",
   "size": 216127398,
   "sha256": "c7a30fdcdb1e8aa05df507cac3dd0a927b544e7563d3c24afd6df633466c5223",
-  "bundleId": "cn.mcserver.glasslauncher",
+  "bundleId": "cn.mcserver.launcher",
   "minOS": "14.0",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.7.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-iOS-v3.3.7.ipa"
 }

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/launcher_banner.png" width="820" alt="MCServer 琉璃启动器">
+  <img src="assets/brand/launcher_banner.png" width="820" alt="MCServer Launcher">
 </p>
 
 <p align="center">
@@ -10,9 +10,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-334155?style=for-the-badge" alt="License"></a>
 </p>
 
-# MCServer 琉璃启动器 · 发布与自动更新中心
+# MCServer Launcher · 发布与自动更新中心
 
-本仓库是 **MCServer 琉璃启动器** 的公共发布通道与自动更新数据源，统一托管 Android、iOS / iPadOS 与 Windows 桌面端的版本清单、发布说明和品牌资源。
+本仓库是 **MCServer Launcher** 的公共发布通道与自动更新数据源，统一托管 Android、iOS / iPadOS 与 Windows 桌面端的版本清单、发布说明和品牌资源。
 
 ## 下载
 
@@ -21,9 +21,9 @@
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
 | 官方整合包 | 1.15.4 | `MCServer-Fabric-26.3-Client-1.15.4.mrpack` | `latest-pack.json` |
-| Android | 3.3.3 | `MCServer-Glass-Android-v3.3.3.apk` | `latest-android.json` |
-| iOS / iPadOS | 3.3.6 | `MCServer-Glass-iOS-v3.3.6.ipa` | `latest-ios.json` |
-| Windows x64 | 3.5.2 | `MCServer-Glass-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
+| Android | 3.3.4 | `MCServerLauncher-Android-v3.3.4.apk` | `latest-android.json` |
+| iOS / iPadOS | 3.3.7 | `MCServerLauncher-iOS-v3.3.7.ipa` | `latest-ios.json` |
+| Windows x64 | 3.5.2 | `MCServerLauncher-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
 
 私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
 
@@ -32,16 +32,16 @@
 ## 三端统一特性
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCSGlass 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.4.mrpack`。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.4.mrpack`。
 - **1.15.4 整合包内容**：内置的 MuoniumPlayer 由 2.8.1 更新至 3.0.0（由上游 3.0.0 源码 26.3-fabric 编译打包，修复客户端启动后反复提示「新版本 3.0.0 已就绪」的问题，并带来 3.0.0 全部改动，如 6 位邀请码加入好友房间）；其余模组、材质包与光影设置与 1.15.3 保持一致。
-- **1.15.3 整合包内容**：内置 GameClub 0.8.3-26.3.30（`overrides/mods/gameclub-26.3.jar`，53 个多人小游戏，按 Esc 暂停菜单点击「游戏俱乐部」打开）；Fabric 26.3 模组服同步安装同版本服务端并已在 zMenu 增加「游戏俱乐部」入口与 `/gameclub` 菜单；继续默认停用全部材质包与光影（小困 256x、`INF_SE_256`、`MCSGlass-Pack.zip` 与 iterationT 3.2.0 均默认关闭），仅保留模组自带资源包与动作类材质包默认启用。
-- **1.15.2 整合包内容**：默认停用全部材质包与光影——小困 256x 四件套、INF_SE_256、MCSGlass 本地资源包不再默认启用，光影 iterationT 3.2.0 默认关闭（`config/iris.properties` 中 `enableShaders=false` 并移除 `options.txt` 的 `shaderPack` 行）；仅保留模组自带资源包（`tacz_resources`、`punchy:punchy`）与动作类材质包（`DetailedAnimationsV0.19`、`FreshMovesPlus-26.3`、`HyperPunchy-v2.8`）默认启用；同步换装 MCSGlass 精简版界面资源包 v0.7（只保留 Dialog 菜单所需字形贴图，移除 TAB 与计分板旧 glyph，7 套主题包体积由约 240KB 降至约 137KB）。
+- **1.15.3 整合包内容**：内置 GameClub 0.8.3-26.3.30（`overrides/mods/gameclub-26.3.jar`，53 个多人小游戏，按 Esc 暂停菜单点击「游戏俱乐部」打开）；Fabric 26.3 模组服同步安装同版本服务端并已在 zMenu 增加「游戏俱乐部」入口与 `/gameclub` 菜单；继续默认停用全部材质包与光影（小困 256x、`INF_SE_256`、`MCServer-Pack.zip` 与 iterationT 3.2.0 均默认关闭），仅保留模组自带资源包与动作类材质包默认启用。
+- **1.15.2 整合包内容**：默认停用全部材质包与光影——小困 256x 四件套、INF_SE_256、MCServer 本地资源包不再默认启用，光影 iterationT 3.2.0 默认关闭（`config/iris.properties` 中 `enableShaders=false` 并移除 `options.txt` 的 `shaderPack` 行）；仅保留模组自带资源包（`tacz_resources`、`punchy:punchy`）与动作类材质包（`DetailedAnimationsV0.19`、`FreshMovesPlus-26.3`、`HyperPunchy-v2.8`）默认启用；同步换装 MCServer 精简版界面资源包 v0.7（只保留 Dialog 菜单所需字形贴图，移除 TAB 与计分板旧 glyph，7 套主题包体积由约 240KB 降至约 137KB）。
 - **1.15.1 整合包内容**：在 1.15.0 基础上同步当前客户端完整 182 项按键键位配置（`options.txt`），修复此前整合包仅内置 1 项键位的问题；模组、材质包与光影内容与 1.15.0 保持一致。
-- **1.15.0 整合包内容**：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCSGlass 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。
+- **1.15.0 整合包内容**：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCServer 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。
 - **1.14.0 整合包内容**：客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），移除含后门的旧版 VillagerNews 与旧移动端整合包；移除 512x 材质，换装小困 256x v2.8 四件套材质包与 iterationT 3.2.0 光影，并内置 Iris 1.12.3。1.14.0 起所有外部资源直接内嵌在 mrpack 的 overrides 中，不再外链单独下载，修复手机导入整合包时文件下载失败；发布页不再单独上传 mod、材质包或光影。
 - **三端透明描边触控布局**：Android / iOS 内置方向键与虚拟摇杆两套官方预设，全部改为透明背景 + 高级白色描边的大号按钮，按操作分区排布、互不重叠，可在启动器控制布局设置中切换。
 - **启动提速**：Android 12 小时内核心文件未变化时跳过重复完整哈希校验；Windows 桌面端按签名复用已解压 native 库，二次启动不再重复解压。
-- **多端自动更新**：Android 为 3.3.3，iOS / iPadOS 为 3.3.6（修复启动崩溃链路），Windows 桌面端为 3.5.2；Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
+- **多端自动更新**：Android 为 3.3.4，iOS / iPadOS 为 3.3.7，Windows 桌面端为 3.5.2；Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
 - **iOS 启动崩溃链路修复（3.3.4 → 3.3.5 → 3.3.6）**：3.3.3 的 `.ips` 为 `EXC_CRASH / SIGABRT`、`termination.reasons = ["__DATA_CONST segment missing SG_READ_ONLY flag"]`（`dyld4::prepare` → `dyld4::halt`）：主程序用 Linux 上的 zig cc + LLD 链接，`__DATA_CONST` 段加载命令的 `flags` 缺少 `SG_READ_ONLY (0x10)`，iOS 15+ 的 dyld 直接拒绝加载并 abort；3.3.4 在 zsign 签名前由 `launchers/ios/scripts/fix_macho_data_const.py` 补上 `SG_READ_ONLY` 并重新签名。vphone 虚拟机复测发现 3.3.4 只消除了第一层崩溃，随后卡在加载第一个自建子库 `libAFNetworking.dylib`（`code signature invalid`）：3.3.5 新增 `strip_nested_entitlements.py`，剥离全部 161 个嵌套 dylib / framework 的 entitlements blob（iOS 27 AMFI 不允许非主程序携带 entitlements，内核串口日志 `AMFI: constraint violation ... has entitlements but is not a main binary`）；3.3.6 针对内核日志 `TXM [Error]: CodeSignature: selector: 24 | 0x72 | 0x2A | 3`（0x00032A72），新增 `fix_segment_align.py` 在签名前把 7 个 LLD 链接的自建 dylib 的 21 个段向上取整到 16KB 页边界（如 `libAFNetworking.dylib` 的 `__TEXT` vmsize/filesize `0x2e670` → `0x30000`），修复 TXM selector-24 对非整页段尺寸的拒绝。3.3.6 已在 vphone-windows 的 iPhone 虚拟机（iPhone 17,3 / iOS 27.0.1）上实测安装并启动成功、正常进入首页（首页显示版本 3.3.6），桌面图标为黑白播放图标；3.3.4 的「已实测启动成功」表述有误并已更正（3.3.4 只消除了第一层 dyld 崩溃）。
 - **移动端图标换新（3.3.3）**：iOS / iPadOS 与 Android 安装包里的全部图标统一换成 3.3.0 起的「黑底圆角方块 + 白色播放三角」黑白播放图标（不再使用 3.2.0 的蓝色水晶旧图）；修复 3.3.2 因 `CFBundleIconName` 指向旧 `Assets.car` 导致的安装后空白方块图标，并恢复 Info.plist 的 `CFBundleSupportedPlatforms` / `DTCompiler` / `DTPlatformName` / `DTSDKName` 与 `UIDeviceFamily`。
 - **iOS 启动崩溃修复（3.3.2）**：3.1.1 / 3.3.0 / 3.3.1 的 IPA 把 `libAFNetworking.dylib`、`libproxy_server_ios.dylib` 的构建机绝对路径写进了主程序，真机启动时 dyld 报 `Library not loaded: /home/*/libAFNetworking.dylib` 直接闪退；3.3.2 起全部动态库改用 `@rpath` install name 并重新链接签名，旧版本用户请务必升级。
@@ -66,7 +66,7 @@
 
 ## 客户端自动更新
 
-### Android（`cn.mcserver.glasslauncher`）
+### Android（`cn.mcserver.launcher`）
 
 - 启动后自动检查更新（每小时限频一次），可在「设置 → 关于 → 检查更新」手动触发。
 - 主清单：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json`
@@ -75,10 +75,10 @@
 - 新版轻量 APK（不含整合包本体）直接通过 GitHub / gh-proxy 下载并校验 SHA-256，下载完成后自动拉起系统安装器。
 - 整合包更新独立于 APK：主页卡片点击「同步更新」立即进入加载态并展示进度，下载安装完成后自动记录版本号。
 
-### iOS / iPadOS（`cn.mcserver.glasslauncher`）
+### iOS / iPadOS（`cn.mcserver.launcher`）
 
 - 应用内更新检查读取本仓库 Releases API：`https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1`
-- 当前发布版本为 3.3.6（`MCServer-Glass-iOS-v3.3.6.ipa`），修复启动崩溃链路（3.3.4 主程序 `__DATA_CONST` 补 `SG_READ_ONLY`、3.3.5 剥离嵌套 dylib 的 entitlements、3.3.6 把 7 个自建 dylib 的段尺寸按 16KB 页对齐修复 TXM selector-24 `0x00032A72`），全套图标为黑白播放图标并已修复 3.3.2 空白图标与 Info.plist 平台字段；3.3.6 已在 vphone-windows 的 iPhone 虚拟机实测启动成功进入首页；3.3.2 起已修复 3.1.1 ~ 3.3.1 启动时 dyld 找不到 `libAFNetworking.dylib` 的崩溃，建议旧版本全部升级；「立即更新」跳转本仓库 Releases 页面。
+- 当前发布版本为 3.3.7（`MCServerLauncher-iOS-v3.3.7.ipa`），修复启动崩溃链路（3.3.4 主程序 `__DATA_CONST` 补 `SG_READ_ONLY`、3.3.5 剥离嵌套 dylib 的 entitlements、3.3.6 把 7 个自建 dylib 的段尺寸按 16KB 页对齐修复 TXM selector-24 `0x00032A72`），全套图标为黑白播放图标并已修复 3.3.2 空白图标与 Info.plist 平台字段；3.3.6 已在 vphone-windows 的 iPhone 虚拟机实测启动成功进入首页；3.3.2 起已修复 3.1.1 ~ 3.3.1 启动时 dyld 找不到 `libAFNetworking.dylib` 的崩溃，建议旧版本全部升级；「立即更新」跳转本仓库 Releases 页面。
 - 安装与更新方式：AltStore / SideStore / TrollStore / 自签工具。
 
 ### Windows 桌面端
@@ -91,9 +91,9 @@
 
 | 平台 | 产物 | 架构 / 位数 | 说明 |
 | --- | --- | --- | --- |
-| Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 3.3.3，单个通用包内含四种 ABI 与多架构 Java 运行环境；图标换新为黑白播放图标；不内置整合包，体积更轻 |
-| iOS / iPadOS | IPA | arm64 | 3.3.6，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
-| Windows | EXE | x64 | 3.5.1，极简黑白 UI，支持应用内自动更新 |
+| Android | 通用 APK | arm64-v8a / armeabi-v7a / x86 / x86_64 | 3.3.4，单个通用包内含四种 ABI 与多架构 Java 运行环境；图标换新为黑白播放图标；不内置整合包，体积更轻 |
+| iOS / iPadOS | IPA | arm64 | 3.3.7，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
+| Windows | EXE | x64 | 3.5.2，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
 | Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.4 |
 
@@ -106,19 +106,19 @@
 
 ```json
 {
-  "version": "3.5.1",
+  "version": "3.5.2",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T19:05:30Z",
-  "notes": "MCServer Glass Windows 桌面端 3.5.1\n\n- 修复自动更新检查的当前版本基线（UpdateService.CurrentVersion 3.4.1 → 3.5.1），不再把已安装的 3.5.x 误判为旧版本\n- 版本号与请求 User-Agent 统一为 3.5.1\n- 延续 3.5.0：首次启动引导、皮肤页 3D 试穿、多人游戏实时 Ping、发现页 Modrinth 详情与安装、实验室工具、网络诊断",
-  "fileName": "MCServer-Glass-Desktop-v3.5.1-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.5.1-win-x64.exe",
-  "size": 61881538,
-  "sha256": "85a6ef3e760168702ef8957fac76858a60067dac1c20b71aab77ea7762dc25d7",
+  "publishedAt": "2026-12-22T06:47:38.615Z",
+  "notes": "MCServer Launcher Windows 桌面端 3.5.2\n\n- 修复无端口地址不解析 Minecraft SRV 记录的问题：只填 mc.pcb.im 现在会自动解析到 mc-direct.pcb.im:5051 直连游戏服，不再落到慢速 Minekube Connect 中继\n- 服务器状态 Ping 与启动游戏均使用 SRV 解析后的实际主机和端口，修复只有填写 mc.pcb.im:5051 才能直连的问题\n- 修复 Handshake 包长，避免被 Velocity 拒绝连接\n- 版本号与自动更新基线统一为 3.5.2，3.5.1 及更早版本可自动升级",
+  "fileName": "MCServerLauncher-Desktop-v3.5.2-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-Desktop-v3.5.2-win-x64.exe",
+  "size": 61884229,
+  "sha256": "3bf98b6fc6719d7ac38a1322719ffc4e56ef96a8a5a340806ffadfe14ddd9f2a",
   "platform": "windows-x64",
   "minOS": "Windows 10 1809",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Desktop-v3.5.1-win-x64.exe"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-Desktop-v3.5.2-win-x64.exe"
 }
 ```
 
@@ -129,19 +129,19 @@
 
 ```json
 {
-  "version": "3.3.6",
+  "version": "3.3.7",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-22T17:57:08Z",
-  "notes": "MCServer Glass iOS / iPadOS 3.3.6\n\n- 修复 TXM selector 24 拒绝（内核日志 TXM [Error]: CodeSignature: selector: 24 | 0x72 | 0x2A | 3，错误码 0x00032A72；dyld 报 libAFNetworking.dylib code signature invalid）：包内 7 个由 zig cc + LLD 链接的自建 dylib（libAFNetworking / libMCServerAccountJNI / libawt_headless / libawt_xawt / liblwjgl341compat / libproxy_server_ios / libtinygl4angle）的 Mach-O 段大小没有按 16KB 页对齐（ld64 会向上取整，LLD 直接写原始大小，如 libAFNetworking __TEXT vmsize/filesize 0x2e670）。TXM 的 selector-24 校验要求段尺寸为整页，CodeDirectory 的 execSegLimit 落在页中间会被直接拒绝；3.3.6 在签名前把 21 个段的 vmsize/filesize 向上取整到 16KB 边界（仅改写 LC_SEGMENT_64，不移动字节，scripts/fix_segment_align.py）\n- 延续 3.3.5：剥离全部 161 个嵌套 dylib / framework 的 entitlements blob（iOS 27 AMFI 不允许非主程序携带 entitlements，scripts/strip_nested_entitlements.py）\n- 延续 3.3.4：主程序 __DATA_CONST 补 SG_READ_ONLY（修复 dyld \"__DATA_CONST segment missing SG_READ_ONLY flag\"，scripts/fix_macho_data_const.py）\n- 图标保持 3.3.3 起的「黑底圆角方块 + 白色播放三角」黑白图标（12 张散装 AppIcon PNG 与 CFBundleIcons 均为新版）\n- 版本 3.3.6（CFBundleVersion 3306000）；嵌套组件 PocketJJITHelper.appex / PocketJJITCoordinator.framework 同步 3.3.6；iOS 14.0+ / arm64\n- 实测验证：2026-12-23 在 vphone-windows 的 iPhone 虚拟机（iPhone 17,3 / iOS 27.0.1）上安装 3.3.6，桌面图标为「黑底圆角方块 + 白色播放三角」黑白图标，点击启动后正常进入首页（首页显示当前版本 3.3.6、已是最新版本），不再闪退；3.3.4 / 3.3.5 的逐层崩溃（__DATA_CONST、AMFI entitlements、TXM selector 24）均已消失",
-  "fileName": "MCServer-Glass-iOS-v3.3.6.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.6.ipa",
-  "size": 222959771,
-  "sha256": "eacb3aabe6e212b4e61c7ef375a2691340cf635c71e374ffc8485a98406083b7",
-  "bundleId": "cn.mcserver.glasslauncher",
+  "publishedAt": "2026-12-23T05:27:34Z",
+  "notes": "MCServer Launcher iOS / iPadOS 3.3.7\n\n- 最新版 iOS 客户端（3.3.7），自动更新清单 latest-ios.json 已指向 3.3.7\n- 安装包由 release v2.9.5 提供",
+  "fileName": "MCServerLauncher-iOS-v3.3.7.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-iOS-v3.3.7.ipa",
+  "size": 216127398,
+  "sha256": "c7a30fdcdb1e8aa05df507cac3dd0a927b544e7563d3c24afd6df633466c5223",
+  "bundleId": "cn.mcserver.launcher",
   "minOS": "14.0",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-iOS-v3.3.6.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-iOS-v3.3.7.ipa"
 }
 ```
 
@@ -152,15 +152,15 @@
 
 ```json
 {
-  "version": "3.3.3",
-  "versionCode": 33030000,
+  "version": "3.3.4",
+  "versionCode": 33040000,
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-21T19:05:30Z",
-  "notes": "MCServer Glass Android 3.3.3\n\n- 图标全面换新：自适应图标前景/单色层换成白色播放三角（背景色 #0D1016），ic_launcher 与 ic_launcher_round 全部密度（mdpi～xxxhdpi）、Play Store 512 图标、启动页与卡片 Logo 统一为 3.3.0 起的黑白播放图标\n- 与 iOS 3.3.3 同步版本号（versionCode 33030000），重新打包并签名发布\n- 自动更新清单 latest-android.json 指向 3.3.3，旧版本可在应用内直接升级\n- 延续 3.3.1 触控键位与三端统一黑白界面",
-  "fileName": "MCServer-Glass-Android-v3.3.3.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Glass-Android-v3.3.3.apk",
-  "size": 387170104,
-  "sha256": "6e4dd4ce4b5b4e470f8a9c3e102fdb811a5217aaef5cc288093e390039c196ef",
+  "publishedAt": "2026-12-23T05:32:36Z",
+  "notes": "MCServer Launcher Android 3.3.4\n\n- 最新版 Android 客户端（3.3.4），自动更新清单 latest-android.json 已指向 3.3.4\n- 安装包由 release v2.9.5 提供",
+  "fileName": "MCServerLauncher-Android-v3.3.4.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-Android-v3.3.4.apk",
+  "size": 387173372,
+  "sha256": "8edf8f8a318dfe4ea1c64b1c7d76461164967e53072bd76f88d3171c2afa6530",
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
   "supportedAbis": [
     "arm64-v8a",

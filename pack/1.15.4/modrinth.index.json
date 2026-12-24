@@ -3,7 +3,7 @@
   "game": "minecraft",
   "versionId": "1.15.4",
   "name": "MCServer Fabric 26.3 统一客户端整合包",
-  "summary": "统一客户端整合包 1.15.4（PC / Linux / macOS / Android / iOS 通用）：在 1.15.3 基础上将内置的 MuoniumPlayer 从 2.8.1 更新至 3.0.0（由上游 3.0.0 源码 26.3-fabric 编译，修复启动后反复提示「新版本 3.0.0 已就绪」的问题，并包含 3.0.0 全部改动，如 6 位邀请码加入好友房间）；其余模组、材质包与光影设置与 1.15.3 相同：内置 GameClub 0.8.3-26.3.30（gameclub-26.3.jar，53 个多人小游戏，按 Esc 暂停菜单点击「游戏俱乐部」打开），小困 256x 系列、INF_SE_256、MCSGlass 本地资源包默认停用，光影 iterationT 3.2.0 默认关闭（enableShaders=false），仅保留模组自带资源包（tacz_resources、punchy:punchy）与动作类材质包（DetailedAnimations、FreshMovesPlus、HyperPunchy）默认启用。全部模组、材质包与光影内嵌 overrides，零 CDN 外链下载。",
+  "summary": "统一客户端整合包 1.15.4（PC / Linux / macOS / Android / iOS 通用）：在 1.15.3 基础上将内置的 MuoniumPlayer 从 2.8.1 更新至 3.0.0（由上游 3.0.0 源码 26.3-fabric 编译，修复启动后反复提示「新版本 3.0.0 已就绪」的问题，并包含 3.0.0 全部改动，如 6 位邀请码加入好友房间）；其余模组、材质包与光影设置与 1.15.3 相同：内置 GameClub 0.8.3-26.3.30（gameclub-26.3.jar，53 个多人小游戏，按 Esc 暂停菜单点击「游戏俱乐部」打开），小困 256x 系列、INF_SE_256、MCServer 本地资源包默认停用，光影 iterationT 3.2.0 默认关闭（enableShaders=false），仅保留模组自带资源包（tacz_resources、punchy:punchy）与动作类材质包（DetailedAnimations、FreshMovesPlus、HyperPunchy）默认启用。全部模组、材质包与光影内嵌 overrides，零 CDN 外链下载。",
   "files": [],
   "dependencies": {
     "minecraft": "26.3",

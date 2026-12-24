@@ -2,15 +2,15 @@
   "version": "1.15.4",
   "name": "MCServer Fabric 26.3 统一客户端整合包",
   "tag": "v2.9.5",
-  "publishedAt": "2026-12-24T23:05:18+08:00",
-  "notes": "统一客户端整合包 1.15.0：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCSGlass 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。全部模组、材质包与光影内嵌 overrides，files 为空，零 CDN 外链下载。启动器安装包不内置整合包，首次安装与后续更新均由启动器从 GitHub 远程下载并校验安装；1.15.1 更新：整合包内置当前客户端完整 182 项按键键位配置（options.txt），修复此前仅内置 1 项键位的问题。；1.15.2 更新：默认停用全部材质包与光影——小困 256x 四件套、INF_SE_256、MCSGlass 本地资源包不再默认启用，光影 iterationT 3.2.0 默认关闭（enableShaders=false）；仅保留模组自带资源包（tacz_resources、punchy:punchy）与动作类材质包（DetailedAnimations、FreshMovesPlus、HyperPunchy）默认启用；同步换装 MCSGlass 精简版界面资源包 v0.7（只保留 Dialog 菜单所需字形贴图，移除 TAB 与计分板旧 glyph）；1.15.3 更新：客户端整合包内置 GameClub 0.8.3-26.3.30（gameclub-26.3.jar，53 个多人小游戏，按 Esc 暂停菜单点击「游戏俱乐部」打开），并已在 Fabric 26.3 模组服安装同版本服务端同步；zMenu 新增游戏俱乐部入口与 /gameclub 菜单（共 22 个菜单）；保持 1.15.2 的默认停用材质包与光影设置不变。；1.15.4 更新：整合包内嵌的 MuoniumPlayer 由 2.8.1 更新至 3.0.0（从上游 3.0.0 源码 26.3-fabric 编译打包），修复客户端启动后反复提示「新版本 3.0.0 已就绪」的问题，并带来 3.0.0 全部改动（如 6 位邀请码加入好友房间）；其余模组、材质包与光影设置不变。",
+  "publishedAt": "2026-12-24T23:43:59+08:00",
+  "notes": "统一客户端整合包 1.15.0：MuoniumPlayer 更新至 2.8.1（全新 SPlayer 界面、Direct3D 12 / Vulkan 渲染、随身分轨与四箱 / 六箱演唱会舞台、中继好友房间、长歌单、切歌、封面与 3D 歌词）；同步换装 MCServer 毛玻璃草方块主题 HUD 资源包（TAB 与右侧计分板缩窄优化）。全部模组、材质包与光影内嵌 overrides，files 为空，零 CDN 外链下载。启动器安装包不内置整合包，首次安装与后续更新均由启动器从 GitHub 远程下载并校验安装；1.15.1 更新：整合包内置当前客户端完整 182 项按键键位配置（options.txt），修复此前仅内置 1 项键位的问题。；1.15.2 更新：默认停用全部材质包与光影——小困 256x 四件套、INF_SE_256、MCServer 本地资源包不再默认启用，光影 iterationT 3.2.0 默认关闭（enableShaders=false）；仅保留模组自带资源包（tacz_resources、punchy:punchy）与动作类材质包（DetailedAnimations、FreshMovesPlus、HyperPunchy）默认启用；同步换装 MCServer 精简版界面资源包 v0.7（只保留 Dialog 菜单所需字形贴图，移除 TAB 与计分板旧 glyph）；1.15.3 更新：客户端整合包内置 GameClub 0.8.3-26.3.30（gameclub-26.3.jar，53 个多人小游戏，按 Esc 暂停菜单点击「游戏俱乐部」打开），并已在 Fabric 26.3 模组服安装同版本服务端同步；zMenu 新增游戏俱乐部入口与 /gameclub 菜单（共 22 个菜单）；保持 1.15.2 的默认停用材质包与光影设置不变。；1.15.4 更新：整合包内嵌的 MuoniumPlayer 由 2.8.1 更新至 3.0.0（从上游 3.0.0 源码 26.3-fabric 编译打包），修复客户端启动后反复提示「新版本 3.0.0 已就绪」的问题，并带来 3.0.0 全部改动（如 6 位邀请码加入好友房间）；其余模组、材质包与光影设置不变。",
   "fileName": "MCServer-Fabric-26.3-Client-1.15.4.mrpack",
   "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.4.mrpack",
-  "size": 1238181003,
-  "sha256": "c39ecd73072d38d97f1208b4a3adf7bd7433929dd54dd045af9fa75d03751645",
-  "sha1": "d4c96cfa3ca9eb12216a99012201bac5f7a8baa6",
+  "size": 1238180993,
+  "sha256": "55e3c201e881ffda24a327e4be4db628b44a48fa6756a447d8f74a39bf56a3b4",
+  "sha1": "4a50e309c16ffd89b62b5327a99c74f979d9340f",
   "mirrorUrls": [
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.4.mrpack?v=d4c96cfa3c"
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-1.15.4.mrpack?v=4a50e309c1"
   ],
   "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5"
 }
