@@ -4,7 +4,7 @@ renderDistance:6
 simulationDistance:5
 mipmapLevels:2
 maxFps:60
-resourcePacks:["tacz_resources","vanilla","punchy:punchy","file/XiaoKun_Base_256x_v2.8.zip","file/XiaoKun_Plants_256x_v2.8.zip","file/XiaoKun_Equipment_256x_v2.8.zip","file/XiaoKun_ColorOverlay_256x_v2.8.zip","file/INF_SE_256.zip","file/MCSGlass-Pack.zip","file/DetailedAnimationsV0.19.zip","file/HyperPunchy-v2.8.zip"]
+resourcePacks:["tacz_resources","vanilla","punchy:punchy","file/XiaoKun_Base_256x_v2.8.zip","file/XiaoKun_Plants_256x_v2.8.zip","file/XiaoKun_Equipment_256x_v2.8.zip","file/XiaoKun_ColorOverlay_256x_v2.8.zip","file/INF_SE_256.zip","file/MCServer-Pack.zip","file/DetailedAnimationsV0.19.zip","file/HyperPunchy-v2.8.zip"]
 incompatibleResourcePacks:[]
 pauseOnLostFocus:false
 key_key.attack:key.mouse.left

@@ -3,7 +3,7 @@
   "game": "minecraft",
   "versionId": "1.15.3",
   "name": "MCServer Fabric 26.3 统一客户端整合包",
-  "summary": "统一客户端整合包 1.15.3（PC / Linux / macOS / Android / iOS 通用）：在 1.15.2 基础上内置 GameClub 0.8.3-26.3.30（gameclub-26.3.jar，53 个多人小游戏，按 Esc 暂停菜单点击「游戏俱乐部」打开），并与 Fabric 26.3 模组服服务端同步适配；保持全部默认停用的材质包与光影设置不变（小困 256x 系列、INF_SE_256、MCSGlass 本地资源包默认停用，光影 iterationT 3.2.0 默认关闭 enableShaders=false），仅保留模组自带资源包（tacz_resources、punchy:punchy）与动作类材质包（DetailedAnimations、FreshMovesPlus、HyperPunchy）默认启用。全部模组、材质包与光影内嵌 overrides，零 CDN 外链下载。",
+  "summary": "统一客户端整合包 1.15.3（PC / Linux / macOS / Android / iOS 通用）：在 1.15.2 基础上内置 GameClub 0.8.3-26.3.30（gameclub-26.3.jar，53 个多人小游戏，按 Esc 暂停菜单点击「游戏俱乐部」打开），并与 Fabric 26.3 模组服服务端同步适配；保持全部默认停用的材质包与光影设置不变（小困 256x 系列、INF_SE_256、MCServer 本地资源包默认停用，光影 iterationT 3.2.0 默认关闭 enableShaders=false），仅保留模组自带资源包（tacz_resources、punchy:punchy）与动作类材质包（DetailedAnimations、FreshMovesPlus、HyperPunchy）默认启用。全部模组、材质包与光影内嵌 overrides，零 CDN 外链下载。",
   "files": [],
   "dependencies": {
     "minecraft": "26.3",
