@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.12",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.12（PC / Linux / macOS / Android / iOS 通用）：1) 新增 Voxy 0.2.21-beta 并针对 26.3 的 Iris 1.12.3 重新适配渲染管线（自定义 uniform/缓存、移动后 RenderTarget 解析与采样器注入），实机进入世界验证 Photon v1.4 光影下 Voxy 远景渲染管线正常创建；按官方兼容说明移除 Distant Horizons 3.4.1（Voxy 与 DH 为互斥 LOD 渲染方案，不能同时安装）；2) 新增 First-person Model 2.8.0、Leawind's Third Person 3.0.3-beta（适配 26.3 ResourceManager Selector 接口）与 Perspective API 官方 26.3 快照（0.0+fabric-26.3-20260922.045151-1）；Camera Overhaul 2.1.2 保持已装；3) 新增桌面提供的 Physics Mod Pro 3.2.8（physics-mod-pro-v190b-fabric-mc-26.3.jar），客户端与服务端同步安装；4) Photonics 光追扩展官方仅有 1.21.11（0.3.4）且依赖已移除的 Iris/Sodium 旧 API，26.3 无法加载，故不放入整合包；Photon Shaders v1.4 及另外 4 套写实光影保持 5 套全量启用；5) 客户端模组 89 个，无重复、无禁用；ReGlass 液态玻璃、Spatial GUI、Visual Workbench / Easy Magic / Easy Anvils / Cinematic Interactions / Grassier Grass 全部保留。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
