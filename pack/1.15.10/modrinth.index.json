@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.10",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.10（PC / Linux / macOS / Android / iOS 通用）：在 1.15.9 基础上修复第三人称动画与工作台制作动画：1) 第三人称动画模组 Not Enough Animations 1.12.8 并未缺失，仍随包安装并启用；真正让它看起来消失的是默认启用的 EMF 玩家动画模型资源包 FreshMovesPlus 与 DetailedAnimations（player.jem）接管了第三人称玩家模型，把 NEA 动画盖住了。现新增两个官方兼容模组 EMF Compat: Core 2.4.0 与 EMF Compat: Not Enough Animations 1.2.1（均适配 MC 26.3 Fabric），并按其要求将 NEA 配置设为 enableAnimationSmoothing=false、disableLegSmoothing=true、enableLadderAnimation=false、bowAnimation=VANILLA，使吃喝、划船、骑马、物品交换、地图/物品举起、着火、冰冻等第三人称动画在 EMF 玩家模型下正常显示；2) 工作台制作动画模组 Cinematic Interactions 0.18.30 保持安装并启用，同时把 config/cinematic-client.json 的 multiplayer.clientOnlyMode 设为 true：服务器未安装该模组时也能在真实的合成台/熔炉/铁砧/附魔台等界面上播放第一人称制作场景（之前为 false，进服会直接回退原版界面，看起来像模组没生效）；3) 其余 79 个模组与 1.15.9 逐字节保持不变，客户端模组总数为 81（79 个原有模组 + 2 个 EMF 兼容模组），无重复、无禁用。服务端无需改动。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
