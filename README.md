@@ -20,7 +20,7 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包 | 1.15.14 | `MCServer-Fabric-26.3-Client-1.15.14.mrpack` | `latest-pack.json` |
+| 官方整合包 | 1.15.15 | `MCServer-Fabric-26.3-Client-1.15.15.mrpack` | `latest-pack.json` |
 | Android | 3.3.4 | `MCServerLauncher-Android-v3.3.4.apk` | `latest-android.json` |
 | iOS / iPadOS | 3.3.7 | `MCServerLauncher-iOS-v3.3.7.ipa` | `latest-ios.json` |
 | Windows x64 | 3.5.2 | `MCServerLauncher-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
@@ -32,7 +32,8 @@
 ## 三端统一特性
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.14.mrpack`。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.15.mrpack`。
+- **1.15.15 整合包内容**：ReGlass 液态玻璃按参考图重制——`liquid_glass_gui.fsh` / `liquid_glass_spatial.fsh` 改为 72% 背景柔化 + 28% 清晰底图，边缘窄镜片折射/红蓝色散，2px 亮白外描边 + 内侧折射线 + 暖白高光弧/冷色副光边，`reglass.json` 为 `tintAlpha=0.08`、`blurRadius=9`、`shadowExpand=10`、`shadowFactor=0.28`；主菜单/暂停/设置、E 背包/容器、Spatial GUI 3D 界面统一为参考图风格清透玻璃；保留 89 模组与 5 套写实光影（Photon v1.4 默认）。
 - **1.15.14 整合包内容**：ReGlass 真正液态玻璃材质重制——`liquid_glass_gui.fsh` / `liquid_glass_spatial.fsh` 直接折射实时背景 `Sampler0`（78% 清晰折射 + 22% 轻模糊）并带红蓝色散、冷暖菲涅尔、左上高光弧/右下冷副光边与斜向反光；`PressableWidgetMixin` 按钮 tint 改读 `ReGlassAnim.tintAlpha()`，`reglass.json` 调为 `tintAlpha=0.08`、`blurRadius=6`、`refThickness=30`、`refFactor=1.18`、`refDispersion=6`、`refFresnelFactor=90`；主菜单/暂停/设置/容器/Spatial GUI 3D 界面全部呈现通透折射液态玻璃；保留 89 模组与 5 套写实光影（Photon v1.4 默认）。
 - **1.15.13 整合包内容**：修复 ReGlass 液态玻璃主菜单/暂停/设置按钮（Reimagined Intro `panorama_overlay.png` 重制透明，解除整屏覆盖）与容器玻璃（`reglass.json` 全开 + BATCH）；新增 ReGlass × Spatial GUI 兼容层，3D 界面 `ScreenTexture` 先画液态玻璃再画物品/文字/按钮；彻底移除临时调试探针 Probe 消除 `NoSuchMethodError reglass.debug.Probe.probe` 启动崩溃；Iris 默认 Photon v1.4 与 5 套写实光影、Voxy/First-person Model/Leawind/Physics Mod Pro/Visual Workbench/Easy Magic/Easy Anvils/Cinematic Interactions/Grassier Grass 等 89 个模组保留；AI GAZE 无同名 MC 模组与 26.3 版本，未加入。
 - **1.15.12 整合包内容**：新增 Voxy 0.2.21-beta（本地移植官方 PR #799 的 Iris 1.12 适配补丁，实机创建 IrisVoxyRenderPipeline 并接管远景）、First-person Model 2.8.0、Leawind's Third Person 3.0.3（26.3 修补 + Perspective API 26.3 快照）与 Physics Mod Pro v190b（3.2.8 客户端/服务端同步），Camera Overhaul 2.1.2 保留；因 Voxy 与 Distant Horizons 互斥，移除 DH 3.4.1 jar 与配置；Photonics 0.3.4 无 26.3 兼容版且实测崩溃，不纳入；ReGlass 液态玻璃、Spatial GUI 第三人称背包、Visual Workbench / Easy Magic / Easy Anvils、Cinematic Interactions 工作台制作动画、Grassier Grass、EMF Compat + NEA 第三人称修复与 Iris 默认 Photon v1.4 等五套写实光影全部保留；客户端模组 89 个，服务端同步升级 Voxy Server Side 0.25.0 并安装 Physics Mod Pro。
@@ -105,7 +106,7 @@
 | iOS / iPadOS | IPA | arm64 | 3.3.7，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
 | Windows | EXE | x64 | 3.5.2，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
-| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.14 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.15 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
 
