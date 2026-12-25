@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.11",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.11（PC / Linux / macOS / Android / iOS 通用）：在 1.15.10 基础上修复界面与补齐内容：1) ReGlass 2.1.1 原版 PressableWidgetMixin 对激活按钮硬编码 tintAlpha=0（忽略全局 tintAlpha），导致主菜单/暂停菜单按钮只有文字没有玻璃；本地修补为按 0.4 透明白玻渲染，并将 tintAlpha 调到 0.34、blurRadius 14、shadowFactor 0.30，按钮、滑块与快捷栏清晰显示液态玻璃；2) 按 ReGlass 与 Spatial GUI 官方不兼容项（ReGlass #25 / Spatial GUI #106）做功能分区：关闭 ReGlass 的 2D 容器接管（features_containers=false、containerTextPanels=false），同时开启 Spatial GUI（enabled=true，THIRD_PERSON），按 E 打开背包与箱子以第三人称 3D 界面显示，消除容器界面分裂错位；3) 新增 Visual Workbench 26.3.0、Easy Magic 26.3.1、Easy Anvils 26.3.1 与前置 Puzzles Lib 26.3.19（Fabric API 与 Forge Config API Port 26.3.1 已内置），客户端模组总数 85，无重复、无禁用；Cinematic Interactions 0.18.30 与 Grassier Grass 1.4.5 保持安装启用；4) 恢复 Iris 光影（enableShaders=true），默认启用 Photon Shaders v1.4，并自带 5 套适配 MC 26.3 的写实光影：Photon v1.4、Complementary Shaders - Unbound r5.10.1、Bliss v2.1.2、iterationT 3.2.0、Revelation，全部内嵌 overrides；同时保留 1.15.10 的 EMF Compat 与 NEA 第三人称动画修复。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
