@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.13",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.13（PC / Linux / macOS / Android / iOS 通用）：1) 修复 ReGlass 液态玻璃在标题界面/暂停/设置按钮不显示：重制 Reimagined Intro 的 1.4MB 不透明 panorama_overlay.png 为透明，解除其对 ReGlass 玻璃 pass 的整屏覆盖，并写入 reimagined-intro.json；2) 修复 ReGlass 容器玻璃：config/reglass.json 开启 buttons/sliders/containers/containerTextPanels 与 BATCH 玻璃样式；实测原版平面背包液态玻璃面板正常；3) 新增 ReGlass × Spatial GUI 兼容层：Spatial GUI 孤立 ScreenTexture 抽取前预置 blur stratum，ReGlass 在 ScreenTexture 上正确绘制 3D 液态玻璃（先玻璃、后物品/文字/按钮），并保留主界面/暂停菜单平面玻璃；4) 彻底移除注入到 ReGlass 的临时调试探针 Probe（此前导致 NoSuchMethodError reglass.debug.Probe.probe 启动崩溃），最终 jar 无 Probe 类与调用；5) 恢复 Photon v1.4 及 5 套写实光影启用（iris.properties），保留 Voxy、First-person Model、Leawind、Physics Mod Pro、Visual Workbench / Easy Magic / Easy Anvils / Cinematic Interactions / Grassier Grass 等 89 个模组；无重复/无禁用。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}

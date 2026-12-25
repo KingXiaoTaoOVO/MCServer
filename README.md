@@ -20,7 +20,7 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包 | 1.15.12 | `MCServer-Fabric-26.3-Client-1.15.12.mrpack` | `latest-pack.json` |
+| 官方整合包 | 1.15.13 | `MCServer-Fabric-26.3-Client-1.15.13.mrpack` | `latest-pack.json` |
 | Android | 3.3.4 | `MCServerLauncher-Android-v3.3.4.apk` | `latest-android.json` |
 | iOS / iPadOS | 3.3.7 | `MCServerLauncher-iOS-v3.3.7.ipa` | `latest-ios.json` |
 | Windows x64 | 3.5.2 | `MCServerLauncher-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
@@ -32,7 +32,8 @@
 ## 三端统一特性
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.12.mrpack`。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.13.mrpack`。
+- **1.15.13 整合包内容**：修复 ReGlass 液态玻璃主菜单/暂停/设置按钮（Reimagined Intro `panorama_overlay.png` 重制透明，解除整屏覆盖）与容器玻璃（`reglass.json` 全开 + BATCH）；新增 ReGlass × Spatial GUI 兼容层，3D 界面 `ScreenTexture` 先画液态玻璃再画物品/文字/按钮；彻底移除临时调试探针 Probe 消除 `NoSuchMethodError reglass.debug.Probe.probe` 启动崩溃；Iris 默认 Photon v1.4 与 5 套写实光影、Voxy/First-person Model/Leawind/Physics Mod Pro/Visual Workbench/Easy Magic/Easy Anvils/Cinematic Interactions/Grassier Grass 等 89 个模组保留；AI GAZE 无同名 MC 模组与 26.3 版本，未加入。
 - **1.15.12 整合包内容**：新增 Voxy 0.2.21-beta（本地移植官方 PR #799 的 Iris 1.12 适配补丁，实机创建 IrisVoxyRenderPipeline 并接管远景）、First-person Model 2.8.0、Leawind's Third Person 3.0.3（26.3 修补 + Perspective API 26.3 快照）与 Physics Mod Pro v190b（3.2.8 客户端/服务端同步），Camera Overhaul 2.1.2 保留；因 Voxy 与 Distant Horizons 互斥，移除 DH 3.4.1 jar 与配置；Photonics 0.3.4 无 26.3 兼容版且实测崩溃，不纳入；ReGlass 液态玻璃、Spatial GUI 第三人称背包、Visual Workbench / Easy Magic / Easy Anvils、Cinematic Interactions 工作台制作动画、Grassier Grass、EMF Compat + NEA 第三人称修复与 Iris 默认 Photon v1.4 等五套写实光影全部保留；客户端模组 89 个，服务端同步升级 Voxy Server Side 0.25.0 并安装 Physics Mod Pro。
 - **1.15.11 整合包内容**：修复 ReGlass 2.1.1 激活按钮硬编码透明导致主界面无玻璃的问题（本地修补版 `reglass-26.3-2.1.1-glassfix.jar`，按钮 0.4 白玻 + `tintAlpha=0.34`、`blurRadius=14`）；为避开 ReGlass #25 / Spatial GUI #106 官方不兼容，关闭 ReGlass 2D 容器接管并开启 Spatial GUI 第三人称背包/容器，主菜单/设置/滑块/快捷栏仍由 ReGlass 渲染液态玻璃；新增 Visual Workbench 26.3.0、Easy Magic 26.3.1、Easy Anvils 26.3.1 与 Puzzles Lib 26.3.19，客户端模组 85 个；Cinematic Interactions 0.18.30、Grassier Grass 1.4.5 与 EMF Compat + NEA 修复保持；Iris 光影默认开启（Photon v1.4），内置 Photon v1.4、Complementary Unbound r5.10.1、Bliss v2.1.2、iterationT 3.2.0、Revelation 五套写实光影。
 - **1.15.10 整合包内容**：恢复第三人称动画——Not Enough Animations 1.12.8 仍随包安装并启用，问题来自 EMF 玩家模型资源包 `FreshMovesPlus` / `DetailedAnimations` 覆盖了第三人称动画；新增官方兼容模组 `EMF Compat: Core 2.4.0` 与 `EMF Compat: Not Enough Animations 1.2.1`，并把 NEA 设为关闭动画平滑、开启禁用腿部平滑、关闭爬梯动画、弓动画 Vanilla；工作台动画 `Cinematic Interactions 0.18.30` 客户端与服务端均保持启用，客户端开启 `multiplayer.clientOnlyMode=true` 兼容无该模组的服务器；客户端共 81 个模组（原有 79 个 + 2 个 EMF 兼容），无重复、无禁用；其余内容同 1.15.9。
@@ -103,7 +104,7 @@
 | iOS / iPadOS | IPA | arm64 | 3.3.7，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
 | Windows | EXE | x64 | 3.5.2，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
-| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.12 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.13 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
 
