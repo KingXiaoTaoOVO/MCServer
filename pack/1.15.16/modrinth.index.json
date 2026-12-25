@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.16",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.16（PC / Linux / macOS / Android / iOS 通用）：1) 修复在 Paper 服务端（客户端单机模拟模式 multiplayer.clientOnlyMode=true）下右键工作台不触发 Cinematic Interactions 电影化动画的问题；2) 兼容补丁 A（Cinematic Interactions 0.18.30）：StationKind.of 识别 Visual Workbench 转换后的方块 visualworkbench:minecraft/crafting_table 为 TABLE；3) 兼容补丁 B（Visual Workbench 26.3.0）：BlockConversionHandler 在把原版工作台转换为 Visual Workbench 方块后不再吞掉首次交互（interrupt(SUCCESS) -> pass()），首次右键即可打开工作台并进入电影动画；4) 保留 1.15.15 的 ReGlass 清透液态玻璃材质（主菜单/暂停/设置/E 背包/容器/Spatial GUI 3D）、89 个模组与 5 套写实光影（Photon v1.4 默认）。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
