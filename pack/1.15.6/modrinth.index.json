@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.6",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.6（PC / Linux / macOS / Android / iOS 通用）：78 个模组全部核对为适配 Minecraft 26.3 的最新稳定版本。修复：恢复 ReGlass 液态玻璃容器的 features_containers / containerTextPanels，E 背包、箱子、工作台等容器重新显示液态玻璃；关闭与 ReGlass 官方不兼容的 Spatial GUI 容器界面接管（Spatial GUI #106 / ReGlass #25），彻底解决 E 背包与第三人称界面分裂错位；DistantHorizons 固定为稳定的 3.4.1 并关闭 enableAutoUpdater，避免游戏内被自动更新到会触发 distanthorizons:opaque_terrain 渲染管线崩溃的 3.5.0；保留 1.15.5 的 MuoniumPlayer 3.0.0、GameClub 0.8.3-26.3.30、TACZ 0.8.7-beta2、Cinematic Interactions 0.18.30、Skin Deep 0.7.0、JourneyMap 左上角小地图、PresenceFootsteps 真实脚步、sit! 任意位置坐下、UISound 1.0.1 服务端物品栏音效、fabric-api 0.170.0+26.3 等全部内容。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
