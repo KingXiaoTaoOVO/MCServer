@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.14",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.14（PC / Linux / macOS / Android / iOS 通用）：1) ReGlass 真正液态玻璃材质重制：主菜单/暂停/设置按钮、背包/容器、Spatial GUI 3D 界面改为清晰折射真实背景（Sampler0 实时底图 + 轻微丝滑模糊层），不再使用整块磨砂白雾覆盖；2) 重写 liquid_glass_gui.fsh / liquid_glass_spatial.fsh 的玻璃着色：按控件大小自适应的液态镜片边缘折射 + 红蓝通道色散 + 冷暖菲涅尔轮廓 + 左上高光/右下冷色副光边 + 低强度斜向玻璃反光 + 悬停亮度响应；3) PressableWidgetMixin 按钮不再硬编码 0.4 白色 tint，改读取 ReGlassAnim/Config 的 tintAlpha；config/reglass.json 调整为 tintAlpha=0.08、blurRadius=6、refThickness=30、refFactor=1.18、refDispersion=6、refFresnelFactor=90，玻璃清澈通透；4) 保留 ReGlass × Spatial GUI 3D 兼容层（先玻璃后物品/文字/按钮）、透明 Reimagined Intro 叠层、移除 Probe、89 个模组与 5 套写实光影（Photon v1.4 默认）。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
