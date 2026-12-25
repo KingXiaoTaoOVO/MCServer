@@ -20,7 +20,7 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包 | 1.15.8 | `MCServer-Fabric-26.3-Client-1.15.8.mrpack` | `latest-pack.json` |
+| 官方整合包 | 1.15.9 | `MCServer-Fabric-26.3-Client-1.15.9.mrpack` | `latest-pack.json` |
 | Android | 3.3.4 | `MCServerLauncher-Android-v3.3.4.apk` | `latest-android.json` |
 | iOS / iPadOS | 3.3.7 | `MCServerLauncher-iOS-v3.3.7.ipa` | `latest-ios.json` |
 | Windows x64 | 3.5.2 | `MCServerLauncher-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
@@ -32,7 +32,8 @@
 ## 三端统一特性
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.8.mrpack`。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.9.mrpack`。
+- **1.15.9 整合包内容**：修复 ReGlass 主界面液态玻璃不可见（`tintColor=16777215`、`tintAlpha=0.22`、`blurRadius=12`、`refFresnelFactor=36` 等，按钮显示白透磨砂玻璃）；新增本地兼容模组 `flashback-fontfix-1.0.0.jar` 修复 Flashback 0.50.0 断连语言重载时 ImGui 字形范围指针失效崩溃；客户端共 79 个模组（78 个上游最新 + 1 个兼容修复），无重复、无禁用；服务端 UISound 升级 1.0.2：修复空物品栏槽位与容器空白区域点击无声，快捷栏滑动换装更清脆舒适的 `minecraft:block.note_block.hat`（0.22 / 1.80），点击仍为 `minecraft:ui.button.click`（0.35 / 1.55），均为服务端真实播放；其余内容同 1.15.8。
 - **1.15.8 整合包内容**：彻底移除 MCSGlass（删除 `MCSGlass-Pack.zip` 并清除 `options.txt` 启用项），全部液态玻璃 UI 统一由 ReGlass 实现；恢复 ReGlass 的 `features_buttons`、`features_sliders`、`features_hotbar`、`features_containers`、`containerTextPanels`、`features_enableRedesign` 全开；Spatial GUI 容器接管关闭，DistantHorizons 固定 3.4.1 且关闭 `enableAutoUpdater`；其余内容同 1.15.6 / 1.15.7。
 - **1.15.7 整合包内容**：关闭 ReGlass 的 `features_buttons` / `features_sliders` 接管，让默认启用的 MCSGlass-Pack 玻璃按钮、滑块与菜单背景贴图重新显示，修复主菜单按钮变成纯文字、液态玻璃 UI 消失；ReGlass 容器与快捷栏动态液态玻璃保持开启（`features_containers=true`、`containerTextPanels=true`、`features_hotbar=true`）；Spatial GUI 保持停用，DistantHorizons 固定 3.4.1 且关闭 `enableAutoUpdater`；其余内容同 1.15.6。
 - **1.15.6 整合包内容**：全部 78 个模组核对为适配 26.3 的最新稳定版本；恢复 ReGlass 液态玻璃容器的 `features_containers` 与 `containerTextPanels`，E 背包、箱子、工作台等容器重新显示液态玻璃；关闭与 ReGlass 官方不兼容的 Spatial GUI 容器界面接管（Spatial GUI #106 / ReGlass #25），解决 E 背包与第三人称界面分裂错位；DistantHorizons 固定为稳定的 3.4.1 并关闭 `enableAutoUpdater`，避免游戏内更新到会触发渲染管线崩溃的 3.5.0；其余内容同 1.15.5。
@@ -99,7 +100,7 @@
 | iOS / iPadOS | IPA | arm64 | 3.3.7，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
 | Windows | EXE | x64 | 3.5.2，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
-| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.8 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.9 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
 

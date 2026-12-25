@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.9",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.9（PC / Linux / macOS / Android / iOS 通用）：在 1.15.8（78 个模组全部为 MC 26.3 最新稳定版、彻底移除 MCSGlass、全部液态玻璃统一由 ReGlass 2.1.1 实现、Spatial GUI 保持关闭）基础上修复三项问题：1) ReGlass 主界面默认 tintAlpha=0 导致液态玻璃按钮只显示文字、看不到玻璃质感：将 tintColor 设为白色、tintAlpha 设为 0.22，并提高 blurRadius=12、refThickness=15、refFactor=1.5、refDispersion=7.5、refFresnelFactor=36、glareRange=35、shadowFactor=0.28，主菜单/暂停/设置等界面的液态玻璃按钮与滑块现在清晰可见；2) 新增本地兼容模组 flashback-fontfix-1.0.0.jar（仅客户端），修复 Flashback 0.50.0 在语言重载（点击断开服务器连接）时 ImGui glyphRanges 指针失效导致 Dear ImGui Assertion Failed: src_range[0] <= src_range[1] 并直接退出的问题：初始化字体前预加载全部字体、把字形范围数组提升到老年代并固定引用到 atlas.build() 完成；3) 服务端 UISound 升级至 1.0.2：修复点击空物品栏槽位（InventoryAction.NOTHING）与容器空白区域被过滤导致没有点击音效的问题，快捷栏滑动音效改为更清脆舒适的 minecraft:block.note_block.hat（音量 0.22、音高 1.80），与 click 的 minecraft:ui.button.click（音量 0.35、音高 1.55）明确区分，全部由服务端插件真实播放。客户端模组总数为 79（78 个官方/上游最新模组 + 1 个 Flashback 字体崩溃兼容修复模组），无重复、无禁用。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
