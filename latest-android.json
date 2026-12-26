@@ -1,17 +1,17 @@
 {
-  "version": "4.0.2",
-  "versionCode": 40020000,
-  "tag": "v4.0.2",
-  "publishedAt": "2026-12-26T17:30:12Z",
-  "notes": "MCServer Launcher 4.0.2（Android arm64）\n\n- 主页仪表盘升级：可编辑组件网格、组件选择器、极简主页与丝滑切换\n- 导航与动效升级：动画图标、白色圆球选中态、页面与侧栏过渡、通用滑动标签、启动屏\n- 版本号统一为 4.0.2（40020000），内置与 Windows / iOS 一致的共享 React 界面",
-  "fileName": "MCServerLauncher-Android-v4.0.2.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.2/MCServerLauncher-Android-v4.0.2.apk",
-  "size": 216976343,
-  "sha256": "b89aec75c0d5e03ee4054091023a02fc7544e2d659e66ce0987913211a252abe",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.2",
+  "version": "4.0.3",
+  "tag": "v4.0.3",
+  "publishedAt": "2026-12-26T20:32:57Z",
+  "notes": "MCServer Launcher 4.0.3（Android arm64）\n\n- 右侧栏账户卡片升级为可展开手风琴：切换账号、复制 UUID、删除、拖拽或 Alt+方向键排序，并支持新增 Microsoft / 第三方 / 离线账户（本地保存）\n- 右侧栏 Minecraft 新闻完整展示 12 条：16:9 封面主新闻 + 11 条缩略图新闻列表\n- 每日小挑战扩充至 40 条，游玩洞察补齐柱状图与日均参考线，皮肤页补齐离线皮肤兼容性说明\n- 设置「外观」页对齐：色彩主题四卡片（深色 / 浅色 / OLED / 跟随系统）与可展开的主题套件管理\n- 版本号统一为 4.0.3（40030000），Windows / Android / iOS 共用同一套 React 19 界面",
+  "fileName": "MCServerLauncher-Android-v4.0.3.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.3/MCServerLauncher-Android-v4.0.3.apk",
+  "size": 216993428,
+  "sha256": "6590fee01eb4c494fe80f46842fa4a01efadb90acb38be6c9a8c01332f3a99e4",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.3",
+  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.3/MCServerLauncher-Android-v4.0.3.apk",
+  "versionCode": 40030000,
   "supportedAbis": [
     "arm64-v8a"
-  ],
-  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.2/MCServerLauncher-Android-v4.0.2.apk"
+  ]
 }
