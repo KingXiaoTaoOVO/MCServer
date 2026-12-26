@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.22",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.22（PC / Linux / macOS / Android / iOS 通用）：1) 修复 Minecraft 26.3 下打开 Emotecraft 表情轮盘/回放淡入界面时的崩溃 “Can only blur once per frame”：Emotecraft 3.6.0 build 182 的 PlaybackFadeScreen.extractMenu 每帧调用了两次 GuiGraphicsExtractor.blurBeforeThisStratum()，而 26.3 的 GuiRenderState 每帧只允许一次模糊边界；现已移除第二次重复调用（保留首次），不改变其它字节码；2) 其余与 1.15.20 完全一致：IterationT 3.3.0 适配 26.3、免费 GPLv3 光影 Derivative 26.5、清透 ReGlass 液态玻璃、89 个模组、6 套光影（Photon v1.4 默认）。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
