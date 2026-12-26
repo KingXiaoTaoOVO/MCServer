@@ -1,18 +1,17 @@
 {
-  "version": "3.3.4",
-  "versionCode": 33040000,
-  "tag": "v2.9.5",
-  "publishedAt": "2026-12-23T05:32:36Z",
-  "notes": "MCServer Launcher Android 3.3.4\n\n- 最新版 Android 客户端（3.3.4），自动更新清单 latest-android.json 已指向 3.3.4\n- 安装包由 release v2.9.5 提供",
-  "fileName": "MCServerLauncher-Android-v3.3.4.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-Android-v3.3.4.apk",
-  "size": 387173372,
-  "sha256": "8edf8f8a318dfe4ea1c64b1c7d76461164967e53072bd76f88d3171c2afa6530",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
+  "version": "4.0.1",
+  "versionCode": 40010000,
+  "tag": "v4.0.1",
+  "publishedAt": "2026-12-26T16:23:44Z",
+  "notes": "MCServer Launcher 4.0.1（Android arm64）\n\n- 版本号统一为 4.0.1（40010000），修复原生更新器误报旧版本问题\n- 内置共享 React UI 更新卡片与自动更新检查\n- 最新功能与界面与 Windows / iOS 保持一致",
+  "fileName": "MCServerLauncher-Android-v4.0.1.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.1/MCServerLauncher-Android-v4.0.1.apk",
+  "size": 216942765,
+  "sha256": "6de6c12302aafd9911bac74841284a8c3af631390463d14d7bfd4a6aa4d5119b",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.1",
   "supportedAbis": [
-    "arm64-v8a",
-    "armeabi-v7a",
-    "x86",
-    "x86_64"
-  ]
+    "arm64-v8a"
+  ],
+  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.1/MCServerLauncher-Android-v4.0.1.apk"
 }
