@@ -1,15 +1,15 @@
 {
-  "version": "4.0.1",
-  "tag": "v4.0.1",
-  "publishedAt": "2026-12-26T16:23:44Z",
-  "notes": "MCServer Launcher 4.0.1（Windows x64）\n\n- 自动更新完整闭环：启动检查、断点续传下载、SHA-256 校验、替换并自动重启\n- 三端版本统一为 4.0.1，修复更新缓存与替换脚本重试\n- 设置页更新卡片与实时进度提示",
-  "fileName": "MCServerLauncher-Desktop-v4.0.1-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.1/MCServerLauncher-Desktop-v4.0.1-win-x64.exe",
-  "size": 37912565,
-  "sha256": "972e8c42b8f9c7666ab7883ccded3c371773710dbccf543a36bdbd5af610e08e",
+  "version": "4.0.2",
+  "tag": "v4.0.2",
+  "publishedAt": "2026-12-26T17:30:12Z",
+  "notes": "MCServer Launcher 4.0.2（Windows x64）\n\n- 主页仪表盘升级：可编辑组件网格、组件选择器、极简主页与丝滑切换\n- 真实每日游玩统计：主页日历热力图、每周柱状图、连续天数与累计时长\n- 导航与动效升级：动画图标、白色液态玻璃圆球选中态、页面与侧栏过渡、通用滑动标签、启动屏\n- 自动更新闭环沿用 4.0.1：启动检查、断点续传、SHA-256 校验、替换重启",
+  "fileName": "MCServerLauncher-Desktop-v4.0.2-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.2/MCServerLauncher-Desktop-v4.0.2-win-x64.exe",
+  "size": 37998344,
+  "sha256": "99d49680662ad18e32729580883d690c7ebdfd9f764d08cf41d728d5fe9da612",
   "platform": "windows-x64",
   "minOS": "Windows 10 1809",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.1",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.2",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.1/MCServerLauncher-Desktop-v4.0.1-win-x64.exe"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.2/MCServerLauncher-Desktop-v4.0.2-win-x64.exe"
 }
