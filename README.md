@@ -20,7 +20,7 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包 | 1.15.18 | `MCServer-Fabric-26.3-Client-1.15.18.mrpack` | `latest-pack.json` |
+| 官方整合包 | 1.15.20 | `MCServer-Fabric-26.3-Client-1.15.20.mrpack` | `latest-pack.json` |
 | Android | 3.3.4 | `MCServerLauncher-Android-v3.3.4.apk` | `latest-android.json` |
 | iOS / iPadOS | 3.3.7 | `MCServerLauncher-iOS-v3.3.7.ipa` | `latest-ios.json` |
 | Windows x64 | 3.5.2 | `MCServerLauncher-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
@@ -32,7 +32,9 @@
 ## 三端统一特性
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.18.mrpack`。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.20.mrpack`。
+- **1.15.20 整合包内容**：IterationT 光影升级到免费公开最新 3.3.0 并本地适配 MC 26.3（补入 26.3 杨木树叶/树苗、红灌木、树栖蘑菇、苍白橡树树叶/树苗、萤火虫灌木材质分类；`copper_torch`/`copper_wall_torch` 与 8 种铜灯笼纳入发光分类；`shaders.properties` 声明 26.3 H6 配置并新增格式 97 `pack.mcmeta`）；新增免费 GPLv3 开源光影 `Derivative 26.5`（官方支持 26.3/26.4）；保留 1.15.18 清透 ReGlass 液态玻璃、89 模组、Cinematic + Visual Workbench 修复与透明 Reimagined Intro，共 6 套光影（Photon v1.4 默认）。
+- **1.15.21 私有构建（未公开）**：在 1.15.19（SGVK 0.1.0+mc26.3 + Flashback/Physics 回放修复 + 清透 ReGlass，90 模组）基础上同步 1.15.20 的 IterationT 3.3.0-26.3 与 Derivative 26.5（6 套光影）；因 SGVK 为 All Rights Reserved，仅存本地/私有，公共最新仍为 1.15.20。
 - **1.15.18 整合包内容**：ReGlass 菜单/暂停/设置/背包容器/Spatial GUI 3D 液态玻璃改为更清透透亮——玻璃主体 92% 实时清晰背景 + 8% 极轻柔化（原 72% 模糊发雾）、轻微提亮与 1.10 倍通透感、约 1px 细亮白描边、更窄边缘光晕（14% 上限）、斜向反光 0.9%、悬停/聚焦泛白 ≤8.5%；保留边缘窄镜片折射并把红蓝色散提升到 `refDisp/40`；`config/reglass.json` 为 `tintAlpha=0.035`、`blurRadius=2`、`shadowExpand=8`、`shadowFactor=0.20`、`refThickness=32`、`refDispersion=9`；保留 89 模组、5 套写实光影（Photon v1.4 默认）与全部既有修复。
 - **1.15.19 私有构建（未公开）**：在 1.15.17（SGVK 0.1.0+mc26.3 + Flashback/Physics 回放修复，90 模组）基础上同步 1.15.18 清透 ReGlass；因 SGVK 为 All Rights Reserved，仅存本地/私有，公共最新仍为 1.15.18。
 - **1.15.17 私有构建（未公开）**：新增 SeedGen Vulkanite（SGVK）0.1.0+mc26.3 与 Flashback/Physics 回放修复，90 模组；Paper 主服通过 Ignite v1.2.1 加载 SGVK Paper jar，Fabric 服加载 SGVK Fabric jar；客户端 Photon v1.4 实机可启动进入世界，SGVK `irisvoxy` 兼容因 Iris 1.12.3 API 差异自动关闭。SGVK 许可证为 All Rights Reserved，禁止再分发/打包进其他整合包，故未上传公共 Release（公共最新仍为 1.15.16）。
@@ -110,7 +112,7 @@
 | iOS / iPadOS | IPA | arm64 | 3.3.7，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
 | Windows | EXE | x64 | 3.5.2，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
-| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.18 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.20 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
 

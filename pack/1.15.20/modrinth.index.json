@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.20",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.20（PC / Linux / macOS / Android / iOS 通用）：1) IterationT 光影升级到免费公开最新 3.3.0，并为 Minecraft 26.3 做适配：补充 26.3 新增的杨木树叶（红/橙/黄）、白杨树苗、红灌木、树栖蘑菇、苍白橡树树叶/树苗、萤火虫灌木材质分类，把 26.x 铜火把/墙铜火把加入发光火把、全 8 种铜灯笼与南瓜灯加入光源类；shaders.properties 声明 1.21.10–26.3 使用 H6 配置，并写入适配 26.3 资源包格式 97 的 pack.mcmeta；2) 新增免费开源（GPLv3）Derivative 26.5 光影（官方文件 4lDerivative_26.5.zip，支持 26.3/26.4）；3) 保留 1.15.18 清透 ReGlass 液态玻璃、89 个模组、其余 4 套写实光影（Photon v1.4 默认）；现共 6 套光影。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}

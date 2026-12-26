@@ -1,0 +1,12 @@
+{
+  "enableIntro": true,
+  "introVolume": 1.0,
+  "enableTitleScreenLoop": false,
+  "showSkipPrompt": true,
+  "showOptionsButton": true,
+  "ignoreLegacyWarning": false,
+  "selectedPack": "mojang_reimagined",
+  "packRegistryUrl": "https://raw.githubusercontent.com/lehoangtrieu-dev/reimagined-intro/master/packs/registry.json",
+  "videoResolution": "original",
+  "videoFps": "original"
+}
