@@ -1,15 +1,16 @@
 {
-  "version": "3.3.7",
-  "tag": "v2.9.5",
-  "publishedAt": "2026-12-23T05:27:34Z",
-  "notes": "MCServer Launcher iOS / iPadOS 3.3.7\n\n- 最新版 iOS 客户端（3.3.7），自动更新清单 latest-ios.json 已指向 3.3.7\n- 安装包由 release v2.9.5 提供",
-  "fileName": "MCServerLauncher-iOS-v3.3.7.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-iOS-v3.3.7.ipa",
-  "size": 216127398,
-  "sha256": "c7a30fdcdb1e8aa05df507cac3dd0a927b544e7563d3c24afd6df633466c5223",
+  "version": "4.0.1",
+  "tag": "v4.0.1",
+  "publishedAt": "2026-12-26T16:23:44Z",
+  "notes": "MCServer Launcher 4.0.1（iOS / iPadOS）\n\n- 版本号统一为 4.0.1（40010000）\n- 内置共享 React UI 更新卡片、自动更新检查与发布页跳转\n- 最新功能与界面与 Windows / Android 保持一致",
+  "fileName": "MCServerLauncher-iOS-v4.0.1.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.1/MCServerLauncher-iOS-v4.0.1.ipa",
+  "size": 35934222,
+  "sha256": "fbf78650e3bba6c23536ba1cbfc15799b5ab6318033d9fa4b20a23709831714f",
   "bundleId": "cn.mcserver.launcher",
   "minOS": "14.0",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.1",
   "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServerLauncher-iOS-v3.3.7.ipa"
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.1/MCServerLauncher-iOS-v4.0.1.ipa",
+  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-ios.json"
 }
