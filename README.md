@@ -20,7 +20,7 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包 | 1.15.16 | `MCServer-Fabric-26.3-Client-1.15.16.mrpack` | `latest-pack.json` |
+| 官方整合包 | 1.15.18 | `MCServer-Fabric-26.3-Client-1.15.18.mrpack` | `latest-pack.json` |
 | Android | 3.3.4 | `MCServerLauncher-Android-v3.3.4.apk` | `latest-android.json` |
 | iOS / iPadOS | 3.3.7 | `MCServerLauncher-iOS-v3.3.7.ipa` | `latest-ios.json` |
 | Windows x64 | 3.5.2 | `MCServerLauncher-Desktop-v3.5.2-win-x64.exe` | `latest-desktop.json` |
@@ -32,7 +32,10 @@
 ## 三端统一特性
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.16.mrpack`。
+- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.18.mrpack`。
+- **1.15.18 整合包内容**：ReGlass 菜单/暂停/设置/背包容器/Spatial GUI 3D 液态玻璃改为更清透透亮——玻璃主体 92% 实时清晰背景 + 8% 极轻柔化（原 72% 模糊发雾）、轻微提亮与 1.10 倍通透感、约 1px 细亮白描边、更窄边缘光晕（14% 上限）、斜向反光 0.9%、悬停/聚焦泛白 ≤8.5%；保留边缘窄镜片折射并把红蓝色散提升到 `refDisp/40`；`config/reglass.json` 为 `tintAlpha=0.035`、`blurRadius=2`、`shadowExpand=8`、`shadowFactor=0.20`、`refThickness=32`、`refDispersion=9`；保留 89 模组、5 套写实光影（Photon v1.4 默认）与全部既有修复。
+- **1.15.19 私有构建（未公开）**：在 1.15.17（SGVK 0.1.0+mc26.3 + Flashback/Physics 回放修复，90 模组）基础上同步 1.15.18 清透 ReGlass；因 SGVK 为 All Rights Reserved，仅存本地/私有，公共最新仍为 1.15.18。
+- **1.15.17 私有构建（未公开）**：新增 SeedGen Vulkanite（SGVK）0.1.0+mc26.3 与 Flashback/Physics 回放修复，90 模组；Paper 主服通过 Ignite v1.2.1 加载 SGVK Paper jar，Fabric 服加载 SGVK Fabric jar；客户端 Photon v1.4 实机可启动进入世界，SGVK `irisvoxy` 兼容因 Iris 1.12.3 API 差异自动关闭。SGVK 许可证为 All Rights Reserved，禁止再分发/打包进其他整合包，故未上传公共 Release（公共最新仍为 1.15.16）。
 - **1.15.16 整合包内容**：修复在 Paper 服务端客户端单机模拟模式下右键工作台不触发 Cinematic Interactions 电影化动画；Cinematic `StationKind.of` 识别 Visual Workbench 转换后的 `visualworkbench:minecraft/crafting_table` 为 TABLE，Visual Workbench `BlockConversionHandler` 转换方块后改为 `EventResultHolder.pass()` 不再吞首次交互，首次右键即可打开工作台并进入动画；保留 1.15.15 ReGlass 清透液态玻璃与 E 背包/Spatial GUI 3D 材质、89 模组与 5 套写实光影（Photon v1.4 默认）。
 - **1.15.15 整合包内容**：ReGlass 液态玻璃按参考图重制——`liquid_glass_gui.fsh` / `liquid_glass_spatial.fsh` 改为 72% 背景柔化 + 28% 清晰底图，边缘窄镜片折射/红蓝色散，2px 亮白外描边 + 内侧折射线 + 暖白高光弧/冷色副光边，`reglass.json` 为 `tintAlpha=0.08`、`blurRadius=9`、`shadowExpand=10`、`shadowFactor=0.28`；主菜单/暂停/设置、E 背包/容器、Spatial GUI 3D 界面统一为参考图风格清透玻璃；保留 89 模组与 5 套写实光影（Photon v1.4 默认）。
 - **1.15.14 整合包内容**：ReGlass 真正液态玻璃材质重制——`liquid_glass_gui.fsh` / `liquid_glass_spatial.fsh` 直接折射实时背景 `Sampler0`（78% 清晰折射 + 22% 轻模糊）并带红蓝色散、冷暖菲涅尔、左上高光弧/右下冷副光边与斜向反光；`PressableWidgetMixin` 按钮 tint 改读 `ReGlassAnim.tintAlpha()`，`reglass.json` 调为 `tintAlpha=0.08`、`blurRadius=6`、`refThickness=30`、`refFactor=1.18`、`refDispersion=6`、`refFresnelFactor=90`；主菜单/暂停/设置/容器/Spatial GUI 3D 界面全部呈现通透折射液态玻璃；保留 89 模组与 5 套写实光影（Photon v1.4 默认）。
@@ -107,7 +110,7 @@
 | iOS / iPadOS | IPA | arm64 | 3.3.7，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
 | Windows | EXE | x64 | 3.5.2，极简黑白 UI，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
-| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.16 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.18 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
 

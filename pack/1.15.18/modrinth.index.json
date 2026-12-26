@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.18",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.18（PC / Linux / macOS / Android / iOS 通用）：按参考图把 ReGlass 菜单、暂停/设置、背包/容器与 Spatial GUI 3D 液态玻璃整体调成更清透透亮的效果：1) liquid_glass_gui.fsh / liquid_glass_spatial.fsh 玻璃主体改为 92% 实时清晰背景 + 8% 极轻柔化，去掉原先 72% 模糊造成的发雾感，并加入轻微亮度提纯与 1.10 倍通透感增强；2) 玻璃边缘改为细亮白描边（约 1px 级）+ 受控内缘暗线 + 左上暖白高光弧/右下冷色副光边，大幅收窄原先过宽的白雾光晕与斜向反光，保留边缘窄镜片折射与更清晰的红蓝色散；3) 悬停/聚焦高光压低到 8.5% 以内，不再出现整块泛白；4) config/reglass.json 调整为 tintAlpha=0.035、blurRadius=2、shadowExpand=8、shadowFactor=0.20、refThickness=32、refDispersion=9；5) 保留 ReGlass × Spatial GUI 3D 兼容层、透明 Reimagined Intro、无 Probe、89 个模组与 5 套写实光影（Photon v1.4 默认）。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
