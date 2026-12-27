@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.24",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.24（PC / Linux / macOS / Android / iOS 通用，公共版）：1) 已移除 SeedGen Vulkanite（许可证 All Rights Reserved，禁止再分发）及其配置，公共版不含任何 SGVK 文件；2) 修复 Minecraft 26.3 下打开 Emotecraft 表情轮盘/回放淡入界面时的崩溃 “Can only blur once per frame”：移除 Emotecraft 3.6.0 build 182 PlaybackFadeScreen.extractMenu 中第二次重复的 blurBeforeThisStratum() 调用（保留首次），其余字节码不变；3) 纳入 Flashback 0.50.0 回放补丁（补齐缺失 damage_type 标签网络载荷处理）与 Physics Mod Pro v190b 回放资源重载后旧纹理图集修复；4) 保持 1.15.22 公共版内容：IterationT 3.3.0 适配 26.3、免费 GPLv3 光影 Derivative 26.5、清透 ReGlass 液态玻璃、Cinematic + Visual Workbench 工作台修复、透明 Reimagined Intro、89 个模组、6 套光影（Photon v1.4 默认）。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
