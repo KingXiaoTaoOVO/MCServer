@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.27",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.27（PC / Linux / macOS / Android / iOS 通用，公共版）：Chat Heads 1.3.3 → 1.3.7，修复 Auto-detect Name Aliases 无法关闭与在线玩家名称别名误判问题，并扩大 26.3 Fabric 兼容范围；其余 88 个模组、6 套光影与全部配置与 1.15.26 完全一致。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
