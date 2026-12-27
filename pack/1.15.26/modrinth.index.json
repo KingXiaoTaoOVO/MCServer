@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.26",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.26（PC / Linux / macOS / Android / iOS 通用，公共版）：第三人称动作补齐 + 全武器同步。TaCZ 默认枪包 54 把枪全部接入 Player Animation Library 第三人称动画（补齐 33 把原先缺失 player_animator_3rd 的枪），AnnoyingVillagers v2.0 武器包补齐缺失的 av:meele_test2.player_animation 并调整三把近战武器动画映射；其余 89 个模组、6 套光影及第一人称修复与 1.15.25 完全一致。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
