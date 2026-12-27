@@ -1,0 +1,83 @@
+name: temp-upload-pack-11524
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download chunks, verify, upload 1.15.24, cleanup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, time, urllib.request, urllib.error
+          TOKEN = os.environ['GH_TOKEN']; REPO = os.environ['REPO']
+          DRAFT = 499266834; REL = 489702863
+          NAME = 'MCServer-Fabric-26.3-Client-1.15.24.mrpack'
+          SIZE = 1720309985
+          SHA1 = 'e19be3b6bcbaf6798f9dfbe5053951aeef54f6a1'
+          SHA256 = 'a5dfcec1eb1dbbcdc15daf8d0c5aaaffe69d39cec51f00c75efef3ac8d974d44'
+          TMP = '/tmp/tmp11524'; os.makedirs(TMP, exist_ok=True)
+          H = {'Authorization': f'Bearer {TOKEN}', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'MCSDev-actions'}
+          def api(method, path, body=None):
+              data = None; h = dict(H)
+              if body is not None: data = json.dumps(body).encode(); h['Content-Type'] = 'application/json'
+              req = urllib.request.Request('https://api.github.com' + path, data=data, headers=h, method=method)
+              return json.load(urllib.request.urlopen(req, timeout=60))
+          def sha(p, algo):
+              d = hashlib.new(algo)
+              with open(p, 'rb') as f:
+                  for c in iter(lambda: f.read(16*1024*1024), b''): d.update(c)
+              return d.hexdigest()
+          def cfg(path, accept, ctype=None):
+              with open(path, 'w') as f:
+                  f.write(f'header = "Authorization: Bearer {TOKEN}"\n')
+                  f.write(f'header = "Accept: {accept}"\n')
+                  f.write('header = "X-GitHub-Api-Version: 2022-11-28"\n')
+                  f.write('user-agent = "MCSDev-actions"\n')
+                  if ctype: f.write(f'header = "Content-Type: {ctype}"\n')
+                  f.write('header = "Expect:"\n')
+              os.chmod(path, 0o600)
+          rel = api('GET', f'/repos/{REPO}/releases/{DRAFT}')
+          assets = sorted(rel['assets'], key=lambda a: a['name'])
+          print('chunks', len(assets), flush=True)
+          assert len(assets) == 21
+          cdl = TMP + '/dl.cfg'; cfg(cdl, 'application/octet-stream')
+          parts = []
+          for i, a in enumerate(assets):
+              p = os.path.join(TMP, a['name'])
+              r = subprocess.run(['curl','-sS','--fail','--location','--retry','5','--retry-all-errors','--retry-delay','5','--max-time','900','--config',cdl,'--output',p, f'https://api.github.com/repos/{REPO}/releases/assets/{a["id"]}'], capture_output=True, text=True)
+              assert r.returncode == 0, (i, r.stderr[:300])
+              assert os.path.getsize(p) == a['size']
+              dig = a.get('digest') or ''
+              if dig: assert sha(p, 'sha256') == dig.split(':',1)[-1], i
+              print('part', i, 'ok', a['size'], flush=True); parts.append(p)
+          pack = os.path.join(TMP, NAME)
+          with open(pack, 'wb') as out:
+              for p in parts:
+                  with open(p, 'rb') as f:
+                      for c in iter(lambda: f.read(16*1024*1024), b''): out.write(c)
+          assert os.path.getsize(pack) == SIZE
+          s1 = sha(pack, 'sha1'); s256 = sha(pack, 'sha256')
+          print('sha1', s1, 'sha256', s256, flush=True)
+          assert s1 == SHA1 and s256 == SHA256
+          tr = api('GET', f'/repos/{REPO}/releases/{REL}')
+          for a in tr.get('assets', []):
+              if a['name'] == NAME:
+                  print('deleting existing asset', a['id'], flush=True); api('DELETE', f'/repos/{REPO}/releases/assets/{a["id"]}')
+          cup = TMP + '/up.cfg'; cfg(cup, 'application/vnd.github+json', 'application/octet-stream')
+          url = f'https://uploads.github.com/repos/{REPO}/releases/{REL}/assets?name={NAME}'
+          cmd = ['curl','-sS','--http1.1','--show-error','--fail-with-body','--connect-timeout','30','--max-time','1800','--config',cup,'--write-out','\nHTTP:%{http_code} TIME:%{time_total}\n','--request','POST','--upload-file',pack,url]
+          t0=time.time(); r=subprocess.run(cmd, capture_output=True, text=True); print('upload rc', r.returncode, 'elapsed', round(time.time()-t0,1), 'stderr', r.stderr.strip()[:400], flush=True)
+          out = r.stdout; body = out.rsplit('\nHTTP:',1)[0] if '\nHTTP:' in out else out
+          print('tail', out.strip()[-120:], flush=True)
+          j = json.loads(body)
+          print('resp', {k:j.get(k) for k in ('id','name','size','state','digest','message')}, flush=True)
+          assert r.returncode == 0 and j.get('state') == 'uploaded' and j.get('size') == SIZE and j.get('digest') == 'sha256:' + SHA256
+          api('DELETE', f'/repos/{REPO}/releases/{DRAFT}')
+          print('deleted temp draft', DRAFT, flush=True)
+          print('WORKFLOW_UPLOAD_OK', j['id'], flush=True)
+          PY
