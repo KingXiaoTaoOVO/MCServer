@@ -1,0 +1,232 @@
+name: temp-upload-pack-11526
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Rebuild 1.15.26 from 1.15.25 asset, add 3rd-person coverage, verify, upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OLD_ASSET_ID: "951623188"
+          NEW_NAME: "MCServer-Fabric-26.3-Client-1.15.26.mrpack"
+          NEW_SUMMARY: "统一客户端整合包 1.15.26（PC / Linux / macOS / Android / iOS 通用，公共版）：第三人称动作补齐 + 全武器同步。TaCZ 默认枪包 54 把枪全部接入 Player Animation Library 第三人称动画（补齐 33 把原先缺失 player_animator_3rd 的枪，含 M4A1、HK416D、G36K、QBZ-95、P90、UMP45、M249、AWM 等，第一人称持枪/瞄准/开火/换弹/近战动作现在都会在第三人称玩家身体上以对应骨骼动作播放）；AnnoyingVillagers v2.0 武器包补齐缺失的 av:meele_test2.player_animation（黑曜石系列、弓、双剑等），并把 ender_glaive / great_sword / trident 从手枪动画改到双手/单手近战动画。多人同步依赖 TaCZ 现有网络同步（ServerMessageGunShoot/GunReload/GunMelee/GunDraw）与 PAL，对所有同版本整合包玩家生效。其余 89 个模组、6 套光影及第一人称修复与 1.15.25 完全一致。"
+        run: |
+          python3 - <<'PY'
+
+          import base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
+
+          TOKEN = os.environ["GH_TOKEN"]; REPO = os.environ["REPO"]
+          OLD_ID = int(os.environ["OLD_ASSET_ID"]); REL_ID = 489702863
+          NEW_NAME = os.environ["NEW_NAME"]; OLD_SIZE = 1720310519
+          TMP = "/tmp/up126"; os.makedirs(TMP, exist_ok=True)
+          OLD_PACK = os.path.join(TMP, "old.mrpack")
+          CFG = os.path.join(TMP, "dl.cfg")
+          with open(CFG, "w") as f:
+              f.write(f'header = "Authorization: Bearer {TOKEN}"\n')
+              f.write('header = "Accept: application/octet-stream"\n')
+              f.write('header = "X-GitHub-Api-Version: 2022-11-28"\n')
+              f.write('user-agent = "MCSDev-actions"\n')
+          os.chmod(CFG, 0o600)
+          url = f"https://api.github.com/repos/{REPO}/releases/assets/{OLD_ID}"
+          for attempt in range(1, 8):
+              r = subprocess.run(["curl", "-sS", "--fail", "--location", "--retry", "5", "--retry-all-errors", "--retry-delay", "5", "--max-time", "1800", "--config", CFG, "--output", OLD_PACK, url], capture_output=True, text=True)
+              if r.returncode == 0 and os.path.getsize(OLD_PACK) == OLD_SIZE:
+                  print("old 1.15.25 asset downloaded", os.path.getsize(OLD_PACK), flush=True); break
+              print("download attempt", attempt, "rc", r.returncode, "err", r.stderr[:300], flush=True); time.sleep(6)
+          else:
+              raise RuntimeError("old asset download failed")
+
+          def copy_info(info):
+              ni = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+              ni.compress_type = info.compress_type
+              ni.external_attr = info.external_attr
+              ni.internal_attr = info.internal_attr
+              ni.create_system = info.create_system
+              ni.comment = info.comment
+              ni.extra = info.extra
+              return ni
+
+          def classify_pa3(content):
+              m = re.search(r'"use_default_animation"\s*:\s*"([^"]+)"', content)
+              return "tacz:pistol_default.player_animation" if (m and m.group(1) == "pistol") else "tacz:rifle_default.player_animation"
+
+          def patch_display(content):
+              if '"player_animator_3rd"' in content:
+                  return content, False
+              nl = "\r\n" if "\r\n" in content else "\n"
+              lines = content.splitlines(keepends=True)
+              anchor = None
+              for key in ('"third_person_animation"', '"use_default_animation"'):
+                  for i, l in enumerate(lines):
+                      if l.lstrip().startswith("//"):
+                          continue
+                      if key in l:
+                          anchor = i; break
+                  if anchor is not None: break
+              if anchor is None:
+                  raise RuntimeError("no anchor in display")
+              pa3 = classify_pa3(content)
+              raw = lines[anchor]
+              eol = nl if raw.endswith(("\n", "\r\n")) else nl
+              body = raw.rstrip("\r\n").rstrip()
+              if not body.endswith(","):
+                  body += ","
+              indent = re.match(r"\s*", raw).group(0)
+              lines[anchor] = body + eol
+              lines.insert(anchor + 1, indent + '"player_animator_3rd": "' + pa3 + '",' + eol)
+              return "".join(lines), True
+
+          # --- build patched TaCZ jar in memory-to-disk ---
+          OLD_JAR_NAME = "overrides/mods/TACZ-Refabricated-26.3-0.8.7-beta2+fabric26.3.jar"
+          OLD_AV_NAME = "overrides/tacz/AnnoyingVillagersWeaponsPack-v2.0.zip"
+          z = zipfile.ZipFile(OLD_PACK)
+          names = z.namelist()
+          assert "modrinth.index.json" in names and OLD_JAR_NAME in names and OLD_AV_NAME in names
+          assert "overrides/mods/TACZ-Refabricated-26.3-Client-1.15.26.mrpack" not in names
+          # extract both inner files
+          jar_path = os.path.join(TMP, "tacz_old.jar"); av_path = os.path.join(TMP, "av_old.zip")
+          for src_name, dst in [(OLD_JAR_NAME, jar_path), (OLD_AV_NAME, av_path)]:
+              with z.open(src_name) as s, open(dst, "wb") as d:
+                  shutil.copyfileobj(s, d, 8 * 1024 * 1024)
+          z.close()
+
+          new_jar_path = os.path.join(TMP, "tacz_new.jar")
+          changed = 0; total = 0; with_pa3 = 0
+          with zipfile.ZipFile(jar_path) as zin, zipfile.ZipFile(new_jar_path, "w", allowZip64=True) as zout:
+              assert zin.testzip() is None
+              for info in zin.infolist():
+                  n = info.filename
+                  if n.endswith("_display.json") and "/display/guns/" in n and n.startswith("assets/tacz/custom/tacz_default_gun/"):
+                      total += 1
+                      s = zin.read(info).decode("utf-8")
+                      if '"player_animator_3rd"' in s:
+                          with_pa3 += 1
+                      s2, ch = patch_display(s)
+                      if ch:
+                          changed += 1
+                      data = s2.encode("utf-8")
+                      if not ch:
+                          with_pa3 += 0  # already counted above
+                  else:
+                      data = zin.read(info)
+                  # recount after patch
+                  if info.is_dir():
+                      zout.writestr(copy_info(info), b"")
+                  else:
+                      zout.writestr(copy_info(info), data)
+          with zipfile.ZipFile(new_jar_path) as zc:
+              assert zc.testzip() is None
+              all_disp = [x for x in zc.namelist() if x.endswith("_display.json") and "/display/guns/" in x and x.startswith("assets/tacz/custom/tacz_default_gun/")]
+              n_pa3 = sum(1 for x in all_disp if b'"player_animator_3rd"' in zc.read(x))
+              print("JAR CHECK total_display", len(all_disp), "changed", changed, "with_pa3", n_pa3, flush=True)
+              assert changed == 33 and len(all_disp) == 54 and n_pa3 == 54, (changed, len(all_disp), n_pa3)
+
+          # --- patch AV zip ---
+          new_av_path = os.path.join(TMP, "av_new.zip")
+          av_changed = 0; av_added = False
+          with zipfile.ZipFile(av_path) as zin, zipfile.ZipFile(new_av_path, "w", allowZip64=True) as zout:
+              assert zin.testzip() is None
+              double_bytes = None
+              for info in zin.infolist():
+                  n = info.filename
+                  b = zin.read(info)
+                  if n == "assets/av/player_animator/meele_double.player_animation.json":
+                      double_bytes = b
+                  if n in ("assets/av/display/guns/ender_glaive_display.json", "assets/av/display/guns/great_sword_display.json"):
+                      s = b.decode("utf-8")
+                      s2 = s.replace('"player_animator_3rd": "av:pistol_default.player_animation"', '"player_animator_3rd": "av:meele_double.player_animation"')
+                      if s2 != s: av_changed += 1; b = s2.encode("utf-8")
+                  elif n == "assets/av/display/guns/trident_display.json":
+                      s = b.decode("utf-8")
+                      s2 = s.replace('"player_animator_3rd": "av:pistol_default.player_animation"', '"player_animator_3rd": "av:meele_onehand.player_animation"')
+                      if s2 != s: av_changed += 1; b = s2.encode("utf-8")
+                  zout.writestr(copy_info(info), b)
+              assert double_bytes is not None
+              new_anim = "assets/av/player_animator/meele_test2.player_animation.json"
+              if new_anim not in zin.namelist():
+                  zi = zipfile.ZipInfo(new_anim, date_time=(2026, 12, 27, 19, 30, 0))
+                  zi.compress_type = zipfile.ZIP_DEFLATED; zi.external_attr = 0o644 << 16
+                  zout.writestr(zi, double_bytes); av_added = True
+          with zipfile.ZipFile(new_av_path) as zc:
+              assert zc.testzip() is None and "assets/av/player_animator/meele_test2.player_animation.json" in zc.namelist()
+          print("AV CHECK changed", av_changed, "added", av_added, flush=True)
+          assert av_changed == 3 and av_added
+
+          # --- rebuild mrpack ---
+          new_pack = os.path.join(TMP, NEW_NAME)
+          STAMP = (2026, 12, 27, 20, 0, 0)
+          z = zipfile.ZipFile(OLD_PACK)
+          idx = json.loads(z.read("modrinth.index.json"))
+          assert idx.get("versionId") == "1.15.25", idx.get("versionId")
+          idx["versionId"] = "1.15.26"
+          idx.pop("notes", None)
+          idx["summary"] = os.environ["NEW_SUMMARY"]
+          old_count = 0
+          with zipfile.ZipFile(OLD_PACK) as zin, zipfile.ZipFile(new_pack, "w", allowZip64=True) as zout:
+              for info in zin.infolist():
+                  n = info.filename
+                  if n == "modrinth.index.json":
+                      continue
+                  if n == OLD_JAR_NAME:
+                      with open(new_jar_path, "rb") as s:
+                          zout.writestr(copy_info(info), s.read())
+                      continue
+                  if n == OLD_AV_NAME:
+                      with open(new_av_path, "rb") as s:
+                          zout.writestr(copy_info(info), s.read())
+                      continue
+                  ni = copy_info(info)
+                  if info.is_dir():
+                      zout.writestr(ni, b"")
+                  else:
+                      with zin.open(info) as s, zout.open(ni, "w") as d:
+                          shutil.copyfileobj(s, d, 8 * 1024 * 1024)
+              ni = zipfile.ZipInfo("modrinth.index.json", date_time=STAMP)
+              ni.compress_type = zipfile.ZIP_STORED; ni.external_attr = 0o644 << 16
+              zout.writestr(ni, json.dumps(idx, ensure_ascii=False, indent=2).encode("utf-8"))
+
+          with zipfile.ZipFile(new_pack) as zc:
+              assert zc.testzip() is None, "testzip failed"
+              names2 = zc.namelist()
+              assert idx["versionId"] == "1.15.26"
+              mods = [n for n in names2 if n.startswith("overrides/mods/") and n.endswith(".jar")]
+              shaders = [n for n in names2 if n.startswith("overrides/shaderpacks/") and n.endswith(".zip")]
+              print("MRPACK CHECK mods", len(mods), "shaders", len(shaders), "entries", len(names2), flush=True)
+              assert len(mods) == 89 and len(shaders) == 6
+
+          SIZE = os.path.getsize(new_pack)
+          def sha(p, algo):
+              h = hashlib.new(algo)
+              with open(p, "rb") as f:
+                  for c in iter(lambda: f.read(16 * 1024 * 1024), b""): h.update(c)
+              return h.hexdigest()
+          SHA1 = sha(new_pack, "sha1"); SHA256 = sha(new_pack, "sha256")
+          print("NEW PACK SIZE", SIZE, "SHA1", SHA1, "SHA256", SHA256, flush=True)
+
+          # upload
+          with open(CFG, "w") as f:
+              f.write(f'header = "Authorization: Bearer {TOKEN}"\n')
+              f.write('header = "Accept: application/vnd.github+json"\n')
+              f.write('header = "X-GitHub-Api-Version: 2022-11-28"\n')
+              f.write('header = "Content-Type: application/octet-stream"\n')
+              f.write('header = "Expect:"\n')
+              f.write('user-agent = "MCSDev-actions"\n')
+          os.chmod(CFG, 0o600)
+          up = f"https://uploads.github.com/repos/{REPO}/releases/{REL_ID}/assets?name={NEW_NAME}"
+          t0 = time.time()
+          r = subprocess.run(["curl", "-sS", "--http1.1", "--show-error", "--fail-with-body", "--connect-timeout", "30", "--max-time", "3600", "--config", CFG, "--write-out", "\nHTTP:%{http_code} TIME:%{time_total}\n", "--request", "POST", "--upload-file", new_pack, up], capture_output=True, text=True)
+          print("upload rc", r.returncode, "elapsed", round(time.time() - t0, 1), "stderr", r.stderr.strip()[:400], flush=True)
+          out = r.stdout
+          body = out.rsplit("\nHTTP:", 1)[0] if "\nHTTP:" in out else out
+          print("tail", out.strip()[-140:], flush=True)
+          j = json.loads(body)
+          print("resp", {k: j.get(k) for k in ("id", "name", "size", "state", "digest", "message")}, flush=True)
+          assert r.returncode == 0 and j.get("state") == "uploaded" and j.get("size") == SIZE and j.get("digest") == "sha256:" + SHA256
+          print("NEW_PACK_INFO " + json.dumps({"asset_id": j["id"], "size": SIZE, "sha1": SHA1, "sha256": SHA256}), flush=True)
+          print("WORKFLOW_UPLOAD_OK", j["id"], flush=True)
+          PY
