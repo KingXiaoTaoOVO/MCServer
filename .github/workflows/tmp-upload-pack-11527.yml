@@ -1,0 +1,143 @@
+name: temp-upload-pack-11527
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Rebuild 1.15.27 from 1.15.26 asset, update Chat Heads to 1.3.7, verify, upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OLD_ASSET_ID: "951821030"
+          NEW_NAME: "MCServer-Fabric-26.3-Client-1.15.27.mrpack"
+          CHAT_URL: "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/wdc9fQKt/chat_heads-1.3.7-fabric-26.3.jar"
+          CHAT_SHA1: "aeccde70b8af721aed13fd2155c25a1c60bb258b"
+          NEW_SUMMARY: "统一客户端整合包 1.15.27（PC / Linux / macOS / Android / iOS 通用，公共版）：Chat Heads 1.3.3 → 1.3.7，修复 Auto-detect Name Aliases 无法关闭与在线玩家名称别名误判问题，并扩大 26.3 Fabric 兼容范围；其余 88 个模组、6 套光影与全部配置与 1.15.26 完全一致。"
+        run: |
+          python3 - <<'PY'
+
+          import hashlib, json, os, shutil, subprocess, sys, zipfile
+
+          TOKEN = os.environ["GH_TOKEN"]; REPO = os.environ["REPO"]
+          OLD_ASSET_ID = int(os.environ["OLD_ASSET_ID"]); REL_ID = 489702863
+          NEW_NAME = os.environ["NEW_NAME"]; OLD_SIZE = 1720319506
+          CHAT_URL = os.environ["CHAT_URL"]; CHAT_SHA1 = os.environ["CHAT_SHA1"]; CHAT_SIZE = 98737
+          OLD_JAR = "overrides/mods/chat_heads-1.3.3-fabric-26.3.jar"
+          NEW_JAR = "overrides/mods/chat_heads-1.3.7-fabric-26.3.jar"
+          TMP = "/tmp/up127"; os.makedirs(TMP, exist_ok=True)
+          OLD_PACK = os.path.join(TMP, "old.mrpack")
+          CFG = os.path.join(TMP, "dl.cfg")
+          with open(CFG, "w") as f:
+              f.write(f'header = "Authorization: Bearer {TOKEN}"\n')
+              f.write('header = "Accept: application/octet-stream"\n')
+              f.write('header = "X-GitHub-Api-Version: 2022-11-28"\n')
+              f.write('user-agent = "MCSDev-actions"\n')
+          os.chmod(CFG, 0o600)
+          url = f"https://api.github.com/repos/{REPO}/releases/assets/{OLD_ASSET_ID}"
+          for attempt in range(1, 8):
+              r = subprocess.run(["curl", "-sS", "--fail", "--location", "--retry", "5", "--retry-all-errors", "--retry-delay", "5", "--max-time", "1800", "--config", CFG, "--output", OLD_PACK, url], capture_output=True, text=True)
+              if r.returncode == 0 and os.path.getsize(OLD_PACK) == OLD_SIZE:
+                  print("old 1.15.26 asset downloaded", os.path.getsize(OLD_PACK), flush=True); break
+              print("download attempt", attempt, "rc", r.returncode, "err", r.stderr[:300], flush=True); time.sleep(6)
+          else:
+              raise RuntimeError("old asset download failed")
+
+          new_jar_path = os.path.join(TMP, "chat_heads_new.jar")
+          for attempt in range(1, 6):
+              r = subprocess.run(["curl", "-sS", "--fail", "--location", "--retry", "5", "--retry-all-errors", "--retry-delay", "4", "--max-time", "300", "--output", new_jar_path, CHAT_URL], capture_output=True, text=True)
+              if r.returncode == 0 and os.path.getsize(new_jar_path) == CHAT_SIZE and hashlib.sha1(open(new_jar_path, "rb").read()).hexdigest() == CHAT_SHA1:
+                  print("new chat_heads downloaded", os.path.getsize(new_jar_path), CHAT_SHA1, flush=True); break
+              print("chat download attempt", attempt, "rc", r.returncode, r.stderr[:200], flush=True); time.sleep(4)
+          else:
+              raise RuntimeError("chat_heads download/verify failed")
+          new_data = open(new_jar_path, "rb").read()
+          assert len(new_data) == CHAT_SIZE and hashlib.sha1(new_data).hexdigest() == CHAT_SHA1
+
+          def copy_info(info):
+              ni = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+              ni.compress_type = info.compress_type
+              ni.external_attr = info.external_attr
+              ni.internal_attr = info.internal_attr
+              ni.create_system = info.create_system
+              ni.comment = info.comment
+              ni.extra = info.extra
+              return ni
+
+          new_pack = os.path.join(TMP, NEW_NAME)
+          STAMP = (2026, 12, 28, 0, 45, 0)
+          with zipfile.ZipFile(OLD_PACK) as zin, zipfile.ZipFile(new_pack, "w", allowZip64=True) as zout:
+              names = set(zin.namelist())
+              assert "modrinth.index.json" in names, "index missing"
+              assert OLD_JAR in names, "old chat_heads jar missing"
+              assert NEW_JAR not in names, "new chat_heads jar already present"
+              idx = json.loads(zin.read("modrinth.index.json"))
+              assert idx.get("versionId") == "1.15.26", idx.get("versionId")
+              idx["versionId"] = "1.15.27"
+              idx.pop("notes", None)
+              idx["summary"] = os.environ["NEW_SUMMARY"]
+              for info in zin.infolist():
+                  n = info.filename
+                  if n == "modrinth.index.json":
+                      continue
+                  if n == OLD_JAR:
+                      ni = zipfile.ZipInfo(NEW_JAR, date_time=info.date_time)
+                      ni.compress_type = info.compress_type
+                      ni.external_attr = info.external_attr
+                      zout.writestr(ni, new_data)
+                      continue
+                  ni = copy_info(info)
+                  if info.is_dir():
+                      zout.writestr(ni, b"")
+                  else:
+                      with zin.open(info) as s, zout.open(ni, "w") as d:
+                          shutil.copyfileobj(s, d, 8 * 1024 * 1024)
+              ni = zipfile.ZipInfo("modrinth.index.json", date_time=STAMP)
+              ni.compress_type = zipfile.ZIP_STORED; ni.external_attr = 0o644 << 16
+              zout.writestr(ni, json.dumps(idx, ensure_ascii=False, indent=2).encode("utf-8"))
+
+          with zipfile.ZipFile(new_pack) as zc:
+              assert zc.testzip() is None, "testzip failed"
+              names2 = zc.namelist()
+              mods = [n for n in names2 if n.startswith("overrides/mods/") and n.endswith(".jar")]
+              shaders = [n for n in names2 if n.startswith("overrides/shaderpacks/") and n.endswith(".zip")]
+              assert idx["versionId"] == "1.15.27"
+              assert NEW_JAR in names2 and OLD_JAR not in names2, "chat_heads jar swap check failed"
+              assert len(mods) == 89 and len(shaders) == 6, (len(mods), len(shaders))
+              got = zc.read(NEW_JAR)
+              assert len(got) == CHAT_SIZE and hashlib.sha1(got).hexdigest() == CHAT_SHA1
+              print("MRPACK CHECK mods", len(mods), "shaders", len(shaders), "entries", len(names2), "chat_heads", CHAT_SHA1, flush=True)
+
+          SIZE = os.path.getsize(new_pack)
+          def sha(p, algo):
+              h = hashlib.new(algo)
+              with open(p, "rb") as f:
+                  for c in iter(lambda: f.read(16 * 1024 * 1024), b""): h.update(c)
+              return h.hexdigest()
+          SHA1 = sha(new_pack, "sha1"); SHA256 = sha(new_pack, "sha256")
+          print("NEW PACK SIZE", SIZE, "SHA1", SHA1, "SHA256", SHA256, flush=True)
+
+          with open(CFG, "w") as f:
+              f.write(f'header = "Authorization: Bearer {TOKEN}"\n')
+              f.write('header = "Accept: application/vnd.github+json"\n')
+              f.write('header = "X-GitHub-Api-Version: 2022-11-28"\n')
+              f.write('header = "Content-Type: application/octet-stream"\n')
+              f.write('header = "Expect:"\n')
+              f.write('user-agent = "MCSDev-actions"\n')
+          os.chmod(CFG, 0o600)
+          up = f"https://uploads.github.com/repos/{REPO}/releases/{REL_ID}/assets?name={NEW_NAME}"
+          t0 = time.time()
+          r = subprocess.run(["curl", "-sS", "--http1.1", "--show-error", "--fail-with-body", "--connect-timeout", "30", "--max-time", "3600", "--config", CFG, "--write-out", "\nHTTP:%{http_code} TIME:%{time_total}\n", "--request", "POST", "--upload-file", new_pack, up], capture_output=True, text=True)
+          print("upload rc", r.returncode, "elapsed", round(time.time() - t0, 1), "stderr", r.stderr.strip()[:400], flush=True)
+          out = r.stdout
+          body = out.rsplit("\nHTTP:", 1)[0] if "\nHTTP:" in out else out
+          print("tail", out.strip()[-140:], flush=True)
+          j = json.loads(body)
+          print("resp", {k: j.get(k) for k in ("id", "name", "size", "state", "digest", "message")}, flush=True)
+          assert r.returncode == 0 and j.get("state") == "uploaded" and j.get("size") == SIZE and j.get("digest") == "sha256:" + SHA256
+          print("NEW_PACK_INFO " + json.dumps({"asset_id": j["id"], "size": SIZE, "sha1": SHA1, "sha256": SHA256, "chat_heads_jar_sha1": CHAT_SHA1}), flush=True)
+          print("WORKFLOW_UPLOAD_OK", j["id"], flush=True)
+          PY
