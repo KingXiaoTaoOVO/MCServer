@@ -20,7 +20,7 @@ jobs:
         run: |
           python3 - <<'PY'
 
-          import hashlib, json, os, shutil, subprocess, sys, zipfile
+          import hashlib, json, os, shutil, subprocess, sys, time, zipfile
 
           TOKEN = os.environ["GH_TOKEN"]; REPO = os.environ["REPO"]
           OLD_ASSET_ID = int(os.environ["OLD_ASSET_ID"]); REL_ID = 489702863
