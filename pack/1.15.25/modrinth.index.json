@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "1.15.25",
+  "name": "MCServer Fabric 26.3 统一客户端整合包",
+  "summary": "统一客户端整合包 1.15.25（PC / Linux / macOS / Android / iOS 通用，公共版）：修复 Minecraft 26.3 第一人称看不见挥刀、枪械与手持物品：First-person Model 2.8.0 默认 vanillaHandsMode=OFF 且 dynamicMode=true，其 HeldItemRendererMixin 在 FirstPersonHandsAndItemsRenderer.submitArmWithItem 的 HEAD 直接 cancel；而 TaCZ-Refabricated 0.8.7-beta2 的枪械/近战第一人称模型正是注入同一方法 HEAD（submitHandsWithItems -> submitArmWithItem）渲染，因此被抢先取消，同时原版手臂与手持物渲染也被屏蔽。现将 config/firstperson.json 设为 vanillaHandsMode=ALL、dynamicMode=false、vanillaHandsSkipSwimming=false：First-person Model 继续保留身体模型，但不再拦截第一人称手部提交，已托底显示的原版手臂、挥击物品、TaCZ 枪械与近战武器动画全部恢复正常；其余 89 个模组、6 套光影（Photon v1.4 默认）、清透 ReGlass、Reimagined Intro、Cinematic + Visual Workbench 修复等均与 1.15.24 完全一致。",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
+}
