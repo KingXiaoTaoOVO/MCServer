@@ -36,8 +36,8 @@
 <p align="center"><sub>深色 · 黑白扁平 · 无边框顶栏</sub></p>
 
 <p align="center">
-  <img src="assets/brand/preview-lightglass.png" width="436" alt="浅色 · LightGlass 主题">
-  <img src="assets/brand/preview-settings.png" width="436" alt="设置 · 外观与主题">
+  <img src="assets/brand/preview-lightglass.png" width="400" alt="浅色 · LightGlass 主题">
+  <img src="assets/brand/preview-settings.png" width="400" alt="设置 · 外观与主题">
 </p>
 <p align="center"><sub>左：浅色 · LightGlass　右：设置 · 外观与主题</sub></p>
 
@@ -45,14 +45,14 @@
 
 | 模块 | 能力 |
 | --- | --- |
-| **实例管理** | Vanilla、Fabric、Quilt、Forge、NeoForge 五种加载器；图标裁剪、独立目录、独立 Java 路径、内存与 JVM 参数 |
+| **实例** | Vanilla、Fabric、Quilt、Forge、NeoForge 五种加载器；图标裁剪、独立目录、独立 Java 路径、内存与 JVM 参数 |
 | **账号** | Microsoft、第三方 Yggdrasil 与离线账户；展开切换、复制 UUID、删除、拖拽排序 |
-| **内容发现** | 模组、整合包、资源包、数据包、光影包、服务端插件与地图；Modrinth / CurseForge / Hangar / MCArchive / Planet Minecraft 多来源切换 |
-| **官方整合包** | Fabric 26.3 · Java 25 · MobileGlues；启动器不内置整合包，读取 `latest-pack.json` 自动同步更新 |
-| **日常面板** | 可编辑仪表盘与极简主页、每日游玩统计、40 条每日挑战、12 条 Minecraft 新闻 |
-| **个性化** | 11 套黑白主题、浅色 / 深色 / OLED / 跟随系统、LightGlass、主题套件、多语言、横竖屏与多种导航布局 |
+| **发现** | 模组、整合包、资源包、数据包、光影包、服务端插件与地图；Modrinth / CurseForge / Hangar / MCArchive / Planet Minecraft 多来源切换 |
+| **整合包** | Fabric 26.3 · Java 25 · MobileGlues；启动器不内置整合包，读取 `latest-pack.json` 自动同步更新 |
+| **主页** | 可编辑仪表盘与极简主页、每日游玩统计、40 条每日挑战、12 条 Minecraft 新闻 |
+| **外观** | 11 套黑白主题、浅色 / 深色 / OLED / 跟随系统、LightGlass、主题套件、多语言、横竖屏与多种导航布局 |
 | **实验室** | 要塞三角定位、种子与坐标工具、日志诊断；皮肤页支持 3D 预览与资源管理 |
-| **三端更新** | 桌面端断点续传 + SHA-256 校验 + 自动替换重启；Android / iOS 读取更新清单与 Releases |
+| **更新** | 桌面端断点续传 + SHA-256 校验 + 自动替换重启；Android / iOS 读取更新清单与 Releases |
 
 ## 下载
 
