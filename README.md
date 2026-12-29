@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/brand/launcher_banner.png" width="860" alt="MCServer Launcher">
+  <img src="assets/brand/launcher_banner.png" width="820" alt="MCServer Launcher">
 </p>
 
 <p align="center">
-  <a href="../../releases"><img src="https://img.shields.io/badge/Release-v4.0.6-FAFAFA?style=for-the-badge&logo=github&logoColor=white" alt="Release"></a>
+  <a href="../../releases"><img src="https://img.shields.io/badge/Release-v4.0.3-FAFAFA?style=for-the-badge&logo=github&logoColor=white" alt="Release"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-0F172A?style=for-the-badge&logo=android&logoColor=white" alt="Android">
   <img src="https://img.shields.io/badge/iOS%20%7C%20iPadOS-14.0%2B-0F172A?style=for-the-badge&logo=apple&logoColor=white" alt="iOS">
   <img src="https://img.shields.io/badge/Windows-x64-0F172A?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
@@ -20,24 +20,25 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包 | 1.15.27 | `MCServer-Fabric-26.3-Client-1.15.27.mrpack` | `latest-pack.json` |
-| Android | 4.0.6 | `MCServerLauncher-Android-v4.0.6.apk` | `latest-android.json` |
-| iOS / iPadOS | 4.0.6 | `MCServerLauncher-iOS-v4.0.6.ipa` | `latest-ios.json` |
-| Windows x64 | 4.0.6 | `MCServerLauncher-Desktop-v4.0.6-win-x64.exe` | `latest-desktop.json` |
+| 官方整合包（PC 完整版） | 1.15.27 | `MCServer-Fabric-26.3-Client-1.15.27.mrpack` | `latest-pack.json` |
+| 官方整合包（手机版） | 1.15.27-mobile.1 | `MCServer-Fabric-26.3-Client-Mobile-1.15.27.mrpack` | `latest-pack-mobile.json` |
+| Android | 4.0.3 | `MCServerLauncher-Android-v4.0.3.apk` | `latest-android.json` |
+| iOS / iPadOS | 4.0.3 | `MCServerLauncher-iOS-v4.0.3.ipa` | `latest-ios.json` |
+| Windows x64 | 4.0.3 | `MCServerLauncher-Desktop-v4.0.3-win-x64.exe` | `latest-desktop.json` |
 
 私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
 
-> 官方整合包现为**统一客户端整合包**：Android、iOS 与桌面端共用同一份 Fabric 26.3 客户端整合包，不再单独发布移动端整合包。整合包清单由 `latest-pack.json` 提供，启动器启动后可自动检查更新并同步。
+> 官方整合包分为 **PC 完整版** 与 **手机版** 两份：PC 版保留独立资源包与全部 6 套光影，由 `latest-pack.json` 提供；手机版（Android / iOS 专用）只保留全部 89 个模组、枪包、配置和模组自带资源包，不含独立资源包与光影，体积由 1.72GB 降至约 715MB，由 `latest-pack-mobile.json` 提供。Windows 桌面启动器自动读取 PC 清单，Android / iOS 启动器自动读取手机版清单，启动器启动后可自动检查更新并同步。
 
 ## 三端统一特性
 
-- **4.0.6 三端对齐与移动端补全**：Windows / Android / iOS 统一版本号 4.0.6 与同一套 React 19 界面；手机端首页、下载页、实例库与创建实例入口补齐「官方整合包」，可实时检查最新版并一键下载安装，自动写入 Java 运行时、渲染器、图形接口与实例目录配置；移动端版本列表与加载器版本镜像优先并支持重新加载，创建实例兼容性过滤与版本搜索补齐；AI 设置覆盖 81 个供应商与全部模型，81 个供应商图标互不重复，全部资源本地打包离线可用。
 - **4.0.3 侧栏与细节对齐**：右侧栏“当前游玩账号”头像卡片点击后展开手风琴（切换、复制 UUID、删除、拖拽排序，支持新增 Microsoft / 第三方 / 离线账户并本地保存）；Minecraft 新闻完整展示 12 条（16:9 封面主新闻 + 11 条缩略图）；每日挑战扩充至 40 条、游玩洞察补齐柱状图与日均线；设置外观页补齐色彩主题四卡片与主题套件管理；皮肤页补齐离线皮肤兼容性说明；三端共用同一套 React 19 界面。
 - **4.0.2 界面与统计升级**：主页仪表盘支持自由编辑组件、组件选择器与极简主页；新增真实每日游玩统计（主页日历热力图、每周柱状图、连续天数与累计时长）；导航加入动画图标、白色液态玻璃圆球选中态、页面与侧栏过渡、通用滑动标签与启动屏；Windows / Android / iOS 共用同一套 React 19 界面与功能。
 - **自动更新闭环**：Windows 桌面端启动即检查 `latest-desktop.json`，支持断点续传下载与 SHA-256 校验，下载完成后自动替换 EXE 并重启；Android 原生更新器与共享 React 界面统一读取 `latest-android.json`；iOS 读取 Releases 与 `latest-ios.json`。
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方统一整合包**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；手机与桌面共用 `MCServer-Fabric-26.3-Client-1.15.27.mrpack`。
+- **官方整合包（PC 完整版 + 手机版）**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；Windows 桌面端下载 PC 完整版 `MCServer-Fabric-26.3-Client-1.15.27.mrpack`（含独立资源包与 6 套光影），Android / iOS 只下载更小的手机版 `MCServer-Fabric-26.3-Client-Mobile-1.15.27.mrpack`（仅保留模组与模组自带资源包，不含独立资源包与光影）。
+- **手机版 1.15.27-mobile.1 整合包内容**：为 Android / iOS 单独打包，保留全部 89 个客户端模组、TaCZ 枪包与配置，删除全部独立资源包与 6 套光影包及 Iris 光影配置，仅保留模组自带资源包（`tacz_resources`、`punchy:punchy`、`a_good_place:default_animations` 等），体积 750,128,727 字节（约 715MB），比 PC 版缩小约 970MB；模组版本、联机内容与 PC 版 1.15.27 完全一致。
 - **1.15.27 整合包内容（公共最新版）**：Chat Heads 1.3.3 → 1.3.7，修复 Auto-detect Name Aliases 无法关闭与在线玩家名称别名误判问题（改为检测在线玩家的全部档案名，减少误报），并允许 26.3/26.4 的 Fabric 版本范围；其余 88 个模组、6 套光影与全部配置与 1.15.26 完全一致。
 - **1.15.26 整合包内容**：第三人称动作补齐 + 全武器同步。TaCZ 默认枪包 54 把枪全部接入 Player Animation Library 第三人称动画（补齐 33 把原缺失 `player_animator_3rd` 的枪：AA12、AWP、AUG、双管长/短霰弹枪、FN EVOLYS、G36K、HK416D、HK G3、MP5A5、Kar98、Lonetrail、M107、M16A1/A4、M249、M4A1、M700、M95、MK14、P90、QBZ-191/95、RPG7、RPK、SCAR-H/L、SKS Tactical、SPR15HB、Springfield 1873、UMP45、UZI、Vector45，手枪 Lonetrail 使用 pistol_default，其余长枪使用 rifle_default）；玩家在第三人称与其他玩家视角中都会播放持枪、瞄准、开火、换弹、近战与卧倒等对应玩家骨骼动画。AnnoyingVillagers v2.0 武器包补齐缺失的 `av:meele_test2.player_animation`（黑曜石系列、弓、双剑等），并把 ender_glaive / great_sword 改到双手近战动画、trident 改到单手近战动画。多人同步沿用 TaCZ 的服务端广播（ServerMessageGunShoot/GunReload/GunMelee/GunDraw）和 PAL，对同一整合包的玩家生效。
 - **1.15.25 整合包内容**：修复第一人称看不见挥刀、枪械与手持物品模型/动作。根因：First-person Model 2.8.0 默认配置 `vanillaHandsMode=OFF` 且 `dynamicMode=true`，其 `HeldItemRendererMixin` 在 `FirstPersonHandsAndItemsRenderer.submitArmWithItem` 的 `HEAD` 直接取消原版第一人称手臂与手持物品提交；而 `TaCZ-Refabricated-26.3-0.8.7-beta2+fabric26.3` 的枪械与近战第一人称模型正好通过 `ItemInHandRendererMixin.tacz$submitAnimatedHand` 注入同一方法 `HEAD`（`submitHandsWithItems -> submitArmWithItem`）渲染，因此被抢先取消，同时原版挥刀动作、手臂与手持物品也被屏蔽。修复：整合包内新增 `config/firstperson.json`，设置 `vanillaHandsMode=ALL`、`dynamicMode=false`、`vanillaHandsSkipSwimming=false`，保留 First-person Model 身体模型但不再拦截第一人称手部提交，原版手臂/挥击动画与 TaCZ 枪械、近战武器渲染全部恢复；89 个模组、6 套光影（Photon v1.4 默认）、清透 ReGlass、Cinematic + Visual Workbench 修复、透明 Reimagined Intro 与 1.15.24 完全一致。
@@ -69,7 +70,7 @@
 - **1.14.0 整合包内容**：客户端与服务端同步换装 Fresh Umbrella Villager News 1.2（`villagernews_port`），移除含后门的旧版 VillagerNews 与旧移动端整合包；移除 512x 材质，换装小困 256x v2.8 四件套材质包与 iterationT 3.2.0 光影，并内置 Iris 1.12.3。1.14.0 起所有外部资源直接内嵌在 mrpack 的 overrides 中，不再外链单独下载，修复手机导入整合包时文件下载失败；发布页不再单独上传 mod、材质包或光影。
 - **三端透明描边触控布局**：Android / iOS 内置方向键与虚拟摇杆两套官方预设，全部改为透明背景 + 高级白色描边的大号按钮，按操作分区排布、互不重叠，可在启动器控制布局设置中切换。
 - **启动提速**：Android 12 小时内核心文件未变化时跳过重复完整哈希校验；Windows 桌面端按签名复用已解压 native 库，二次启动不再重复解压。
-- **多端自动更新**：Android 为 4.0.6，iOS / iPadOS 为 4.0.6，Windows 桌面端为 4.0.6；Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
+- **多端自动更新**：Android 为 4.0.3，iOS / iPadOS 为 4.0.3，Windows 桌面端为 4.0.3；Android 读取 `latest-android.json`，iOS 读取 Releases 与 `latest-ios.json`，Windows 桌面端读取 `latest-desktop.json`，整合包统一读取 `latest-pack.json`。
 - **iOS 启动崩溃链路修复（3.3.4 → 3.3.5 → 3.3.6）**：3.3.3 的 `.ips` 为 `EXC_CRASH / SIGABRT`、`termination.reasons = ["__DATA_CONST segment missing SG_READ_ONLY flag"]`（`dyld4::prepare` → `dyld4::halt`）：主程序用 Linux 上的 zig cc + LLD 链接，`__DATA_CONST` 段加载命令的 `flags` 缺少 `SG_READ_ONLY (0x10)`，iOS 15+ 的 dyld 直接拒绝加载并 abort；3.3.4 在 zsign 签名前由 `launchers/ios/scripts/fix_macho_data_const.py` 补上 `SG_READ_ONLY` 并重新签名。vphone 虚拟机复测发现 3.3.4 只消除了第一层崩溃，随后卡在加载第一个自建子库 `libAFNetworking.dylib`（`code signature invalid`）：3.3.5 新增 `strip_nested_entitlements.py`，剥离全部 161 个嵌套 dylib / framework 的 entitlements blob（iOS 27 AMFI 不允许非主程序携带 entitlements，内核串口日志 `AMFI: constraint violation ... has entitlements but is not a main binary`）；3.3.6 针对内核日志 `TXM [Error]: CodeSignature: selector: 24 | 0x72 | 0x2A | 3`（0x00032A72），新增 `fix_segment_align.py` 在签名前把 7 个 LLD 链接的自建 dylib 的 21 个段向上取整到 16KB 页边界（如 `libAFNetworking.dylib` 的 `__TEXT` vmsize/filesize `0x2e670` → `0x30000`），修复 TXM selector-24 对非整页段尺寸的拒绝。3.3.6 已在 vphone-windows 的 iPhone 虚拟机（iPhone 17,3 / iOS 27.0.1）上实测安装并启动成功、正常进入首页（首页显示版本 3.3.6），桌面图标为黑白播放图标；3.3.4 的「已实测启动成功」表述有误并已更正（3.3.4 只消除了第一层 dyld 崩溃）。
 - **移动端图标换新（3.3.3）**：iOS / iPadOS 与 Android 安装包里的全部图标统一换成 3.3.0 起的「黑底圆角方块 + 白色播放三角」黑白播放图标（不再使用 3.2.0 的蓝色水晶旧图）；修复 3.3.2 因 `CFBundleIconName` 指向旧 `Assets.car` 导致的安装后空白方块图标，并恢复 Info.plist 的 `CFBundleSupportedPlatforms` / `DTCompiler` / `DTPlatformName` / `DTSDKName` 与 `UIDeviceFamily`。
 - **iOS 启动崩溃修复（3.3.2）**：3.1.1 / 3.3.0 / 3.3.1 的 IPA 把 `libAFNetworking.dylib`、`libproxy_server_ios.dylib` 的构建机绝对路径写进了主程序，真机启动时 dyld 报 `Library not loaded: /home/*/libAFNetworking.dylib` 直接闪退；3.3.2 起全部动态库改用 `@rpath` install name 并重新链接签名，旧版本用户请务必升级。
@@ -81,20 +82,18 @@
 ## 界面预览
 
 <p align="center">
-  <img src="assets/brand/preview-home.png" width="720" alt="极简黑白主页界面预览">
-</p>
-
-<p align="center">
-  <img src="assets/brand/preview-lightglass.png" width="720" alt="LightGlass 明亮液态玻璃主题界面预览">
+  <img src="assets/brand/desktop_preview.png" width="720" alt="Windows 桌面端界面预览">
 </p>
 
 ## 整合包自动更新
 
-- 清单地址：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack.json`
-- 加速地址：`https://gh-proxy.com/https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack.json`
+- PC 完整版清单地址（Windows 桌面启动器）：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack.json`
+- PC 加速地址：`https://gh-proxy.com/https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack.json`
+- 手机版清单地址（Android / iOS 启动器）：`https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack-mobile.json`
+- 手机版加速地址：`https://gh-proxy.com/https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-pack-mobile.json`
 - 发布页面：`https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5`
-- 安装方式：启动器不内置整合包；主页卡片自动读取 `latest-pack.json`，点击「下载并安装最新整合包 / 同步更新到 vX」后从 GitHub 下载 `.mrpack`，支持多源切换、断点续传与 SHA-256 校验；解压后逐文件校验 JAR，确认完整才写入版本目录。
-- 兼容性：整合包本体已内置全部模组、材质包与光影（`files` 为空），也可用 PCL、HMCL、Prism、Modrinth App 直接离线导入该 `.mrpack`。
+- 安装方式：启动器不内置整合包；主页卡片自动读取对应平台清单（PC 读 `latest-pack.json`，手机读 `latest-pack-mobile.json`），点击「下载并安装最新整合包 / 同步更新到 vX」后从 GitHub 下载 `.mrpack`，支持多源切换、断点续传与 SHA-256 校验；解压后逐文件校验 JAR，确认完整才写入版本目录。
+- 兼容性：两份整合包本体均内嵌全部模组、配置与对应资源（`files` 为空），也可用 PCL、HMCL、Prism、Modrinth App 直接离线导入对应 `.mrpack`。
 
 ## 客户端自动更新
 
@@ -110,7 +109,7 @@
 ### iOS / iPadOS（`cn.mcserver.launcher`）
 
 - 应用内更新检查读取本仓库 Releases API：`https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1`
-- 当前发布版本为 4.0.6（`MCServerLauncher-iOS-v4.0.6.ipa`），与 Windows / Android 共用同一套 React 19 界面与自动更新清单；应用内「立即更新」跳转本仓库 Releases 页面。
+- 当前发布版本为 4.0.3（`MCServerLauncher-iOS-v4.0.3.ipa`），与 Windows / Android 共用同一套 React 19 界面与自动更新清单；应用内「立即更新」跳转本仓库 Releases 页面。
 - 安装与更新方式：AltStore / SideStore / TrollStore / 自签工具。
 
 ### Windows 桌面端
@@ -123,10 +122,10 @@
 
 | 平台 | 产物 | 架构 / 位数 | 说明 |
 | --- | --- | --- | --- |
-| Android | APK | arm64-v8a | 4.0.6，共享 React 19 界面与原生桥，自动更新读取 `latest-android.json`；不内置整合包，体积更轻 |
-| iOS / iPadOS | IPA | arm64 | 4.0.6，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
-| Windows | EXE | x64 | 4.0.6，共享 React 19 桌面界面，支持应用内自动更新 |
-| Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 Windows Tauri 2 项目，Linux/macOS 原生安装包尚未产出 |
+| Android | APK | arm64-v8a | 4.0.3，共享 React 19 界面与原生桥，自动更新读取 `latest-android.json`；不内置整合包，体积更轻 |
+| iOS / iPadOS | IPA | arm64 | 4.0.3，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
+| Windows | EXE | x64 | 4.0.3，共享 React 19 桌面界面，支持应用内自动更新 |
+| Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
 | Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.27 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
@@ -138,19 +137,19 @@
 
 ```json
 {
-  "version": "4.0.6",
-  "tag": "v4.0.6",
-  "publishedAt": "2026-12-29T10:05:31Z",
-  "notes": "MCServer Launcher 4.0.6（Windows x64）\n\n- 版本号统一为 4.0.6（Android versionCode 40060000，iOS build 40060000），Windows / Android / iOS 共用同一套 React 19 界面与功能资源\n- 手机端补齐官方整合包入口：首页卡片、下载页、实例库「官方整合包」按钮、创建实例入口均可见；实时读取 GitHub 最新版本，支持一键下载安装并自动写入 Java 运行时、渲染器、图形接口与实例目录配置\n- 手机端创建实例修复：Android / iOS 的版本列表、加载器支持版本、加载器版本全部镜像优先，失败可「重新加载版本」；补齐 Fabric / NeoForge / Forge / Quilt 兼容性过滤与版本搜索\n- AI 设置补齐 81 个供应商与全部模型，81 个供应商图标互不重复（含 ChatGPT、Kimi Coding Plan、GLM Coding Plan、MiniMax Token Plan、Ollama Cloud、OpenCode Go / Zen、v0、Vercel AI Gateway、Volcengine Coding Plan 等），全部图标与模型资源本地打包\n- 全量设置分类、实例图标弹窗、游戏版本与加载器选择、官方整合包、皮肤与多端布局持续对齐，三端功能保持一致",
-  "fileName": "MCServerLauncher-Desktop-v4.0.6-win-x64.exe",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.6/MCServerLauncher-Desktop-v4.0.6-win-x64.exe",
-  "size": 43248395,
-  "sha256": "a5b1cf1ab99fd3170b752b99ae3a732bb93bc21dbad015a51fa46db36b9f3351",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.6",
-  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.6/MCServerLauncher-Desktop-v4.0.6-win-x64.exe",
+  "version": "4.0.3",
+  "tag": "v4.0.3",
+  "publishedAt": "2026-12-26T17:30:12Z",
+  "notes": "MCServer Launcher 4.0.3（Windows x64）\n\n- 主页仪表盘升级：可编辑组件网格、组件选择器、极简主页与丝滑切换\n- 真实每日游玩统计：主页日历热力图、每周柱状图、连续天数与累计时长\n- 导航与动效升级：动画图标、白色液态玻璃圆球选中态、页面与侧栏过渡、通用滑动标签、启动屏\n- 自动更新闭环沿用 4.0.1：启动检查、断点续传、SHA-256 校验、替换重启",
+  "fileName": "MCServerLauncher-Desktop-v4.0.3-win-x64.exe",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.3/MCServerLauncher-Desktop-v4.0.3-win-x64.exe",
+  "size": 37998344,
+  "sha256": "99d49680662ad18e32729580883d690c7ebdfd9f764d08cf41d728d5fe9da612",
   "platform": "windows-x64",
-  "minOS": "Windows 10 1809"
+  "minOS": "Windows 10 1809",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.3",
+  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-desktop.json",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.3/MCServerLauncher-Desktop-v4.0.3-win-x64.exe"
 }
 ```
 
@@ -161,20 +160,20 @@
 
 ```json
 {
-  "version": "4.0.6",
-  "tag": "v4.0.6",
-  "publishedAt": "2026-12-29T10:05:31Z",
-  "notes": "MCServer Launcher 4.0.6（iOS / iPadOS）\n\n- 版本号统一为 4.0.6（Android versionCode 40060000，iOS build 40060000），Windows / Android / iOS 共用同一套 React 19 界面与功能资源\n- 手机端补齐官方整合包入口：首页卡片、下载页、实例库「官方整合包」按钮、创建实例入口均可见；实时读取 GitHub 最新版本，支持一键下载安装并自动写入 Java 运行时、渲染器、图形接口与实例目录配置\n- 手机端创建实例修复：Android / iOS 的版本列表、加载器支持版本、加载器版本全部镜像优先，失败可「重新加载版本」；补齐 Fabric / NeoForge / Forge / Quilt 兼容性过滤与版本搜索\n- AI 设置补齐 81 个供应商与全部模型，81 个供应商图标互不重复（含 ChatGPT、Kimi Coding Plan、GLM Coding Plan、MiniMax Token Plan、Ollama Cloud、OpenCode Go / Zen、v0、Vercel AI Gateway、Volcengine Coding Plan 等），全部图标与模型资源本地打包\n- 全量设置分类、实例图标弹窗、游戏版本与加载器选择、官方整合包、皮肤与多端布局持续对齐，三端功能保持一致",
-  "fileName": "MCServerLauncher-iOS-v4.0.6.ipa",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.6/MCServerLauncher-iOS-v4.0.6.ipa",
-  "size": 41612001,
-  "sha256": "708f667fe3aa9a6843fbf619707572a3d7704543d3b75c86bce117471f413944",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.6",
-  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-ios.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.6/MCServerLauncher-iOS-v4.0.6.ipa",
+  "version": "4.0.3",
+  "tag": "v4.0.3",
+  "publishedAt": "2026-12-26T17:30:12Z",
+  "notes": "MCServer Launcher 4.0.3（iOS / iPadOS）\n\n- 主页仪表盘升级：可编辑组件网格、组件选择器、极简主页与丝滑切换\n- 导航与动效升级：动画图标、白色圆球选中态、页面与侧栏过渡、通用滑动标签、启动屏\n- 版本号统一为 4.0.3（40030000），内置与 Windows / Android 一致的共享 React 界面",
+  "fileName": "MCServerLauncher-iOS-v4.0.3.ipa",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.3/MCServerLauncher-iOS-v4.0.3.ipa",
+  "size": 36106457,
+  "sha256": "07a17ce5e16cd53d4d185fe3cd9dadb2b605d1e3c3386125521c639b3820c075",
   "bundleId": "cn.mcserver.launcher",
   "minOS": "14.0",
-  "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1"
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.3",
+  "updateApi": "https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.3/MCServerLauncher-iOS-v4.0.3.ipa",
+  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-ios.json"
 }
 ```
 
@@ -185,21 +184,21 @@
 
 ```json
 {
-  "version": "4.0.6",
-  "tag": "v4.0.6",
-  "publishedAt": "2026-12-29T10:05:31Z",
-  "notes": "MCServer Launcher 4.0.6（Android arm64）\n\n- 版本号统一为 4.0.6（Android versionCode 40060000，iOS build 40060000），Windows / Android / iOS 共用同一套 React 19 界面与功能资源\n- 手机端补齐官方整合包入口：首页卡片、下载页、实例库「官方整合包」按钮、创建实例入口均可见；实时读取 GitHub 最新版本，支持一键下载安装并自动写入 Java 运行时、渲染器、图形接口与实例目录配置\n- 手机端创建实例修复：Android / iOS 的版本列表、加载器支持版本、加载器版本全部镜像优先，失败可「重新加载版本」；补齐 Fabric / NeoForge / Forge / Quilt 兼容性过滤与版本搜索\n- AI 设置补齐 81 个供应商与全部模型，81 个供应商图标互不重复（含 ChatGPT、Kimi Coding Plan、GLM Coding Plan、MiniMax Token Plan、Ollama Cloud、OpenCode Go / Zen、v0、Vercel AI Gateway、Volcengine Coding Plan 等），全部图标与模型资源本地打包\n- 全量设置分类、实例图标弹窗、游戏版本与加载器选择、官方整合包、皮肤与多端布局持续对齐，三端功能保持一致",
-  "fileName": "MCServerLauncher-Android-v4.0.6.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.6/MCServerLauncher-Android-v4.0.6.apk",
-  "size": 220748149,
-  "sha256": "4fc50888b8747d108ba436c00227612730bd025ed88d38fe841b5f44fba4940f",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.6",
-  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.6/MCServerLauncher-Android-v4.0.6.apk",
-  "versionCode": 40060000,
+  "version": "4.0.3",
+  "versionCode": 40030000,
+  "tag": "v4.0.3",
+  "publishedAt": "2026-12-26T17:30:12Z",
+  "notes": "MCServer Launcher 4.0.3（Android arm64）\n\n- 主页仪表盘升级：可编辑组件网格、组件选择器、极简主页与丝滑切换\n- 导航与动效升级：动画图标、白色圆球选中态、页面与侧栏过渡、通用滑动标签、启动屏\n- 版本号统一为 4.0.3（40030000），内置与 Windows / iOS 一致的共享 React 界面",
+  "fileName": "MCServerLauncher-Android-v4.0.3.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.3/MCServerLauncher-Android-v4.0.3.apk",
+  "size": 216976343,
+  "sha256": "b89aec75c0d5e03ee4054091023a02fc7544e2d659e66ce0987913211a252abe",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.3",
   "supportedAbis": [
     "arm64-v8a"
-  ]
+  ],
+  "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.3/MCServerLauncher-Android-v4.0.3.apk"
 }
 ```
 
@@ -211,9 +210,9 @@
 
 | 平台 | 源码目录（私有 Monorepo） | 技术栈 |
 | --- | --- | --- |
-| Android | `launchers/android` | Kotlin 原生壳 + React 19 WebView + Rust JNI 核心（Gradle） |
-| iOS / iPadOS | `launchers/ios` | SwiftPM iOS 壳 + React 19 WKWebView + Rust 核心（xtool） |
-| Windows | `launchers/desktop` | Tauri 2 + Rust 核心 + React 19 WebView2 |
+| Android | `launchers/android` | Kotlin / Jetpack Compose / Gradle |
+| iOS / iPadOS | `launchers/ios` | Objective-C / Swift / Xcode |
+| Windows | `launchers/desktop` | C# / .NET 10 WPF |
 
 ## 仓库结构
 
@@ -236,16 +235,14 @@
 | `ic_mcserver.ico` | Windows 16–256 多尺寸应用图标 |
 | `ic_mcserver_monochrome.png` | 单色主题图标源 |
 | `ios_appicon_light.png` / `ios_appicon_dark.png` | iOS 1024 浅色 / 深色图标 |
-| `launcher_banner.png` | 启动器深色主横幅 |
-| `launcher_banner_light.png` | 启动器浅色主横幅 |
-| `desktop_preview.png` / `preview-home.png` | Windows 桌面端主页预览（深色） |
-| `preview-lightglass.png` | LightGlass 明亮液态玻璃主题预览 |
+| `launcher_banner.png` | 启动器主横幅 |
+| `desktop_preview.png` | Windows 桌面端界面预览 |
 
 ## 发布流程
 
 1. 各平台源码仓库完成构建并生成带版本号的安装包。
 2. 计算安装包 SHA-256 并创建统一版本标签（如 `v2.9.4`）的 GitHub Release。
-3. 上传三端安装包，并把 SHA-256 与文件大小写入三端 `latest-*.json` 更新清单。
+3. 上传三端安装包、`.sha256` 校验文件与三端 `latest-*.json` 更新清单。
 4. 提交更新后的清单与本仓库主分支，客户端即可在下次检查时获取新版本。
 
 ## 开源许可

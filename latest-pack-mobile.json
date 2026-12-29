@@ -1,0 +1,16 @@
+{
+  "version": "1.15.27-mobile.1",
+  "name": "MCServer Fabric 26.3 手机版官方客户端整合包",
+  "tag": "v2.9.5",
+  "publishedAt": "2026-12-29T23:16:08+08:00",
+  "notes": "手机版整合包 1.15.27-mobile.1 更新：为 Android / iOS 单独制作的更小官方整合包，保留全部 89 个客户端模组、枪包、配置和模组自带资源包（tacz_resources、punchy:punchy、a_good_place:default_animations），移除全部独立资源包与 6 套光影包及 Iris 光影配置，体积由 1.72GB 降至约 715MB；模组版本与 PC 统一版 1.15.27 完全一致，联机内容一致；Android / iOS 启动器仅下载本手机版，Windows 桌面启动器仅下载 PC 完整版。",
+  "fileName": "MCServer-Fabric-26.3-Client-Mobile-1.15.27.mrpack",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-Mobile-1.15.27.mrpack",
+  "size": 750128727,
+  "sha256": "b8e3add55fb155791e9ed4e203e242656fb965b2d1556734dc3f875ece0a9954",
+  "sha1": "eca7f8f2e285c52b087c46cc079be5981d92d0f2",
+  "mirrorUrls": [
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v2.9.5/MCServer-Fabric-26.3-Client-Mobile-1.15.27.mrpack?v=eca7f8f2e2"
+  ],
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v2.9.5"
+}
