@@ -1,26 +1,26 @@
 {
-  "version": "4.3.0",
-  "tag": "v4.3.0",
-  "publishedAt": "2026-12-30T15:15:10Z",
-  "notes": "MCServer Launcher 4.3.0（Android arm64）\n\n- 移除 SplashActivity / MainActivity 的 sensorLandscape 竖屏锁，竖屏上下布局 / 横屏左右布局在真机生效\n- 角色大厅与桌面端完全对齐（真实 Steve / Alex 官方皮肤、可拖动旋转、设置内 15 项分组列表）\n- instance_status / instance_stop 改为读取与终止真实 :game 进程状态，不再返回假状态\n- Rust 核心 / 包版本统一为 4.3.0（versionCode 40300000），修复 update_check 假报更新",
-  "fileName": "MCServerLauncher-Android-v4.3.0.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.0/MCServerLauncher-Android-v4.3.0.apk",
-  "size": 221369946,
-  "sha256": "7960151c5e2f8bfda0043d74b292354c9379d6fa1d584a5d4dbdf50b7eb7900f",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.3.0",
+  "version": "4.3.1",
+  "tag": "v4.3.1",
+  "publishedAt": "2026-12-30T17:34:19Z",
+  "notes": "MCServer Launcher 4.3.1（Android arm64）\n\n- 修复手机用户安装官方整合包一直卡在步骤 4/5 · 安装游戏 73%：实时显示核心库与约 5100 个游戏资源对象的下载/解压进度（73%→99%）\n- 资源下载改为 8 路并发并复用共享 HTTP 连接池，不再逐文件建立 TLS 连接，手机网络下安装速度大幅提升\n- 版本号统一为 4.3.1（versionCode 40301000），其余功能与 4.3.0 一致",
+  "fileName": "MCServerLauncher-Android-v4.3.1.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.1/MCServerLauncher-Android-v4.3.1.apk",
+  "size": 221378754,
+  "sha256": "cdd6c6bdba8cc263019b5b92f35b0bd53a6ecfbaddb8fef48e895b4319cfe7a6",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.3.1",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.0/MCServerLauncher-Android-v4.3.0.apk",
-  "versionCode": 40300000,
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.1/MCServerLauncher-Android-v4.3.1.apk",
+  "versionCode": 40301000,
   "supportedAbis": [
     "arm64-v8a"
   ],
   "mirrorUrls": [
-    "https://xsadwsd.kdns.fr/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.0/MCServerLauncher-Android-v4.3.0.apk?v=7960151c5e",
-    "https://fastgit.cc/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.0/MCServerLauncher-Android-v4.3.0.apk?v=7960151c5e",
-    "https://ghproxy.net/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.0/MCServerLauncher-Android-v4.3.0.apk?v=7960151c5e",
-    "https://gh-proxy.org/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.0/MCServerLauncher-Android-v4.3.0.apk?v=7960151c5e",
-    "https://hk.gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.0/MCServerLauncher-Android-v4.3.0.apk?v=7960151c5e",
-    "https://github.ednovas.xyz/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.0/MCServerLauncher-Android-v4.3.0.apk?v=7960151c5e",
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.0/MCServerLauncher-Android-v4.3.0.apk?v=7960151c5e"
+    "https://xsadwsd.kdns.fr/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.1/MCServerLauncher-Android-v4.3.1.apk?v=cdd6c6bdba",
+    "https://fastgit.cc/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.1/MCServerLauncher-Android-v4.3.1.apk?v=cdd6c6bdba",
+    "https://ghproxy.net/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.1/MCServerLauncher-Android-v4.3.1.apk?v=cdd6c6bdba",
+    "https://gh-proxy.org/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.1/MCServerLauncher-Android-v4.3.1.apk?v=cdd6c6bdba",
+    "https://hk.gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.1/MCServerLauncher-Android-v4.3.1.apk?v=cdd6c6bdba",
+    "https://github.ednovas.xyz/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.1/MCServerLauncher-Android-v4.3.1.apk?v=cdd6c6bdba",
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.1/MCServerLauncher-Android-v4.3.1.apk?v=cdd6c6bdba"
   ]
 }
