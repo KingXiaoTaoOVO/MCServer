@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases"><img src="https://img.shields.io/badge/Release-v4.3.0-FAFAFA?style=for-the-badge&logo=github&logoColor=white" alt="Release"></a>
+  <a href="../../releases"><img src="https://img.shields.io/badge/Release-v4.3.1-FAFAFA?style=for-the-badge&logo=github&logoColor=white" alt="Release"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-0F172A?style=for-the-badge&logo=android&logoColor=white" alt="Android">
   <img src="https://img.shields.io/badge/iOS%20%7C%20iPadOS-14.0%2B-0F172A?style=for-the-badge&logo=apple&logoColor=white" alt="iOS">
   <img src="https://img.shields.io/badge/Windows-x64-0F172A?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
@@ -22,15 +22,17 @@
 | --- | --- | --- | --- |
 | 官方整合包（PC 完整版） | 1.15.27 | `MCServer-Fabric-26.3-Client-1.15.27.mrpack` | `latest-pack.json` |
 | 官方整合包（手机版） | 1.15.27-mobile.1 | `MCServer-Fabric-26.3-Client-Mobile-1.15.27.mrpack` | `latest-pack-mobile.json` |
-| Android | 4.3.0 | `MCServerLauncher-Android-v4.3.0.apk` | `latest-android.json` |
-| iOS / iPadOS | 4.3.0 | `MCServerLauncher-iOS-v4.3.0.ipa` | `latest-ios.json` |
-| Windows x64 | 4.3.0 | `MCServerLauncher-Desktop-v4.3.0-win-x64.exe` | `latest-desktop.json` |
+| Android | 4.3.1 | `MCServerLauncher-Android-v4.3.1.apk` | `latest-android.json` |
+| iOS / iPadOS | 4.3.1 | `MCServerLauncher-iOS-v4.3.1.ipa` | `latest-ios.json` |
+| Windows x64 | 4.3.1 | `MCServerLauncher-Desktop-v4.3.1-win-x64.exe` | `latest-desktop.json` |
 
 私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
 
 > 官方整合包分为 **PC 完整版** 与 **手机版** 两份：PC 版保留独立资源包与全部 6 套光影，由 `latest-pack.json` 提供；手机版（Android / iOS 专用）只保留全部 89 个模组、枪包、配置和模组自带资源包，不含独立资源包与光影，体积由 1.72GB 降至约 715MB，由 `latest-pack-mobile.json` 提供。Windows 桌面启动器自动读取 PC 清单，Android / iOS 启动器自动读取手机版清单，启动器启动后可自动检查更新并同步。
 
 ## 三端统一特性
+
+- **4.3.1 手机整合包安装修复**：修复安装官方整合包到「步骤 4 / 5 · 安装游戏 73%」后进度长时间不动的问题——Rust 核心把 Minecraft 核心库与约 5100 个游戏资源对象的下载/解压实时映射到 official-pack-progress（73%→99%，显示当前阶段与已完成数量）；资源下载改为 8 路并发并复用共享 HTTP 连接池，不再逐文件建立 TLS 连接，手机网络下安装速度大幅提升；三端版本号统一为 4.3.1（Android versionCode 40301000 / iOS build 40301000）。
 
 - **4.3.0 三端统一修复**：三端版本号统一为 4.3.0（Android versionCode 40300000 / iOS build 40300000，Rust 核心 APP_VERSION 同步 4.3.0）；PC 首页接入与手机端同一套角色大厅（真实 Steve / Alex 官方皮肤、可拖动旋转、竖屏上下 / 横屏左右布局、设置内 15 项分组列表）；PC 补齐 ai_begin_oauth / ai_poll_oauth / ai_disconnect_oauth 三个 AI OAuth 命令；Android 移除 SplashActivity / MainActivity 竖屏锁，instance_status / instance_stop 改为真实 :game 进程状态；iOS 明确禁用假启动并在大厅 / 首页 / 实例页与 Rust 核心提示「iOS 暂不支持启动」，不再返回无法执行的 deferred 规格。
 
