@@ -1,26 +1,26 @@
 {
-  "version": "4.0.9",
-  "tag": "v4.0.9",
-  "publishedAt": "2026-12-30T12:27:05Z",
-  "notes": "MCServer Launcher 4.0.9（手机端 Android / iOS）\n\n- 首页全新极简黑白角色大厅：真实 3D 角色皮肤（Steve / 玩家真实皮肤与账户头像一致），支持左右、上下拖动旋转与视角重置；右侧上方角色、下方“开始游戏 / 设置”，左侧集成账户卡片、实例库/发现/下载/联机快捷入口、官方手机版整合包一键下载安装、公告与 Minecraft 新闻\n- 官方手机版整合包下载安装升级：11px 加粗进度条、大号百分比、实时字节进度与阶段提示；支持多源高速并行分段下载与断点续传；Android / iOS 只下载手机版 1.15.27-mobile.1（715.4MB，仅模组与模组自带资源包、不含光影），PC 端保持完整版 1.15.27\n- “设置”打开全部功能圆球菜单：15 个圆形入口，选中态整颗圆球完整覆盖图标与文字，丝滑切换动效；首页不再平铺整个菜单；横竖屏自适应\n- 三端功能对齐并保留全部页面与能力；PC 桌面端最新版保持 4.0.8\n- Android versionCode 40090000 / versionName 4.0.9；iOS build 40090000 / 4.0.9",
-  "fileName": "MCServerLauncher-Android-v4.0.9.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.9/MCServerLauncher-Android-v4.0.9.apk",
-  "size": 221772524,
-  "sha256": "d50d6da4ae5c968f3ff8f890dcb9102dac0d2845aad077c755c5512dc37e9f9a",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.0.9",
+  "version": "4.1.0",
+  "tag": "v4.1.0",
+  "publishedAt": "2026-12-30T12:55:29Z",
+  "notes": "MCServer Launcher 4.1.0（手机端 Android / iOS 极简黑白角色大厅重做）\n\n- 首页整体重构为极简黑白角色大厅：浅色为暖白磨砂、深色为纯黑灰，圆角浮窗 + 大留白 + 衬线大标题，去除旧版轨道环、网格地板与杂乱卡片\n- 角色区使用真实 Minecraft Steve / Alex 官方皮肤贴图与账户头像一致，3D 模型支持左右、上下拖动旋转与视角重置\n- 右侧自上而下：3D 角色、玩家头像与用户名、版本/加载器卡片与设置按钮、全宽「开始游戏」胶囊按钮\n- 左侧：官方手机版整合包卡片（一键下载安装、11px 加粗进度条、超大百分比、阶段与字节进度）、实例库/发现/下载/联机快捷入口、公告与 Minecraft 新闻\n- 点击设置打开「全部功能」圆球菜单：15 个整圆球入口（5×3），选中态整颗圆球反色完整包住图标与文字，带切换动效；首页不再平铺完整菜单\n- 竖屏、横屏、小屏与平板全面自适应；Android / iOS 功能与视觉对齐\n- 手机端只下载 1.15.27-mobile.1 轻量整合包（715.4MB，仅模组与模组自带资源包、不含光影）；PC 桌面端保持完整版 1.15.27 与启动器 4.0.8\n- UI 通过原生桥接与核心解耦，兼容后续高版本核心与 Android / iOS 系统升级\n- Android versionCode 40100000 / versionName 4.1.0；iOS build 40100000 / 4.1.0",
+  "fileName": "MCServerLauncher-Android-v4.1.0.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.1.0/MCServerLauncher-Android-v4.1.0.apk",
+  "size": 221776620,
+  "sha256": "82fecccb87449c7220715415c5b9ec1e7bd6564cec8dd9eb7b6a1fbbbfeda925",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.1.0",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.9/MCServerLauncher-Android-v4.0.9.apk",
-  "versionCode": 40090000,
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.1.0/MCServerLauncher-Android-v4.1.0.apk",
+  "versionCode": 40100000,
   "supportedAbis": [
     "arm64-v8a"
   ],
   "mirrorUrls": [
-    "https://xsadwsd.kdns.fr/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.9/MCServerLauncher-Android-v4.0.9.apk?v=d50d6da4ae",
-    "https://fastgit.cc/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.9/MCServerLauncher-Android-v4.0.9.apk?v=d50d6da4ae",
-    "https://ghproxy.net/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.9/MCServerLauncher-Android-v4.0.9.apk?v=d50d6da4ae",
-    "https://gh-proxy.org/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.9/MCServerLauncher-Android-v4.0.9.apk?v=d50d6da4ae",
-    "https://hk.gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.9/MCServerLauncher-Android-v4.0.9.apk?v=d50d6da4ae",
-    "https://github.ednovas.xyz/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.9/MCServerLauncher-Android-v4.0.9.apk?v=d50d6da4ae",
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.0.9/MCServerLauncher-Android-v4.0.9.apk?v=d50d6da4ae"
+    "https://xsadwsd.kdns.fr/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.1.0/MCServerLauncher-Android-v4.1.0.apk?v=82fecccb87",
+    "https://fastgit.cc/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.1.0/MCServerLauncher-Android-v4.1.0.apk?v=82fecccb87",
+    "https://ghproxy.net/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.1.0/MCServerLauncher-Android-v4.1.0.apk?v=82fecccb87",
+    "https://gh-proxy.org/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.1.0/MCServerLauncher-Android-v4.1.0.apk?v=82fecccb87",
+    "https://hk.gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.1.0/MCServerLauncher-Android-v4.1.0.apk?v=82fecccb87",
+    "https://github.ednovas.xyz/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.1.0/MCServerLauncher-Android-v4.1.0.apk?v=82fecccb87",
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.1.0/MCServerLauncher-Android-v4.1.0.apk?v=82fecccb87"
   ]
 }
