@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases"><img src="https://img.shields.io/badge/Release-v4.3.4-FAFAFA?style=for-the-badge&logo=github&logoColor=white" alt="Release"></a>
+  <a href="../../releases"><img src="https://img.shields.io/badge/Release-v4.3.5-FAFAFA?style=for-the-badge&logo=github&logoColor=white" alt="Release"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-0F172A?style=for-the-badge&logo=android&logoColor=white" alt="Android">
   <img src="https://img.shields.io/badge/iOS%20%7C%20iPadOS-14.0%2B-0F172A?style=for-the-badge&logo=apple&logoColor=white" alt="iOS">
   <img src="https://img.shields.io/badge/Windows-x64-0F172A?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
@@ -22,15 +22,17 @@
 | --- | --- | --- | --- |
 | 官方整合包（PC 完整版） | 1.15.28 | `MCServer-Fabric-26.3-Client-1.15.28.mrpack` | `latest-pack.json` |
 | 官方整合包（手机版） | 1.15.28-mobile.1 | `MCServer-Fabric-26.3-Client-Mobile-1.15.28.mrpack` | `latest-pack-mobile.json` |
-| Android | 4.3.4 | `MCServerLauncher-Android-v4.3.4.apk` | `latest-android.json` |
-| iOS / iPadOS | 4.3.4 | `MCServerLauncher-iOS-v4.3.4.ipa` | `latest-ios.json` |
-| Windows x64 | 4.3.4 | `MCServerLauncher-Desktop-v4.3.4-win-x64.exe` | `latest-desktop.json` |
+| Android | 4.3.5 | `MCServerLauncher-Android-v4.3.5.apk` | `latest-android.json` |
+| iOS / iPadOS | 4.3.5 | `MCServerLauncher-iOS-v4.3.5.ipa` | `latest-ios.json` |
+| Windows x64 | 4.3.5 | `MCServerLauncher-Desktop-v4.3.5-win-x64.exe` | `latest-desktop.json` |
 
 私有源码统一归档在单一私有仓库 `KingXiaoTaoOVO/MCServer-Private`（server / client-pack / pack / launchers/desktop / launchers/android / launchers/ios / release-hub）。旧的五个私有仓库已归档不再维护；公共发布与自动更新仅保留 `KingXiaoTaoOVO/MCServer` 这一个仓库。
 
 > 官方整合包分为 **PC 完整版** 与 **手机版** 两份：PC 版保留独立资源包与全部 6 套光影，由 `latest-pack.json` 提供；手机版（Android / iOS 专用）只保留全部 89 个模组、枪包、配置和模组自带资源包，不含独立资源包与光影，体积由 1.72GB 降至约 715MB，由 `latest-pack-mobile.json` 提供。Windows 桌面启动器自动读取 PC 清单，Android / iOS 启动器自动读取手机版清单，启动器启动后可自动检查更新并同步。
 
 ## 三端统一特性
+
+- **4.3.5 离线账户启动修复（Android）**：修复共享界面中已设置离线用户名仍提示「未登录游戏账号！」无法启动的问题——启动前自动把当前选中的离线账户（含自定义 UUID）同步为原生 Local 账户并设为当前账号；账户彻底缺失或同步失败时直接返回明确错误，不再先弹出「已交给系统启动游戏…」的假成功提示。三端版本号同步至 4.3.5（Android versionCode 40305000 / iOS build 40305000）。
 
 - **4.3.4 自动更新可靠性 + 移动端体验修复**：自动更新并发拉取全部清单镜像与 Releases API 并按 semver 择优，下载优先走清单镜像并去重回退，断点续传保留 .part，单源哈希错误自动换源，网络错误每源重试 2 次；Windows 替换脚本等待旧进程退出最长 90 秒并重试替换 60 次；Android 接入原生下载 + SHA-256 校验 + FileProvider 系统安装器，缺权限时授权返回自动续装；横屏手机左侧导航改为贴边全高极简侧栏；iOS 4.3.4 起内置经典 Java 引擎（OpenJDK 8/17/21/25 + patched LWJGL + Mesa/Zink + MoltenVK），本地可直接启动游戏。三端版本号统一为 4.3.4（Android versionCode 40304000 / iOS build 40304000）。
 
@@ -121,7 +123,7 @@
 ### iOS / iPadOS（`cn.mcserver.launcher`）
 
 - 应用内更新检查读取本仓库 Releases API：`https://api.github.com/repos/KingXiaoTaoOVO/MCServer/releases?per_page=100&page=1`
-- 当前发布版本为 4.3.4（`MCServerLauncher-iOS-v4.3.4.ipa`），与 Windows / Android 共用同一套 React 19 界面与自动更新清单；应用内「立即更新」跳转本仓库 Releases 页面。
+- 当前发布版本为 4.3.5（`MCServerLauncher-iOS-v4.3.5.ipa`），与 Windows / Android 共用同一套 React 19 界面与自动更新清单；应用内「立即更新」跳转本仓库 Releases 页面。
 - 安装与更新方式：AltStore / SideStore / TrollStore / 自签工具。
 
 > **iOS 4.x 启动说明（4.3.4 更新）**：4.3.4 起 iOS 客户端已内置经典 Java 引擎（OpenJDK 8 / 17 / 21 / 25 + patched LWJGL + Mesa/Zink + MoltenVK），可在本地直接启动 Minecraft，不再需要退回 3.3.7 经典版 IPA。
@@ -137,9 +139,9 @@
 
 | 平台 | 产物 | 架构 / 位数 | 说明 |
 | --- | --- | --- | --- |
-| Android | APK | arm64-v8a | 4.3.4，共享 React 19 界面与原生桥，自动更新读取 `latest-android.json`；不内置整合包，体积更轻 |
-| iOS / iPadOS | IPA | arm64 | 4.3.4，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；4.3.4 起内置经典 Java 引擎（OpenJDK 8/17/21/25 + patched LWJGL + Mesa/Zink + MoltenVK），本地可直接启动游戏；不内置整合包，改为 GitHub 远程更新 |
-| Windows | EXE | x64 | 4.3.4，共享 React 19 桌面界面，支持应用内自动更新 |
+| Android | APK | arm64-v8a | 4.3.5，共享 React 19 界面与原生桥，自动更新读取 `latest-android.json`；不内置整合包，体积更轻 |
+| iOS / iPadOS | IPA | arm64 | 4.3.5，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；4.3.4 起内置经典 Java 引擎（OpenJDK 8/17/21/25 + patched LWJGL + Mesa/Zink + MoltenVK），本地可直接启动游戏；不内置整合包，改为 GitHub 远程更新 |
+| Windows | EXE | x64 | 4.3.5，共享 React 19 桌面界面，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
 | Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.28 |
 
