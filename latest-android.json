@@ -1,25 +1,25 @@
 {
-  "version": "4.3.4",
-  "tag": "v4.3.4",
-  "publishedAt": "2026-12-31T17:38:21Z",
-  "notes": "MCServer Launcher 4.3.4（Android arm64）\n\n- 自动更新全链路加固：并发拉取全部清单镜像与 Releases API，按 semver 择优并偏好带 SHA-256 / 镜像的清单，旧 CDN 缓存或慢镜像不会再覆盖新版本\n- 下载优先使用发布清单里的镜像列表（gh-proxy / ghproxy.net / gh-proxy.org 等）并自动去重回退；断点续传不再丢弃 .part；单个镜像哈希不匹配时自动删除坏包并切换下一个源；网络错误每个源重试 2 次\n- Windows 更新替换脚本更稳健：等待旧进程退出最长 90 秒、文件替换重试 60 次，避免“更新后没反应 / 替换失败”\n- Android 应用内更新接入系统安装器：原生桥按镜像列表下载 APK、校验大小与 SHA-256、FileProvider 拉起系统安装器；缺少“安装未知应用”权限时跳转授权页，返回启动器后自动续装\n- 横屏手机左侧导航从悬浮胶囊改为贴边全高极简侧栏，去掉圆角、阴影和外边距，指示圆球与图标严格同心\n- 三端版本号统一为 4.3.4（Android versionCode 40304000 / iOS build 40304000 / Rust 核心 APP_VERSION 同步 4.3.4）",
-  "fileName": "MCServerLauncher-Android-v4.3.4.apk",
-  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.4/MCServerLauncher-Android-v4.3.4.apk",
-  "size": 220830643,
-  "sha256": "0a0362c208cc3f2526c0d9b8b2f620465371a467aa3401d259ef6efad2d5324a",
-  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.3.4",
+  "version": "4.3.5",
+  "tag": "v4.3.5",
+  "publishedAt": "2026-12-31T19:38:16Z",
+  "notes": "MCServer Launcher 4.3.5（Android arm64）\n\n- 修复 Android 端“在共享界面已经设置离线用户名，点击开始游戏仍提示未登录游戏账号！”导致无法启动：启动前自动把界面当前选中的离线账户（含自定义 UUID）同步为原生 Local 账户并设为当前账户，随后交给原生启动流程继续启动\n- 账户彻底缺失或同步失败时，`instance_launch` 直接返回明确错误提示，不再先弹出“已交给系统启动游戏…”的假成功提示\n- Android 4.3.4 的自动更新链路（多镜像择优、断点续传、哈希失败自动换源、原生下载 + SHA-256 + 系统安装器）与 4.3.4 起的三端共版特性继续保留；4.3.5 同步升级三端版本号，确保所有 4.3.4 用户都能通过自动更新收到本次修复\n- 三端版本号统一为 4.3.5（Android versionCode 40305000 / iOS build 40305000 / Rust 核心 APP_VERSION 同步 4.3.5）",
+  "fileName": "MCServerLauncher-Android-v4.3.5.apk",
+  "downloadUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.5/MCServerLauncher-Android-v4.3.5.apk",
+  "size": 220831671,
+  "sha256": "00161f8443b001354f967487a6ab8a392b06239c268ee6dff056948f91b038f7",
+  "releaseUrl": "https://github.com/KingXiaoTaoOVO/MCServer/releases/tag/v4.3.5",
   "manifestUrl": "https://raw.githubusercontent.com/KingXiaoTaoOVO/MCServer/main/latest-android.json",
-  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.4/MCServerLauncher-Android-v4.3.4.apk",
+  "url": "https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.5/MCServerLauncher-Android-v4.3.5.apk",
   "mirrorUrls": [
-    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.4/MCServerLauncher-Android-v4.3.4.apk?v=0a0362c208",
-    "https://ghproxy.net/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.4/MCServerLauncher-Android-v4.3.4.apk?v=0a0362c208",
-    "https://gh-proxy.org/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.4/MCServerLauncher-Android-v4.3.4.apk?v=0a0362c208",
-    "https://hk.gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.4/MCServerLauncher-Android-v4.3.4.apk?v=0a0362c208",
-    "https://fastgit.cc/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.4/MCServerLauncher-Android-v4.3.4.apk?v=0a0362c208",
-    "https://xsadwsd.kdns.fr/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.4/MCServerLauncher-Android-v4.3.4.apk?v=0a0362c208",
-    "https://github.ednovas.xyz/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.4/MCServerLauncher-Android-v4.3.4.apk?v=0a0362c208"
+    "https://gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.5/MCServerLauncher-Android-v4.3.5.apk?v=00161f8443",
+    "https://ghproxy.net/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.5/MCServerLauncher-Android-v4.3.5.apk?v=00161f8443",
+    "https://gh-proxy.org/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.5/MCServerLauncher-Android-v4.3.5.apk?v=00161f8443",
+    "https://hk.gh-proxy.com/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.5/MCServerLauncher-Android-v4.3.5.apk?v=00161f8443",
+    "https://fastgit.cc/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.5/MCServerLauncher-Android-v4.3.5.apk?v=00161f8443",
+    "https://xsadwsd.kdns.fr/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.5/MCServerLauncher-Android-v4.3.5.apk?v=00161f8443",
+    "https://github.ednovas.xyz/https://github.com/KingXiaoTaoOVO/MCServer/releases/download/v4.3.5/MCServerLauncher-Android-v4.3.5.apk?v=00161f8443"
   ],
-  "versionCode": 40304000,
+  "versionCode": 40305000,
   "supportedAbis": [
     "arm64-v8a"
   ]
