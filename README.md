@@ -20,8 +20,8 @@
 
 | 平台 | 版本 | 安装包 | 自动更新清单 |
 | --- | --- | --- | --- |
-| 官方整合包（PC 完整版） | 1.15.27 | `MCServer-Fabric-26.3-Client-1.15.27.mrpack` | `latest-pack.json` |
-| 官方整合包（手机版） | 1.15.27-mobile.1 | `MCServer-Fabric-26.3-Client-Mobile-1.15.27.mrpack` | `latest-pack-mobile.json` |
+| 官方整合包（PC 完整版） | 1.15.28 | `MCServer-Fabric-26.3-Client-1.15.28.mrpack` | `latest-pack.json` |
+| 官方整合包（手机版） | 1.15.28-mobile.1 | `MCServer-Fabric-26.3-Client-Mobile-1.15.28.mrpack` | `latest-pack-mobile.json` |
 | Android | 4.3.2 | `MCServerLauncher-Android-v4.3.2.apk` | `latest-android.json` |
 | iOS / iPadOS | 4.3.2 | `MCServerLauncher-iOS-v4.3.2.ipa` | `latest-ios.json` |
 | Windows x64 | 4.3.2 | `MCServerLauncher-Desktop-v4.3.2-win-x64.exe` | `latest-desktop.json` |
@@ -44,14 +44,15 @@
 - **自动更新闭环**：Windows 桌面端启动即检查 `latest-desktop.json`，支持断点续传下载与 SHA-256 校验，下载完成后自动替换 EXE 并重启；Android 原生更新器与共享 React 界面统一读取 `latest-android.json`；iOS 读取 Releases 与 `latest-ios.json`。
 
 - **MCServer 品牌体系**：极简黑白主题切换、白玉半透明圆角触控按键、呼吸双环启动动画；Android 与 iOS 统一视觉语言，Windows 桌面端去除蓝色渐变改为中性黑白灰。
-- **官方整合包（PC 完整版 + 手机版）**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；Windows 桌面端下载 PC 完整版 `MCServer-Fabric-26.3-Client-1.15.27.mrpack`（含独立资源包与 6 套光影），Android / iOS 只下载更小的手机版 `MCServer-Fabric-26.3-Client-Mobile-1.15.27.mrpack`（仅保留模组与模组自带资源包，不含独立资源包与光影）。
-- **手机版 1.15.27-mobile.1 整合包内容**：为 Android / iOS 单独打包，保留全部 89 个客户端模组、TaCZ 枪包与配置，删除全部独立资源包与 6 套光影包及 Iris 光影配置，仅保留模组自带资源包（`tacz_resources`、`punchy:punchy`、`a_good_place:default_animations` 等），体积 750,128,727 字节（约 715MB），比 PC 版缩小约 970MB；模组版本、联机内容与 PC 版 1.15.27 完全一致。
-- **1.15.27 整合包内容（公共最新版）**：Chat Heads 1.3.3 → 1.3.7，修复 Auto-detect Name Aliases 无法关闭与在线玩家名称别名误判问题（改为检测在线玩家的全部档案名，减少误报），并允许 26.3/26.4 的 Fabric 版本范围；其余 88 个模组、6 套光影与全部配置与 1.15.26 完全一致。
+- **官方整合包（PC 完整版 + 手机版）**：Fabric 26.3、Java 25、MobileGlues 与 MCServer 资源包配套对齐；Windows 桌面端下载 PC 完整版 `MCServer-Fabric-26.3-Client-1.15.28.mrpack`（含独立资源包与 6 套光影），Android / iOS 只下载更小的手机版 `MCServer-Fabric-26.3-Client-Mobile-1.15.28.mrpack`（仅保留模组与模组自带资源包，不含独立资源包与光影）。
+- **手机版 1.15.28-mobile.1 整合包内容**：为 Android / iOS 单独打包，保留全部 89 个客户端模组（MuoniumPlayer 3.2.3、Chat Heads 1.3.8、Litematica 0.29.3、MaLiLib 0.30.4、MiniHUD 0.41.4）、TaCZ 枪包与配置，删除全部独立资源包与 6 套光影包及 Iris 光影配置，仅保留模组自带资源包（`tacz_resources`、`punchy:punchy`、`a_good_place:default_animations` 等），体积 751,746,722 字节（约 717MB），比 PC 版缩小约 925MB；模组版本、联机内容与 PC 版 1.15.28 完全一致。
+- **1.15.28 整合包内容（公共最新版）**：MuoniumPlayer 3.0.0 → 3.2.3（官方仓库源码构建，包含登录/启动链路上的修复与优化），Chat Heads 1.3.7 → 1.3.8，Litematica 0.29.2 → 0.29.3，MaLiLib 0.30.3 → 0.30.4，MiniHUD 0.41.3 → 0.41.4；其余 84 个模组、6 套光影与全部配置与 1.15.27 完全一致。
+- **1.15.27 整合包内容**：Chat Heads 1.3.3 → 1.3.7，修复 Auto-detect Name Aliases 无法关闭与在线玩家名称别名误判问题（改为检测在线玩家的全部档案名，减少误报），并允许 26.3/26.4 的 Fabric 版本范围；其余 88 个模组、6 套光影与全部配置与 1.15.26 完全一致。
 - **1.15.26 整合包内容**：第三人称动作补齐 + 全武器同步。TaCZ 默认枪包 54 把枪全部接入 Player Animation Library 第三人称动画（补齐 33 把原缺失 `player_animator_3rd` 的枪：AA12、AWP、AUG、双管长/短霰弹枪、FN EVOLYS、G36K、HK416D、HK G3、MP5A5、Kar98、Lonetrail、M107、M16A1/A4、M249、M4A1、M700、M95、MK14、P90、QBZ-191/95、RPG7、RPK、SCAR-H/L、SKS Tactical、SPR15HB、Springfield 1873、UMP45、UZI、Vector45，手枪 Lonetrail 使用 pistol_default，其余长枪使用 rifle_default）；玩家在第三人称与其他玩家视角中都会播放持枪、瞄准、开火、换弹、近战与卧倒等对应玩家骨骼动画。AnnoyingVillagers v2.0 武器包补齐缺失的 `av:meele_test2.player_animation`（黑曜石系列、弓、双剑等），并把 ender_glaive / great_sword 改到双手近战动画、trident 改到单手近战动画。多人同步沿用 TaCZ 的服务端广播（ServerMessageGunShoot/GunReload/GunMelee/GunDraw）和 PAL，对同一整合包的玩家生效。
 - **1.15.25 整合包内容**：修复第一人称看不见挥刀、枪械与手持物品模型/动作。根因：First-person Model 2.8.0 默认配置 `vanillaHandsMode=OFF` 且 `dynamicMode=true`，其 `HeldItemRendererMixin` 在 `FirstPersonHandsAndItemsRenderer.submitArmWithItem` 的 `HEAD` 直接取消原版第一人称手臂与手持物品提交；而 `TaCZ-Refabricated-26.3-0.8.7-beta2+fabric26.3` 的枪械与近战第一人称模型正好通过 `ItemInHandRendererMixin.tacz$submitAnimatedHand` 注入同一方法 `HEAD`（`submitHandsWithItems -> submitArmWithItem`）渲染，因此被抢先取消，同时原版挥刀动作、手臂与手持物品也被屏蔽。修复：整合包内新增 `config/firstperson.json`，设置 `vanillaHandsMode=ALL`、`dynamicMode=false`、`vanillaHandsSkipSwimming=false`，保留 First-person Model 身体模型但不再拦截第一人称手部提交，原版手臂/挥击动画与 TaCZ 枪械、近战武器渲染全部恢复；89 个模组、6 套光影（Photon v1.4 默认）、清透 ReGlass、Cinematic + Visual Workbench 修复、透明 Reimagined Intro 与 1.15.24 完全一致。
 - **1.15.24 整合包内容**：在 1.15.23 基础上移除 SeedGen Vulkanite（SGVK 0.1.0+mc26.3，许可证 All Rights Reserved，禁止公开再分发/打包）及其配置，公共版不含任何 SGVK 文件；保留 1.15.22 的 Emotecraft 3.6.0 build 182 表情轮盘/回放淡入界面崩溃修复（`Can only blur once per frame`，移除第二次重复 `blurBeforeThisStratum()`，仅 1 个 class 变化）、1.15.21 的 Flashback 0.50.0 回放补丁（补齐缺失 `damage_type` 标签网络载荷处理）与 Physics Mod Pro v190b 回放资源重载后旧纹理图集修复；保持 IterationT 3.3.0-26.3、免费 GPLv3 光影 Derivative 26.5、清透 ReGlass、透明 Reimagined Intro、Cinematic + Visual Workbench 修复、89 个模组与 6 套光影（Photon v1.4 默认）。
 - **1.15.22 整合包内容**：修复 Minecraft 26.3 下打开 Emotecraft 表情轮盘/回放淡入界面时的崩溃 `Can only blur once per frame`——Emotecraft 3.6.0 build 182 的 `PlaybackFadeScreen.extractMenu` 每帧调用两次 `blurBeforeThisStratum()`，26.3 每帧只允许一次模糊边界；本次仅移除第二次重复调用（保留第一次），其余字节码不变；保留 1.15.20 的 IterationT 3.3.0-26.3、Derivative 26.5、清透 ReGlass、89 模组与 6 套光影（Photon v1.4 默认）。
-- **1.15.23 私有构建（未公开）**：在 1.15.21（SGVK 0.1.0+mc26.3 + Flashback/Physics 回放修复 + 清透 ReGlass，90 模组）基础上加入同一份 Emotecraft 崩溃修复，并为 SGVK 做完整中文化（新增 `zh_cn.json` 75 项设置/语言键 + 汉化 27 个类 195 条硬编码聊天/按钮文案，占位符与逻辑不变）；因 SGVK 为 All Rights Reserved，仅存本地/私有，公共最新为 1.15.27。
+- **1.15.23 私有构建（未公开）**：在 1.15.21（SGVK 0.1.0+mc26.3 + Flashback/Physics 回放修复 + 清透 ReGlass，90 模组）基础上加入同一份 Emotecraft 崩溃修复，并为 SGVK 做完整中文化（新增 `zh_cn.json` 75 项设置/语言键 + 汉化 27 个类 195 条硬编码聊天/按钮文案，占位符与逻辑不变）；因 SGVK 为 All Rights Reserved，仅存本地/私有，公共最新为 1.15.28。
 - **1.15.20 整合包内容**：IterationT 光影升级到免费公开最新 3.3.0 并本地适配 MC 26.3（补入 26.3 杨木树叶/树苗、红灌木、树栖蘑菇、苍白橡树树叶/树苗、萤火虫灌木材质分类；`copper_torch`/`copper_wall_torch` 与 8 种铜灯笼纳入发光分类；`shaders.properties` 声明 26.3 H6 配置并新增格式 97 `pack.mcmeta`）；新增免费 GPLv3 开源光影 `Derivative 26.5`（官方支持 26.3/26.4）；保留 1.15.18 清透 ReGlass 液态玻璃、89 模组、Cinematic + Visual Workbench 修复与透明 Reimagined Intro，共 6 套光影（Photon v1.4 默认）。
 - **1.15.21 私有构建（未公开）**：在 1.15.19（SGVK 0.1.0+mc26.3 + Flashback/Physics 回放修复 + 清透 ReGlass，90 模组）基础上同步 1.15.20 的 IterationT 3.3.0-26.3 与 Derivative 26.5（6 套光影）；因 SGVK 为 All Rights Reserved，仅存本地/私有，公共最新仍为 1.15.20。
 - **1.15.18 整合包内容**：ReGlass 菜单/暂停/设置/背包容器/Spatial GUI 3D 液态玻璃改为更清透透亮——玻璃主体 92% 实时清晰背景 + 8% 极轻柔化（原 72% 模糊发雾）、轻微提亮与 1.10 倍通透感、约 1px 细亮白描边、更窄边缘光晕（14% 上限）、斜向反光 0.9%、悬停/聚焦泛白 ≤8.5%；保留边缘窄镜片折射并把红蓝色散提升到 `refDisp/40`；`config/reglass.json` 为 `tintAlpha=0.035`、`blurRadius=2`、`shadowExpand=8`、`shadowFactor=0.20`、`refThickness=32`、`refDispersion=9`；保留 89 模组、5 套写实光影（Photon v1.4 默认）与全部既有修复。
@@ -136,7 +137,7 @@
 | iOS / iPadOS | IPA | arm64 | 4.3.2，iOS 26.5 SDK 交叉编译，全部动态库 `@rpath` install name，主程序 `__DATA_CONST` 已补 `SG_READ_ONLY`，嵌套 dylib 已剥离 entitlements，7 个自建 dylib 段尺寸按 16KB 页对齐（修复 TXM selector-24 `0x00032A72`），图标为黑白播放图标，已在 vphone-windows 的 iPhone 虚拟机实测启动成功；接入 iOS 26 液态玻璃界面，Java 端接入 MCServerAccountJNI；不内置整合包，改为 GitHub 远程更新 |
 | Windows | EXE | x64 | 4.3.0，共享 React 19 桌面界面，支持应用内自动更新 |
 | Linux / macOS 桌面 | 源码维护中 | 待补充构建目标 | 现有桌面端为 WinUI/WPF Windows 项目，Linux/macOS 原生安装包尚未产出 |
-| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.27 |
+| Linux / macOS 服务器 | 服务端脚本与 Fabric/Paper/Velocity 配置 | x64 | 与客户端共用统一整合包 1.15.28 |
 
 > MmdSkin（Modrinth `mmdskin`）目前仅支持 Minecraft 1.20.1–1.21.4，MMDSkinSync 仅支持 1.21.1 且依赖 MC-MMD-rust；与本服 Minecraft 26.3 / Fabric 26.3 不兼容，未安装。VRChat 模型未转换为不兼容的 MMD 资源。
 
